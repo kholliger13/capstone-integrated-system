@@ -11,3 +11,9 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python -m streamlit run app.py
 ```
+
+Edition A uses the frozen ALFRED DGS10 snapshot for the October 8, 2025
+decision. The valuation and tests run without an API key. Portfolio and
+Committee are placeholders.
+
+[Source files, open repairs, and the Edition A comparison](docs/reuse-and-repairs.md)

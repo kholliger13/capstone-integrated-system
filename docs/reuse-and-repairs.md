@@ -5,7 +5,7 @@ The commit column records the last commit affecting each file at that revision.
 
 | Capstone file | Original path | Original commit | Original SHA256 | Capstone changes |
 |---|---|---|---|---|
-| `corporate/COST_project1_revised.py` | `/Users/kaylaholliger/Documents/Courses/AIFinance2026/KaylaHolliger/COST_project1_revised.py` | uploaded copy, no commit history | `71d866e8466e8cae66e1045fecf1766a291e78bea668919df4d0e7cacd6d64a0` | copied unchanged |
+| `corporate/COST_project1_revised.py` | `/Users/kaylaholliger/Documents/Courses/AIFinance2026/KaylaHolliger/COST_project1_revised.py` | uploaded copy, no commit history | `71d866e8466e8cae66e1045fecf1766a291e78bea668919df4d0e7cacd6d64a0` | Copied, then wired the prior-day DGS10 gate into WACC and continuity scenarios |
 | `investment/portfolio_core.py` | `/Users/kaylaholliger/Documents/Courses/AIFinance2026/KaylaHolliger/lab13-19-review/portfolio_core.py` | `4a9a2d5801432e1049f090169112eaf54caca171` | `9a65a32301776431fc1aa95b881e76b197dfbea5f8c6680f779a356e3536d5a3` | copied unchanged |
 | `investment/portfolio.py` | `/Users/kaylaholliger/Documents/Courses/AIFinance2026/KaylaHolliger/lab13-19-review/portfolio.py` | `dd1a5fa984fed975f93987f2a8c61ff74d400d62` | `5b5dff5c95b0911717e17ee84dd6c2c243df778cbcc5c2526cfe198d6964ec48` | copied unchanged |
 | `investment/mandate.py` | `/Users/kaylaholliger/Documents/Courses/AIFinance2026/KaylaHolliger/lab13-19-review/mandate.py` | `4a9a2d5801432e1049f090169112eaf54caca171` | `39c316df134482b2ef79ab50f7a590211a31a1213d4102b1d7a0c51c95148f45` | copied unchanged |
@@ -25,3 +25,22 @@ The commit column records the last commit affecting each file at that revision.
 
 - **OPEN**. The locked capex test used the earlier 7.73% WACC. The final model uses 7.96%.
 - **OPEN**. Net income differs between the income statement and cash-flow statement.
+
+- **FIXED**. Project 1’s October 8, 2025 valuation used a fixed 4.13%
+  risk-free rate. Connecting the Project 2 point-in-time rule to the
+  Project 1 model exposed the difference. The latest observation in the
+  October 7 ALFRED DGS10 vintage was 4.18% on October 6. That vintage also
+  contains 4.13% for October 3. All other model inputs were held fixed.
+  [ALFRED snapshot](../data/rates_source_vintages/DGS10_2024-08-01_2025-10-08_2025-10-07.csv)
+  [Capture metadata](../data/rates_source_vintages/DGS10_2024-08-01_2025-10-08_2025-10-07.json)
+
+| October 8, 2025 metric | Project 1 as-built | Point-in-time |
+|---|---:|---:|
+| Risk-free rate | 4.13% | 4.18% |
+| WACC | 7.963039% | 8.012208% |
+| Base continuity value (USD/share) | $267.53–$270.05 | $264.95–$267.45 |
+| Downside continuity value (USD/share) | $209.59–$211.84 | $207.60–$209.83 |
+| Upside continuity value (USD/share) | $308.16–$310.79 | $305.17–$307.78 |
+
+Each range shows the endpoints for historical finance-lease interest
+allocation of USD 0 million and USD 63 million.

@@ -5,6 +5,21 @@ Results depend on unresolved source and modeling assumptions; not a final recomm
 Original COST_proforma.py is preserved.
 """
 
+from datetime import date
+
+if __package__:
+    from .risk_free import load_risk_free_rate
+else:
+    # Preserve direct invocation of the original command-line reports.
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from corporate.risk_free import load_risk_free_rate
+
+
+EDITION_A_DATE = date(2025, 10, 8)
+
 OPENING = dict(
     assets=77099.0,
     borrowings_gross=5805.0,
@@ -215,7 +230,7 @@ def report():
 
 
 # DCF inputs: provisional, with definitions and source limitations in output.
-VALUATION = dict(risk_free=.0413, beta=.975320, erp=.0401,
+VALUATION = dict(beta=.975320, erp=.0401,
                  price=914.80, outstanding_shares=443.179176,
                  diluted_shares_proxy=444.803, debt_fair_value_proxy=5370.,
                  borrowing_cost_proxy=.045, finance_lease_rate=.0463,
@@ -223,11 +238,19 @@ VALUATION = dict(risk_free=.0413, beta=.975320, erp=.0401,
                  terminal_growth=.03, terminal_roic=.20)
 
 
-def calculate_wacc():
+def calculate_cost_of_equity(risk_free):
+    return risk_free + VALUATION['beta'] * VALUATION['erp']
+
+
+def calculate_wacc(decision_date=EDITION_A_DATE, *, risk_free_override=None):
+    risk_free = (
+        load_risk_free_rate(decision_date).decimal
+        if risk_free_override is None else risk_free_override
+    )
     v=VALUATION
     equity=v['price']*v['outstanding_shares']
     lease=LEASE_BASE['liability']
-    cost_equity=v['risk_free']+v['beta']*v['erp']
+    cost_equity=calculate_cost_of_equity(risk_free)
     total=equity+v['debt_fair_value_proxy']+lease
     return (equity*cost_equity+(v['debt_fair_value_proxy']*v['borrowing_cost_proxy']+lease*v['finance_lease_rate'])*(1-v['tax_shield_proxy']))/total
 
@@ -242,10 +265,9 @@ def fiscal_year_end(year):
 def dcf(wacc=None, growth=.03, terminal_roic=.20,
         lease_interest_in_costs=0.0, valuation_date=None,
         sales_growth=None, assumption_overrides=None, terminal_method="roic"):
-    from datetime import date
     from math import isfinite
-    wacc=calculate_wacc() if wacc is None else wacc
-    valuation_date=date(2025,10,8) if valuation_date is None else valuation_date
+    valuation_date=EDITION_A_DATE if valuation_date is None else valuation_date
+    wacc=calculate_wacc(valuation_date) if wacc is None else wacc
     if not all(isfinite(x) for x in (wacc,growth,terminal_roic)):
         raise ValueError('DCF rates must be finite.')
     if wacc <= growth or growth < 0 or terminal_roic <= growth or terminal_roic <= 0:
@@ -375,15 +397,17 @@ SCENARIOS = {
 }
 
 
-def run_scenarios():
+def run_scenarios(decision_date=EDITION_A_DATE, *, wacc=None):
     from copy import deepcopy
+    wacc=calculate_wacc(decision_date) if wacc is None else wacc
     records={}
     for name,config in SCENARIOS.items():
         config=deepcopy(config)
         records[name]=dict(inputs=config,allocation_endpoints={})
         for allocation in (0.,63.):
             rows=project(lease_interest_in_costs=allocation,**config)
-            result=dcf(lease_interest_in_costs=allocation,
+            result=dcf(wacc=wacc, valuation_date=decision_date,
+                       lease_interest_in_costs=allocation,
                        terminal_method='continuity',**config)
             records[name]['allocation_endpoints'][str(int(allocation))]=dict(
                 statements=rows,valuation=result,
