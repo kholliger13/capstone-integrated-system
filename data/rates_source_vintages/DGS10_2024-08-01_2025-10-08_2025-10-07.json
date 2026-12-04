@@ -1,0 +1,7 @@
+{
+  "source_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS10&cosd=2024-08-01&coed=2025-10-08&vintage_date=2025-10-07",
+  "retrieved_at_utc": "2026-12-04T17:54:31.104946+00:00",
+  "series": "DGS10",
+  "requested_vintage": "2025-10-07",
+  "sha256": "b26b8cb1b4c0571842154cb61b2adc6d0fb3d5b378c04b0b98e52064ac2a62b8"
+}
