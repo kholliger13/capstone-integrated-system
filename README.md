@@ -1,0 +1,13 @@
+AI use: I used OpenAI Codex to build, test and document this system and Claude (Anthropic) to plan the design and write my Codex prompts. [AI component to be added.] The analysis and the decision are mine. Education, not investment advice.
+
+# Integrated Financial Analysis System
+
+From the checkout root, using Python 3.13:
+
+```sh
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python -m streamlit run app.py
+```
