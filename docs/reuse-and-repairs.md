@@ -23,8 +23,23 @@ The commit column records the last commit affecting each file at that revision.
 
 ## Repairs
 
-- **OPEN**. The locked capex test used the earlier 7.73% WACC. The final model uses 7.96%.
-- **OPEN**. Net income differs between the income statement and cash-flow statement.
+- **FIXED**. The original locked capex test used an earlier WACC. The
+  [rerun at final Project 1 WACC](repair1-locked-capex-rerun.md) preserves the original record.
+- **FIXED in the current Python model**. The reported discrepancy could
+  not be reproduced in this revision. The income statement calculates
+  `net_income` once as pretax income less taxes. The cash-flow report uses
+  that same field as its starting row, and operating cash flow adds D&A
+  and subtracts the increase in working capital from it. There is no
+  second net-income calculation in this revision. The earlier cause
+  could not be established from this file. The regression test now
+  verifies the reconciliation for every forecast year in all three
+  scenarios at both allocation endpoints. No formula change was needed.
+
+| Edition A point-in-time value (USD/share, allocations 0–63) | Before | After verification |
+|---|---:|---:|
+| Downside | $207.60–$209.83 | $207.60–$209.83 |
+| Base | $264.95–$267.45 | $264.95–$267.45 |
+| Upside | $305.17–$307.78 | $305.17–$307.78 |
 
 - **FIXED**. Project 1’s October 8, 2025 valuation used a fixed 4.13%
   risk-free rate. Connecting the Project 2 point-in-time rule to the
