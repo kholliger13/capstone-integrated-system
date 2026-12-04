@@ -17,3 +17,11 @@ decision. The valuation and tests run without an API key. Portfolio and
 Committee are placeholders.
 
 [Source files, open repairs, and the Edition A comparison](docs/reuse-and-repairs.md)
+
+Edition B uses FY2026 actuals, forecasts FY2027–FY2031, and values Costco
+as of October 29, 2026. The Valuation page reads the committed handoff.
+Regenerate both editions from the frozen inputs with
+`python -m corporate.valuation_output`.
+
+[Edition A forecast accuracy](docs/edition-a-vs-fy2026-actuals.md) ·
+[Edition B roll-forward](docs/edition-b-roll-forward.md)

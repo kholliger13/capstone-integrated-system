@@ -1,0 +1,179 @@
+{
+  "editions": {
+    "A": {
+      "edition": "A",
+      "decision_date": "2025-10-08",
+      "fiscal_base_date": "2025-08-31",
+      "price": 914.8,
+      "price_date": "2025-10-08",
+      "price_source": "corporate/COST_project1_revised.py (Project 1 frozen comparison price)",
+      "risk_free": {
+        "series": "DGS10",
+        "observation_date": "2025-10-06",
+        "vintage_date": "2025-10-07",
+        "value_percent": 4.18
+      },
+      "beta": 0.97532,
+      "erp": 0.0401,
+      "shares_outstanding_millions": 443.179176,
+      "diluted_shares_proxy_millions": 444.803,
+      "debt_fair_value_millions": 5370.0,
+      "wacc": 0.08012208391671054,
+      "cost_of_equity": 0.080910332,
+      "horizon_years": 5,
+      "scenarios": {
+        "downside": {
+          "0": {
+            "value_per_share": 207.59912951751093,
+            "implied_annual_returns": {
+              "3": -0.340690309771737,
+              "5": -0.1965302278151173,
+              "10": -0.06807791194524948
+            }
+          },
+          "63": {
+            "value_per_share": 209.82641885983412,
+            "implied_annual_returns": {
+              "3": -0.33834082517032793,
+              "5": -0.1948135262048637,
+              "10": -0.06708286610663527
+            }
+          }
+        },
+        "base": {
+          "0": {
+            "value_per_share": 264.9513937499775,
+            "implied_annual_returns": {
+              "3": -0.28484032401877213,
+              "5": -0.15635899842941903,
+              "10": -0.04506530322934155
+            }
+          },
+          "63": {
+            "value_per_share": 267.44864175048644,
+            "implied_annual_returns": {
+              "3": -0.28260048012305905,
+              "5": -0.15477464548312858,
+              "10": -0.04416904289218104
+            }
+          }
+        },
+        "upside": {
+          "0": {
+            "value_per_share": 305.17296525484255,
+            "implied_annual_returns": {
+              "3": -0.25034236469466986,
+              "5": -0.13217201968419234,
+              "10": -0.03147316489317187
+            }
+          },
+          "63": {
+            "value_per_share": 307.7799921096767,
+            "implied_annual_returns": {
+              "3": -0.24821369363831414,
+              "5": -0.13069432706642725,
+              "10": -0.030648936896383483
+            }
+          }
+        }
+      },
+      "input_hashes": {
+        "data/rates_source_vintages/DGS10_2024-08-01_2025-10-08_2025-10-07.csv": "b26b8cb1b4c0571842154cb61b2adc6d0fb3d5b378c04b0b98e52064ac2a62b8",
+        "data/rates_source_vintages/DGS10_2024-08-01_2025-10-08_2025-10-07.json": "0939df10162af948899cfbe5687afab363bc937f069d5bdfbed694f7a49a8679",
+        "corporate/risk_free.py": "6b340510259202ffa496caf46272e15ff3f6e57bc24e6681f30aafd98ad07b07"
+      },
+      "model_file_sha256": "65f74850c9d8ee110ee0a412318af64388b1588229e76cb940c790cf4d7d5e43"
+    },
+    "B": {
+      "edition": "B",
+      "decision_date": "2026-10-29",
+      "fiscal_base_date": "2026-08-30",
+      "price": 982.7299804688,
+      "price_date": "2026-10-28",
+      "price_source": "data/edition_b/cost_dcf_close.json (Yahoo Finance unadjusted close)",
+      "risk_free": {
+        "series": "DGS10",
+        "observation_date": "2026-10-27",
+        "vintage_date": "2026-10-28",
+        "value_percent": 4.99
+      },
+      "beta": 0.97532,
+      "erp": 0.0401,
+      "shares_outstanding_millions": 443.129349,
+      "diluted_shares_proxy_millions": 444.427,
+      "debt_fair_value_millions": 5689,
+      "wacc": 0.08812082400178495,
+      "cost_of_equity": 0.089010332,
+      "horizon_years": 5,
+      "scenarios": {
+        "downside": {
+          "0": {
+            "value_per_share": 213.62821405187816,
+            "implied_annual_returns": {
+              "3": -0.34520281815729303,
+              "5": -0.19744116321512162,
+              "10": -0.06512307478650736
+            }
+          },
+          "63": {
+            "value_per_share": 215.55966935933108,
+            "implied_annual_returns": {
+              "3": -0.34323535172671416,
+              "5": -0.19599516431259068,
+              "10": -0.06428125323815859
+            }
+          }
+        },
+        "base": {
+          "0": {
+            "value_per_share": 269.2458104094438,
+            "implied_annual_returns": {
+              "3": -0.29270012215689245,
+              "5": -0.15942794072203703,
+              "10": -0.0432389758439059
+            }
+          },
+          "63": {
+            "value_per_share": 271.4085826460328,
+            "implied_annual_returns": {
+              "3": -0.2908113267287271,
+              "5": -0.15808184539630887,
+              "10": -0.04247320190931836
+            }
+          }
+        },
+        "upside": {
+          "0": {
+            "value_per_share": 308.01039131503074,
+            "implied_annual_returns": {
+              "3": -0.26026576022846204,
+              "5": -0.13650817008780625,
+              "10": -0.030282760609070314
+            }
+          },
+          "63": {
+            "value_per_share": 310.2670398771012,
+            "implied_annual_returns": {
+              "3": -0.2584635916528627,
+              "5": -0.13524658149218904,
+              "10": -0.02957462554438217
+            }
+          }
+        }
+      },
+      "input_hashes": {
+        "data/rates_source_vintages/DGS10_2024-08-01_2026-10-29_2026-10-28.csv": "9048b109c022054e632a266b65897032404d5dbe68745cb24c1a0e5489f585c4",
+        "data/rates_source_vintages/DGS10_2024-08-01_2026-10-29_2026-10-28.json": "b85668f60c860dce6f22655f1f52f3ebd644ced9ae026085c0a79d996d3025c1",
+        "corporate/risk_free.py": "6b340510259202ffa496caf46272e15ff3f6e57bc24e6681f30aafd98ad07b07",
+        "data/edition_b/inputs.json": "b14bd6ca3f8c09667f5b2ca4339398b0a78e429dc913d0a3507a480dfcd0481c",
+        "data/edition_b/cost_dcf_close.csv": "d5c715936311ea10333866619a38c6dba637e8a541cc48abf83ef406fcf0529e",
+        "data/edition_b/cost_dcf_close.json": "cbf6c0d10990490451beca831020325dd1fbc21e8e79df3443072aabd5b3244c",
+        "data/edition_b/fy2026_actuals.json": "59e9628e28c0a0b08d2947a6d4787e38130b63f40362a229c1694dcfdc4b2561",
+        "data/edition_b/cost-fy2026-filing-mirror.html": "1c504d88aa245cba113e7998f0e1eff5be85519905e294344697daf89ca91c70",
+        "data/edition_b/cost-fy2026-filing-mirror.json": "0d154bf85421e4037287b74ee7d8ede4de0fbc2e462c352296a74ec7189514f8",
+        "corporate/edition_b.py": "8b154377e7d827e28323cbba115b1117f8ad12f269de59dc5d481d844103f4e6"
+      },
+      "model_file_sha256": "65f74850c9d8ee110ee0a412318af64388b1588229e76cb940c790cf4d7d5e43"
+    }
+  }
+}
