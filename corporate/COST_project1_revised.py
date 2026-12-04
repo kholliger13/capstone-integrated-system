@@ -5,6 +5,7 @@ Results depend on unresolved source and modeling assumptions; not a final recomm
 Original COST_proforma.py is preserved.
 """
 
+from dataclasses import dataclass
 from datetime import date
 
 if __package__:
@@ -33,8 +34,8 @@ OPENING = dict(
 )
 
 
-def opening_reconciliation():
-    b = OPENING
+def opening_reconciliation(*, config=None):
+    b = OPENING if config is None else config.opening
     borrowings_net = b['borrowings_gross'] - b['debt_discounts_and_issuance_costs']
     finance_leases = b['finance_leases_current'] + b['finance_leases_long_term']
     operating_leases = b['operating_leases_current'] + b['operating_leases_long_term']
@@ -54,20 +55,22 @@ LEASE_BASE = dict(asset=1488.0, liability=1479.0, additions=131.0,
 PROPOSED_SALES_GROWTH = (0.08, 0.07, 0.06, 0.05, 0.05)
 
 
-def finance_lease_schedule(growth=PROPOSED_SALES_GROWTH, additions_multiplier=1.0):
+def finance_lease_schedule(growth=PROPOSED_SALES_GROWTH, additions_multiplier=1.0, *, config=None):
     from math import isfinite
     if len(growth) != 5 or any(not isfinite(g) or g <= -1 for g in growth):
         raise ValueError('Provide five finite sales growth rates above -100%.')
     if not isfinite(additions_multiplier) or additions_multiplier < 0:
         raise ValueError('Lease additions multiplier must be finite and nonnegative.')
-    asset, liability, sales_factor = LEASE_BASE['asset'], LEASE_BASE['liability'], 1.0
+    lease_base = LEASE_BASE if config is None else config.lease_base
+    first_year = 2026 if config is None else config.base_date.year + 1
+    asset, liability, sales_factor = lease_base['asset'], lease_base['liability'], 1.0
     rows = []
-    for year, g in enumerate(growth, 2026):
+    for year, g in enumerate(growth, first_year):
         sales_factor *= 1 + g
-        additions = LEASE_BASE['additions'] * sales_factor * additions_multiplier
-        amortization = asset * LEASE_BASE['amortization'] / LEASE_BASE['asset']
-        principal = liability * LEASE_BASE['principal'] / LEASE_BASE['liability']
-        interest = liability * LEASE_BASE['rate']
+        additions = lease_base['additions'] * sales_factor * additions_multiplier
+        amortization = asset * lease_base['amortization'] / lease_base['asset']
+        principal = liability * lease_base['principal'] / lease_base['liability']
+        interest = liability * lease_base['rate']
         closing_asset = asset + additions - amortization
         closing_liability = liability + additions - principal
         asset_gap = closing_asset - asset - additions + amortization
@@ -107,11 +110,13 @@ def working_capital(row):
 
 
 def project(additions_multiplier=1.0, lease_interest_in_costs=0.0,
-            sales_growth=None, assumption_overrides=None):
+            sales_growth=None, assumption_overrides=None, *, config=None):
     from math import isfinite
     if not isfinite(lease_interest_in_costs) or not 0 <= lease_interest_in_costs <= 63:
         raise ValueError("Historical finance-lease interest allocation must be between 0 and 63 million.")
-    base, a = MODEL_BASE, dict(MODEL_ASSUMPTIONS)
+    config = EDITION_A_CONFIG if config is None else config
+    base, a = config.model_base, dict(MODEL_ASSUMPTIONS)
+    lease_base = config.lease_base
     overrides = {} if assumption_overrides is None else dict(assumption_overrides)
     unknown = set(overrides)-set(a)
     if unknown:
@@ -125,33 +130,33 @@ def project(additions_multiplier=1.0, lease_interest_in_costs=0.0,
     for key in ('gross_margin','sga_ratio','tax','capex_ratio','borrowing_rate','cash_yield','dividend_payout'):
         if not isfinite(a[key]) or not 0<=a[key]<=1:
             raise ValueError(f'{key} must be finite and between zero and one.')
-    opening = opening_reconciliation()
+    opening = opening_reconciliation(config=config)
     prior = dict(base)
-    prior['finance_lease_asset'] = LEASE_BASE['asset']
-    prior['finance_lease_liability'] = LEASE_BASE['liability']
+    prior['finance_lease_asset'] = lease_base['asset']
+    prior['finance_lease_liability'] = lease_base['liability']
     base_assets = sum(base[k] for k in ('cash','investments', *WC_ASSETS,
-                                      'ppe','other_assets_ex_finance_leases')) + LEASE_BASE['asset']
-    base_liabilities = sum(base[k] for k in WC_LIABILITIES) + base['remaining_liabilities'] + opening['operating_leases'] + opening['borrowings_net'] + LEASE_BASE['liability']
-    if abs(base_assets - OPENING['assets']) > 1e-7 or abs(base_liabilities - OPENING['total_liabilities']) > 1e-7:
+                                      'ppe','other_assets_ex_finance_leases')) + lease_base['asset']
+    base_liabilities = sum(base[k] for k in WC_LIABILITIES) + base['remaining_liabilities'] + opening['operating_leases'] + opening['borrowings_net'] + lease_base['liability']
+    if abs(base_assets - config.opening['assets']) > 1e-7 or abs(base_liabilities - config.opening['total_liabilities']) > 1e-7:
         raise ValueError('Opening classifications do not reconcile to the filing.')
     rows = []
-    leases = finance_lease_schedule(growth=sales_growth, additions_multiplier=additions_multiplier)
+    leases = finance_lease_schedule(growth=sales_growth, additions_multiplier=additions_multiplier, config=config)
     for i, (sg, fg, lease) in enumerate(zip(sales_growth, a['fee_growth'], leases)):
         row = dict(prior)
-        row['year'] = 2026+i
+        row['year'] = config.base_date.year + 1 + i
         row['sales'] = prior['sales']*(1+sg)
         row['fees'] = prior['fees']*(1+fg)
         factor = row['sales']/base['sales']
         row['revenue'] = row['sales']+row['fees']
-        row['merchandise_costs_and_sga_before_lease_amortization'] = row['sales']*(1-a['gross_margin']+a['sga_ratio'])-LEASE_BASE['amortization']*factor-lease_interest_in_costs*factor
+        row['merchandise_costs_and_sga_before_lease_amortization'] = row['sales']*(1-a['gross_margin']+a['sga_ratio'])-lease_base['amortization']*factor-lease_interest_in_costs*factor
         row['lease_interest_removed_from_operating_costs'] = lease_interest_in_costs*factor
         row['lease_amortization'] = lease['amortization']
         row['ebit'] = row['revenue']-row['merchandise_costs_and_sga_before_lease_amortization']-row['lease_amortization']
-        # Provisional: 2,426 total D&A less 102 finance-lease amortization.
+        # Provisional: historical total D&A less finance-lease amortization.
         # Remaining D&A is assigned to PP&E; other amortization is not identified.
-        row['ppe_depreciation_proxy'] = (2426-102)*factor
+        row['ppe_depreciation_proxy'] = (config.total_da - lease_base['amortization'])*factor
         row['da'] = row['ppe_depreciation_proxy']+row['lease_amortization']
-        row['borrowing_interest'] = OPENING['borrowings_gross']*a['borrowing_rate']
+        row['borrowing_interest'] = config.opening['borrowings_gross']*a['borrowing_rate']
         row['lease_interest'] = lease['interest']
         row['interest_income'] = (max(0,prior['cash'])+base['investments'])*a['cash_yield']
         row['pretax'] = row['ebit']-row['borrowing_interest']-row['lease_interest']+row['interest_income']
@@ -181,7 +186,7 @@ def project(additions_multiplier=1.0, lease_interest_in_costs=0.0,
         row['cash_gap'] = row['cash']-prior['cash']-row['cfo']-row['cfi']-row['cff']
         row['lease_asset_gap'] = lease['asset_gap']
         row['lease_liability_gap'] = lease['liability_gap']
-        row['cash_floor_shortfall'] = max(0,.02*row['sales']-row['cash'])
+        row['cash_floor_shortfall'] = max(0,config.valuation['operating_cash_ratio']*row['sales']-row['cash'])
         for k in ('balance_gap','cash_gap','lease_asset_gap','lease_liability_gap'):
             if not isfinite(row[k]) or abs(row[k]) > 1e-7:
                 raise ValueError(f"{row['year']} {k} failed: {row[k]}")
@@ -238,19 +243,33 @@ VALUATION = dict(beta=.975320, erp=.0401,
                  terminal_growth=.03, terminal_roic=.20)
 
 
-def calculate_cost_of_equity(risk_free):
-    return risk_free + VALUATION['beta'] * VALUATION['erp']
+@dataclass(frozen=True)
+class ModelConfig:
+    base_date: date
+    opening: dict
+    model_base: dict
+    lease_base: dict
+    total_da: float
+    valuation: dict
 
 
-def calculate_wacc(decision_date=EDITION_A_DATE, *, risk_free_override=None):
+EDITION_A_CONFIG = ModelConfig(date(2025, 8, 31), OPENING, MODEL_BASE, LEASE_BASE, 2426, VALUATION)
+
+
+def calculate_cost_of_equity(risk_free, *, config=EDITION_A_CONFIG):
+    v = config.valuation
+    return risk_free + v['beta'] * v['erp']
+
+
+def calculate_wacc(decision_date=EDITION_A_DATE, *, risk_free_override=None, config=EDITION_A_CONFIG):
     risk_free = (
         load_risk_free_rate(decision_date).decimal
         if risk_free_override is None else risk_free_override
     )
-    v=VALUATION
+    v=config.valuation
     equity=v['price']*v['outstanding_shares']
-    lease=LEASE_BASE['liability']
-    cost_equity=calculate_cost_of_equity(risk_free)
+    lease=config.lease_base['liability']
+    cost_equity=calculate_cost_of_equity(risk_free, config=config)
     total=equity+v['debt_fair_value_proxy']+lease
     return (equity*cost_equity+(v['debt_fair_value_proxy']*v['borrowing_cost_proxy']+lease*v['finance_lease_rate'])*(1-v['tax_shield_proxy']))/total
 
@@ -264,33 +283,34 @@ def fiscal_year_end(year):
 
 def dcf(wacc=None, growth=.03, terminal_roic=.20,
         lease_interest_in_costs=0.0, valuation_date=None,
-        sales_growth=None, assumption_overrides=None, terminal_method="roic"):
+        sales_growth=None, assumption_overrides=None, terminal_method="roic", *, config=EDITION_A_CONFIG):
     from math import isfinite
     valuation_date=EDITION_A_DATE if valuation_date is None else valuation_date
-    wacc=calculate_wacc(valuation_date) if wacc is None else wacc
+    wacc=calculate_wacc(valuation_date, config=config) if wacc is None else wacc
     if not all(isfinite(x) for x in (wacc,growth,terminal_roic)):
         raise ValueError('DCF rates must be finite.')
     if wacc <= growth or growth < 0 or terminal_roic <= growth or terminal_roic <= 0:
         raise ValueError('Require WACC > growth >= 0 and terminal ROIC > growth.')
-    base_date=date(2025,8,31)
-    first_end=fiscal_year_end(2026)
+    base_date=config.base_date
+    first_year=base_date.year + 1
+    first_end=fiscal_year_end(first_year)
     if not base_date <= valuation_date < first_end:
-        raise ValueError('This stub implementation supports dates from FY2025 close to before FY2026 close only.')
+        raise ValueError(f'Stub valuation date must be from {base_date} to before {first_end}.')
     elapsed=(valuation_date-base_date).days/(first_end-base_date).days
     if terminal_method not in ('roic','continuity'):
         raise ValueError('Unknown terminal method.')
     assumptions=dict(MODEL_ASSUMPTIONS)
     assumptions.update({} if assumption_overrides is None else assumption_overrides)
     rows=project(lease_interest_in_costs=lease_interest_in_costs,
-                 sales_growth=sales_growth,assumption_overrides=assumption_overrides)
-    prior=dict(MODEL_BASE)
+                 sales_growth=sales_growth,assumption_overrides=assumption_overrides, config=config)
+    prior=dict(config.model_base)
     pv_flows=0.0
     details=[]
     for row in rows:
-        operating_cash_increase=(row['sales']-prior['sales'])*VALUATION['operating_cash_ratio']
+        operating_cash_increase=(row['sales']-prior['sales'])*config.valuation['operating_cash_ratio']
         nopat=row['ebit']-max(0.,row['ebit'])*assumptions['tax']
         fcff=nopat+row['da']-row['capex']-row['lease_additions_noncash']-row['delta_wc']-operating_cash_increase
-        remaining=1-elapsed if row['year']==2026 else 1.0
+        remaining=1-elapsed if row['year']==first_year else 1.0
         years=(fiscal_year_end(row['year'])-valuation_date).days/365.0
         pv=fcff*remaining/(1+wacc)**years
         pv_flows+=pv
@@ -316,15 +336,15 @@ def dcf(wacc=None, growth=.03, terminal_roic=.20,
     enterprise=pv_flows+pv_terminal
     # Linear stub estimates, not observed October 8 balances. Uniform cash flow is
     # a simplifying assumption; seasonal daily activity is not reconstructed.
-    cash=MODEL_BASE['cash']+elapsed*(rows[0]['cash']-MODEL_BASE['cash'])
-    sales_run_rate=MODEL_BASE['sales']+elapsed*(rows[0]['sales']-MODEL_BASE['sales'])
-    required_cash=VALUATION['operating_cash_ratio']*sales_run_rate
+    cash=config.model_base['cash']+elapsed*(rows[0]['cash']-config.model_base['cash'])
+    sales_run_rate=config.model_base['sales']+elapsed*(rows[0]['sales']-config.model_base['sales'])
+    required_cash=config.valuation['operating_cash_ratio']*sales_run_rate
     excess_cash=cash-required_cash
     if excess_cash < 0:
         raise ValueError('Cash reserve exceeds estimated cash; review financing needs before valuation.')
-    lease_debt=LEASE_BASE['liability']+elapsed*(rows[0]['finance_lease_liability']-LEASE_BASE['liability'])
-    equity=enterprise+excess_cash+MODEL_BASE['investments']-VALUATION['debt_fair_value_proxy']-lease_debt
-    if VALUATION['diluted_shares_proxy']<=0:
+    lease_debt=config.lease_base['liability']+elapsed*(rows[0]['finance_lease_liability']-config.lease_base['liability'])
+    equity=enterprise+excess_cash+config.model_base['investments']-config.valuation['debt_fair_value_proxy']-lease_debt
+    if config.valuation['diluted_shares_proxy']<=0:
         raise ValueError('Positive diluted shares required.')
     return dict(wacc=wacc,growth=growth,terminal_roic=effective_terminal_roic,
                 terminal_method=terminal_method,final_reinvestment_share=reinvestment_share,
@@ -333,10 +353,10 @@ def dcf(wacc=None, growth=.03, terminal_roic=.20,
                 terminal_fcff_step=terminal_fcff/details[-1]['full_year_fcff']-1,
                 pv_terminal=pv_terminal,terminal_share=pv_terminal/enterprise,
                 enterprise_value=enterprise,estimated_cash=cash,required_cash=required_cash,
-                excess_cash=excess_cash,investments=MODEL_BASE['investments'],
-                borrowing_value_proxy=VALUATION['debt_fair_value_proxy'],
+                excess_cash=excess_cash,investments=config.model_base['investments'],
+                borrowing_value_proxy=config.valuation['debt_fair_value_proxy'],
                 estimated_finance_lease_debt=lease_debt,equity_value=equity,
-                shares=VALUATION['diluted_shares_proxy'],per_share=equity/VALUATION['diluted_shares_proxy'])
+                shares=config.valuation['diluted_shares_proxy'],per_share=equity/config.valuation['diluted_shares_proxy'])
 
 
 def dcf_report():
@@ -397,18 +417,18 @@ SCENARIOS = {
 }
 
 
-def run_scenarios(decision_date=EDITION_A_DATE, *, wacc=None):
+def run_scenarios(decision_date=EDITION_A_DATE, *, wacc=None, model_config=EDITION_A_CONFIG):
     from copy import deepcopy
-    wacc=calculate_wacc(decision_date) if wacc is None else wacc
+    wacc=calculate_wacc(decision_date, config=model_config) if wacc is None else wacc
     records={}
     for name,config in SCENARIOS.items():
         config=deepcopy(config)
         records[name]=dict(inputs=config,allocation_endpoints={})
         for allocation in (0.,63.):
-            rows=project(lease_interest_in_costs=allocation,**config)
+            rows=project(lease_interest_in_costs=allocation, config=model_config, **config)
             result=dcf(wacc=wacc, valuation_date=decision_date,
                        lease_interest_in_costs=allocation,
-                       terminal_method='continuity',**config)
+                       terminal_method='continuity', config=model_config, **config)
             records[name]['allocation_endpoints'][str(int(allocation))]=dict(
                 statements=rows,valuation=result,
                 checks=dict(max_balance_gap=max(abs(r['balance_gap']) for r in rows),

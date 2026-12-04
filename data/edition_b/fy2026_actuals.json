@@ -1,0 +1,67 @@
+{
+  "fiscal_year_end": "2026-08-30",
+  "units": "USD millions except rates and share counts",
+  "filing_sidecar": "cost-fy2026-filing-mirror.json",
+  "balance_sheet": {
+    "source": "Consolidated Balance Sheets, p. 39",
+    "cash": 20207,
+    "investments": 1094,
+    "receivables": 3959,
+    "inventory": 19324,
+    "other_current_assets": 1998,
+    "ppe": 35633,
+    "operating_lease_asset": 2697,
+    "other_long_term_assets": 4133,
+    "assets": 89045,
+    "payable": 22591,
+    "salaries": 5641,
+    "rewards": 3037,
+    "deferred_fees": 3006,
+    "other_current_liabilities": 7429,
+    "other_long_term_liabilities": 2962,
+    "total_liabilities": 53242,
+    "equity": 35803
+  },
+  "income_statement": {
+    "source": "Consolidated Statements of Income, p. 37",
+    "sales": 297247,
+    "fees": 5907,
+    "merchandise_costs": 264279,
+    "sga": 27190,
+    "ebit": 11685,
+    "pretax": 12251,
+    "tax": 3025,
+    "net_income": 9226
+  },
+  "cash_flow_statement": {
+    "source": "Consolidated Statements of Cash Flows, p. 41",
+    "net_income": 9226,
+    "da": 2674,
+    "cash_capex": 6435,
+    "cfo": 15817
+  },
+  "debt": {
+    "source": "Note 4, pp. 52–53",
+    "borrowings_gross": 6175,
+    "debt_discounts_and_issuance_costs": 13,
+    "fair_value_including_current_portion": 5689
+  },
+  "leases": {
+    "source": "Note 5, pp. 53–54",
+    "asset": 1413,
+    "finance_leases_current": 94,
+    "finance_leases_long_term": 1319,
+    "operating_leases_current": 192,
+    "operating_leases_long_term": 2414,
+    "additions": 122,
+    "amortization": 106,
+    "principal": 89,
+    "reported_finance_interest": 64,
+    "rate": 0.0472,
+    "finance_minimum_payments_fy2027_to_fy2031": [146, 142, 130, 118, 97]
+  },
+  "shares": {
+    "source": "Note 9 and Consolidated Statements of Income, p. 37",
+    "weighted_average_diluted_shares": 444427000
+  }
+}

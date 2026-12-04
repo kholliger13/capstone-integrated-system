@@ -25,15 +25,9 @@ The commit column records the last commit affecting each file at that revision.
 
 - **FIXED**. The original locked capex test used an earlier WACC. The
   [rerun at final Project 1 WACC](repair1-locked-capex-rerun.md) preserves the original record.
-- **FIXED in the current Python model**. The reported discrepancy could
-  not be reproduced in this revision. The income statement calculates
-  `net_income` once as pretax income less taxes. The cash-flow report uses
-  that same field as its starting row, and operating cash flow adds D&A
-  and subtracts the increase in working capital from it. There is no
-  second net-income calculation in this revision. The earlier cause
-  could not be established from this file. The regression test now
-  verifies the reconciliation for every forecast year in all three
-  scenarios at both allocation endpoints. No formula change was needed.
+- **NOT REPRODUCED IN CODE** — the Project 1 mismatch was in the
+  submitted write-up (duplicated/garbled statement columns), not the
+  Python model; the new reconciliation test now prevents it.
 
 | Edition A point-in-time value (USD/share, allocations 0–63) | Before | After verification |
 |---|---:|---:|

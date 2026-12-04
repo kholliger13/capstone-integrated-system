@@ -1,17 +1,16 @@
 # Edition B roll-forward assessment
 
-The current model reconciles an opening balance sheet dated August 31,
+Before the roll-forward, the model reconciled an opening balance sheet dated August 31,
 2025 and forecasts FY2026–FY2030. The DCF accepts dates from that opening
 through the day before the FY2026 close on August 30, 2026. The existing
-October 29, 2026 DGS10 gate succeeds, then the DCF raises its date-range
+October 29, 2026 DGS10 gate succeeded, then the DCF raised its date-range
 error before discounting any cash flows. For supported dates, the stub
 prorates FY2026 free cash flow and interpolates cash, sales and
 finance-lease debt between the FY2025 opening and FY2026 forecast close.
 Removing the guard alone would extend that interpolation beyond its
 endpoints and leave FY2026 in the explicit discounting loop.
 
-The roll-forward is bounded to the corporate model and its Edition B
-inputs. It requires approval before implementation.
+The approved roll-forward is implemented as a separate Edition B configuration. Edition A retains the FY2025 opening and its original valuation date.
 
 1. Keep Edition A's FY2025 opening available. Add a separate FY2026
    opening from the filed financial statements and notes. Reconcile
@@ -38,3 +37,12 @@ inputs. It requires approval before implementation.
    Edition B handoff or page comparison.
 
 [SEC FY2026 filing](https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm)
+
+The FY2026 Note 5 contractual payments are frozen for reference. The DCF
+continues to project lease additions, amortization and principal using
+the Edition A forecasting method with FY2026 anchors. The 0 and 63 million
+allocation endpoints remain the original sensitivities. Note 5 reports
+FY2026 total finance-lease interest of USD 64 million, spread across
+interest expense and merchandise costs without a disclosed split.
+The FY2026 weighted average diluted share count is the model's per-share
+denominator, and the September 29 cover-page count is the WACC equity-weight input.
