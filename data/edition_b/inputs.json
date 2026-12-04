@@ -1,0 +1,19 @@
+{
+  "edition": "B",
+  "decision_date": "2026-10-29",
+  "risk_free": {
+    "series": "DGS10",
+    "observation_date": "2026-10-27",
+    "vintage_date": "2026-10-28",
+    "percent": 4.99,
+    "capture_metadata": "../rates_source_vintages/DGS10_2024-08-01_2026-10-29_2026-10-28.json"
+  },
+  "dcf_price_csv": "cost_dcf_close.csv",
+  "portfolio_monthly_prices_csv": "cost_monthly_adjusted_close.csv",
+  "shares_source": "cost-fy2026-filing-mirror.json",
+  "beta": 0.97532,
+  "erp_decimal": 0.0401,
+  "beta_and_erp_provenance": "carried over from Edition A, not re-estimated",
+  "beta_and_erp_source": "4e33d37:corporate/COST_project1_revised.py",
+  "portfolio_price_convention_source": "https://github.com/kholliger13/project2-portfolio-app/blob/fe92024c87947d3808c0edee568fac16a8b33f54/download_prices.py"
+}

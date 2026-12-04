@@ -1,0 +1,10 @@
+{
+  "source": "https://finance.yahoo.com/quote/COST/history/",
+  "retrieved_at_utc": "2026-12-04T18:09:26.058673+00:00",
+  "yfinance_version": "1.7.0",
+  "interval": "1mo",
+  "field": "Adj Close",
+  "basis": "Adjusted close for the portfolio, using Yahoo month-start labels for completed monthly bars",
+  "currency": "USD",
+  "sha256": "08fc7fd28621a726839f3e427184f3aa51948a8577d4ff1e13ac8626a357e765"
+}

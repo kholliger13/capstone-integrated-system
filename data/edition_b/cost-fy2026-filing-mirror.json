@@ -1,0 +1,13 @@
+{
+  "accession": "0000909832-26-000093",
+  "edgar_filing": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+  "edgar_filing_index": "https://www.sec.gov/Archives/edgar/data/909832/0000909832-26-000093-index.html",
+  "download_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000909832/2c4e89b7-09a5-4eca-8e68-1b67044722fb.html",
+  "download_note": "Mirrored filing HTML. Direct SEC downloads returned HTTP 403. Cover-page count and filing date independently verified on EDGAR.",
+  "retrieved_at_utc": "2026-12-04T18:10:51.549918+00:00",
+  "fiscal_year_end": "2026-08-30",
+  "filing_date": "2026-10-07",
+  "cover_page_common_shares_outstanding": 443129349,
+  "shares_as_of": "2026-09-29",
+  "sha256": "1c504d88aa245cba113e7998f0e1eff5be85519905e294344697daf89ca91c70"
+}

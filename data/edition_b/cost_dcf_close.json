@@ -1,0 +1,10 @@
+{
+  "source": "https://finance.yahoo.com/quote/COST/history/",
+  "retrieved_at_utc": "2026-12-04T18:09:25.923382+00:00",
+  "yfinance_version": "1.7.0",
+  "interval": "1d",
+  "field": "Close",
+  "basis": "Unadjusted close for the DCF",
+  "currency": "USD",
+  "sha256": "d5c715936311ea10333866619a38c6dba637e8a541cc48abf83ef406fcf0529e"
+}
