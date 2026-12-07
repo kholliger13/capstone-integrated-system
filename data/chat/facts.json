@@ -1,0 +1,1222 @@
+{
+  "facts": [
+    {
+      "id": "valuation_a",
+      "statement": "Edition A reference price, financing rates and decision date.",
+      "values": [
+        {
+          "label": "close",
+          "value": "914.80",
+          "unit": "USD/share"
+        },
+        {
+          "label": "price date",
+          "value": "2025-10-08",
+          "unit": "date"
+        },
+        {
+          "label": "WACC",
+          "value": "8.012208",
+          "unit": "%"
+        },
+        {
+          "label": "cost of equity",
+          "value": "8.091033",
+          "unit": "%"
+        },
+        {
+          "label": "DGS10 yield",
+          "value": "4.18",
+          "unit": "%"
+        }
+      ],
+      "source_file": "data/handoff/valuation_output.json",
+      "as_of": "2025-10-08"
+    },
+    {
+      "id": "valuation_a_downside",
+      "statement": "Edition A downside continuity DCF and compound implied returns.",
+      "values": [
+        {
+          "label": "lease-interest allocation",
+          "value": "0",
+          "unit": "USD millions"
+        },
+        {
+          "label": "intrinsic value at allocation 0",
+          "value": "207.60",
+          "unit": "USD/share"
+        },
+        {
+          "label": "3-year compound return at allocation 0",
+          "value": "-34.0690",
+          "unit": "%"
+        },
+        {
+          "label": "5-year compound return at allocation 0",
+          "value": "-19.6530",
+          "unit": "%"
+        },
+        {
+          "label": "10-year compound return at allocation 0",
+          "value": "-6.8078",
+          "unit": "%"
+        },
+        {
+          "label": "lease-interest allocation",
+          "value": "63",
+          "unit": "USD millions"
+        },
+        {
+          "label": "intrinsic value at allocation 63",
+          "value": "209.83",
+          "unit": "USD/share"
+        },
+        {
+          "label": "3-year compound return at allocation 63",
+          "value": "-33.8341",
+          "unit": "%"
+        },
+        {
+          "label": "5-year compound return at allocation 63",
+          "value": "-19.4814",
+          "unit": "%"
+        },
+        {
+          "label": "10-year compound return at allocation 63",
+          "value": "-6.7083",
+          "unit": "%"
+        },
+        {
+          "label": "convergence horizon",
+          "value": "3",
+          "unit": "years"
+        },
+        {
+          "label": "convergence horizon",
+          "value": "5",
+          "unit": "years"
+        },
+        {
+          "label": "convergence horizon",
+          "value": "10",
+          "unit": "years"
+        }
+      ],
+      "source_file": "data/handoff/valuation_output.json",
+      "as_of": "2025-10-08"
+    },
+    {
+      "id": "valuation_a_base",
+      "statement": "Edition A base continuity DCF and compound implied returns.",
+      "values": [
+        {
+          "label": "lease-interest allocation",
+          "value": "0",
+          "unit": "USD millions"
+        },
+        {
+          "label": "intrinsic value at allocation 0",
+          "value": "264.95",
+          "unit": "USD/share"
+        },
+        {
+          "label": "3-year compound return at allocation 0",
+          "value": "-28.4840",
+          "unit": "%"
+        },
+        {
+          "label": "5-year compound return at allocation 0",
+          "value": "-15.6359",
+          "unit": "%"
+        },
+        {
+          "label": "10-year compound return at allocation 0",
+          "value": "-4.5065",
+          "unit": "%"
+        },
+        {
+          "label": "lease-interest allocation",
+          "value": "63",
+          "unit": "USD millions"
+        },
+        {
+          "label": "intrinsic value at allocation 63",
+          "value": "267.45",
+          "unit": "USD/share"
+        },
+        {
+          "label": "3-year compound return at allocation 63",
+          "value": "-28.2600",
+          "unit": "%"
+        },
+        {
+          "label": "5-year compound return at allocation 63",
+          "value": "-15.4775",
+          "unit": "%"
+        },
+        {
+          "label": "10-year compound return at allocation 63",
+          "value": "-4.4169",
+          "unit": "%"
+        },
+        {
+          "label": "convergence horizon",
+          "value": "3",
+          "unit": "years"
+        },
+        {
+          "label": "convergence horizon",
+          "value": "5",
+          "unit": "years"
+        },
+        {
+          "label": "convergence horizon",
+          "value": "10",
+          "unit": "years"
+        }
+      ],
+      "source_file": "data/handoff/valuation_output.json",
+      "as_of": "2025-10-08"
+    },
+    {
+      "id": "valuation_a_upside",
+      "statement": "Edition A upside continuity DCF and compound implied returns.",
+      "values": [
+        {
+          "label": "lease-interest allocation",
+          "value": "0",
+          "unit": "USD millions"
+        },
+        {
+          "label": "intrinsic value at allocation 0",
+          "value": "305.17",
+          "unit": "USD/share"
+        },
+        {
+          "label": "3-year compound return at allocation 0",
+          "value": "-25.0342",
+          "unit": "%"
+        },
+        {
+          "label": "5-year compound return at allocation 0",
+          "value": "-13.2172",
+          "unit": "%"
+        },
+        {
+          "label": "10-year compound return at allocation 0",
+          "value": "-3.1473",
+          "unit": "%"
+        },
+        {
+          "label": "lease-interest allocation",
+          "value": "63",
+          "unit": "USD millions"
+        },
+        {
+          "label": "intrinsic value at allocation 63",
+          "value": "307.78",
+          "unit": "USD/share"
+        },
+        {
+          "label": "3-year compound return at allocation 63",
+          "value": "-24.8214",
+          "unit": "%"
+        },
+        {
+          "label": "5-year compound return at allocation 63",
+          "value": "-13.0694",
+          "unit": "%"
+        },
+        {
+          "label": "10-year compound return at allocation 63",
+          "value": "-3.0649",
+          "unit": "%"
+        },
+        {
+          "label": "convergence horizon",
+          "value": "3",
+          "unit": "years"
+        },
+        {
+          "label": "convergence horizon",
+          "value": "5",
+          "unit": "years"
+        },
+        {
+          "label": "convergence horizon",
+          "value": "10",
+          "unit": "years"
+        }
+      ],
+      "source_file": "data/handoff/valuation_output.json",
+      "as_of": "2025-10-08"
+    },
+    {
+      "id": "valuation_b",
+      "statement": "Edition B reference price, financing rates and decision date.",
+      "values": [
+        {
+          "label": "close",
+          "value": "982.73",
+          "unit": "USD/share"
+        },
+        {
+          "label": "price date",
+          "value": "2026-10-28",
+          "unit": "date"
+        },
+        {
+          "label": "WACC",
+          "value": "8.812082",
+          "unit": "%"
+        },
+        {
+          "label": "cost of equity",
+          "value": "8.901033",
+          "unit": "%"
+        },
+        {
+          "label": "DGS10 yield",
+          "value": "4.99",
+          "unit": "%"
+        }
+      ],
+      "source_file": "data/handoff/valuation_output.json",
+      "as_of": "2026-10-29"
+    },
+    {
+      "id": "valuation_b_downside",
+      "statement": "Edition B downside continuity DCF and compound implied returns.",
+      "values": [
+        {
+          "label": "lease-interest allocation",
+          "value": "0",
+          "unit": "USD millions"
+        },
+        {
+          "label": "intrinsic value at allocation 0",
+          "value": "213.63",
+          "unit": "USD/share"
+        },
+        {
+          "label": "3-year compound return at allocation 0",
+          "value": "-34.5203",
+          "unit": "%"
+        },
+        {
+          "label": "5-year compound return at allocation 0",
+          "value": "-19.7441",
+          "unit": "%"
+        },
+        {
+          "label": "10-year compound return at allocation 0",
+          "value": "-6.5123",
+          "unit": "%"
+        },
+        {
+          "label": "lease-interest allocation",
+          "value": "63",
+          "unit": "USD millions"
+        },
+        {
+          "label": "intrinsic value at allocation 63",
+          "value": "215.56",
+          "unit": "USD/share"
+        },
+        {
+          "label": "3-year compound return at allocation 63",
+          "value": "-34.3235",
+          "unit": "%"
+        },
+        {
+          "label": "5-year compound return at allocation 63",
+          "value": "-19.5995",
+          "unit": "%"
+        },
+        {
+          "label": "10-year compound return at allocation 63",
+          "value": "-6.4281",
+          "unit": "%"
+        },
+        {
+          "label": "convergence horizon",
+          "value": "3",
+          "unit": "years"
+        },
+        {
+          "label": "convergence horizon",
+          "value": "5",
+          "unit": "years"
+        },
+        {
+          "label": "convergence horizon",
+          "value": "10",
+          "unit": "years"
+        }
+      ],
+      "source_file": "data/handoff/valuation_output.json",
+      "as_of": "2026-10-29"
+    },
+    {
+      "id": "valuation_b_base",
+      "statement": "Edition B base continuity DCF and compound implied returns.",
+      "values": [
+        {
+          "label": "lease-interest allocation",
+          "value": "0",
+          "unit": "USD millions"
+        },
+        {
+          "label": "intrinsic value at allocation 0",
+          "value": "269.25",
+          "unit": "USD/share"
+        },
+        {
+          "label": "3-year compound return at allocation 0",
+          "value": "-29.2700",
+          "unit": "%"
+        },
+        {
+          "label": "5-year compound return at allocation 0",
+          "value": "-15.9428",
+          "unit": "%"
+        },
+        {
+          "label": "10-year compound return at allocation 0",
+          "value": "-4.3239",
+          "unit": "%"
+        },
+        {
+          "label": "lease-interest allocation",
+          "value": "63",
+          "unit": "USD millions"
+        },
+        {
+          "label": "intrinsic value at allocation 63",
+          "value": "271.41",
+          "unit": "USD/share"
+        },
+        {
+          "label": "3-year compound return at allocation 63",
+          "value": "-29.0811",
+          "unit": "%"
+        },
+        {
+          "label": "5-year compound return at allocation 63",
+          "value": "-15.8082",
+          "unit": "%"
+        },
+        {
+          "label": "10-year compound return at allocation 63",
+          "value": "-4.2473",
+          "unit": "%"
+        },
+        {
+          "label": "convergence horizon",
+          "value": "3",
+          "unit": "years"
+        },
+        {
+          "label": "convergence horizon",
+          "value": "5",
+          "unit": "years"
+        },
+        {
+          "label": "convergence horizon",
+          "value": "10",
+          "unit": "years"
+        }
+      ],
+      "source_file": "data/handoff/valuation_output.json",
+      "as_of": "2026-10-29"
+    },
+    {
+      "id": "valuation_b_upside",
+      "statement": "Edition B upside continuity DCF and compound implied returns.",
+      "values": [
+        {
+          "label": "lease-interest allocation",
+          "value": "0",
+          "unit": "USD millions"
+        },
+        {
+          "label": "intrinsic value at allocation 0",
+          "value": "308.01",
+          "unit": "USD/share"
+        },
+        {
+          "label": "3-year compound return at allocation 0",
+          "value": "-26.0266",
+          "unit": "%"
+        },
+        {
+          "label": "5-year compound return at allocation 0",
+          "value": "-13.6508",
+          "unit": "%"
+        },
+        {
+          "label": "10-year compound return at allocation 0",
+          "value": "-3.0283",
+          "unit": "%"
+        },
+        {
+          "label": "lease-interest allocation",
+          "value": "63",
+          "unit": "USD millions"
+        },
+        {
+          "label": "intrinsic value at allocation 63",
+          "value": "310.27",
+          "unit": "USD/share"
+        },
+        {
+          "label": "3-year compound return at allocation 63",
+          "value": "-25.8464",
+          "unit": "%"
+        },
+        {
+          "label": "5-year compound return at allocation 63",
+          "value": "-13.5247",
+          "unit": "%"
+        },
+        {
+          "label": "10-year compound return at allocation 63",
+          "value": "-2.9575",
+          "unit": "%"
+        },
+        {
+          "label": "convergence horizon",
+          "value": "3",
+          "unit": "years"
+        },
+        {
+          "label": "convergence horizon",
+          "value": "5",
+          "unit": "years"
+        },
+        {
+          "label": "convergence horizon",
+          "value": "10",
+          "unit": "years"
+        }
+      ],
+      "source_file": "data/handoff/valuation_output.json",
+      "as_of": "2026-10-29"
+    },
+    {
+      "id": "cost_return_sources",
+      "statement": "Edition B base COST return inputs use the same historical portfolio window. Only expected COST return changes between modes.",
+      "values": [
+        {
+          "label": "Historical annual arithmetic return",
+          "value": "16.3262",
+          "unit": "%"
+        },
+        {
+          "label": "DCF-implied annual compound return",
+          "value": "-15.9428",
+          "unit": "%"
+        },
+        {
+          "label": "COST annualized volatility",
+          "value": "23.2281",
+          "unit": "%"
+        },
+        {
+          "label": "DCF-implied annual arithmetic return",
+          "value": "-13.2451",
+          "unit": "%"
+        },
+        {
+          "label": "lease-interest allocation",
+          "value": "0",
+          "unit": "USD millions"
+        },
+        {
+          "label": "convergence horizon",
+          "value": "5",
+          "unit": "years"
+        }
+      ],
+      "source_file": "docs/contradiction-test.md",
+      "as_of": "2026-10-29"
+    },
+    {
+      "id": "portfolio_historical",
+      "statement": "Edition B base Historical minimum-volatility portfolio. The engine compares feasible mixes under the same mandate.",
+      "values": [
+        {
+          "label": "direct COST",
+          "value": "5.00",
+          "unit": "%"
+        },
+        {
+          "label": "indirect COST",
+          "value": "0.0000",
+          "unit": "%"
+        },
+        {
+          "label": "total COST",
+          "value": "5.0000",
+          "unit": "%"
+        },
+        {
+          "label": "portfolio annual arithmetic return",
+          "value": "8.1170",
+          "unit": "%"
+        },
+        {
+          "label": "portfolio annualized volatility",
+          "value": "11.4197",
+          "unit": "%"
+        }
+      ],
+      "source_file": "docs/contradiction-test.md",
+      "as_of": "2026-10-29"
+    },
+    {
+      "id": "portfolio_dcf",
+      "statement": "Edition B base DCF-implied minimum-volatility portfolio. The engine compares feasible mixes under the same mandate.",
+      "values": [
+        {
+          "label": "direct COST",
+          "value": "0.00",
+          "unit": "%"
+        },
+        {
+          "label": "indirect COST",
+          "value": "0.3595",
+          "unit": "%"
+        },
+        {
+          "label": "total COST",
+          "value": "0.3595",
+          "unit": "%"
+        },
+        {
+          "label": "portfolio annual arithmetic return",
+          "value": "8.3063",
+          "unit": "%"
+        },
+        {
+          "label": "portfolio annualized volatility",
+          "value": "11.4256",
+          "unit": "%"
+        }
+      ],
+      "source_file": "docs/contradiction-test.md",
+      "as_of": "2026-10-29"
+    },
+    {
+      "id": "portfolio_rules",
+      "statement": "The portfolio minimum-volatility grid applies the objective, reserve floor and COST issuer cap. Full direct COST implies zero QQQ weight.",
+      "values": [
+        {
+          "label": "portfolio arithmetic return objective",
+          "value": "8",
+          "unit": "%"
+        },
+        {
+          "label": "LQD plus TLT floor",
+          "value": "20",
+          "unit": "%"
+        },
+        {
+          "label": "direct and QQQ-mediated COST cap",
+          "value": "5",
+          "unit": "%"
+        },
+        {
+          "label": "capped grid mixes per mode",
+          "value": "95634",
+          "unit": "count"
+        }
+      ],
+      "source_file": "docs/interface-audit.md",
+      "as_of": "2026-10-29"
+    },
+    {
+      "id": "entry_downside",
+      "statement": "Edition B downside conditional highest passing prices. The hurdle measures compound return; entry measures direct COST selected by the optimizer.",
+      "values": [
+        {
+          "label": "full hurdle",
+          "value": "232.50",
+          "unit": "USD/share"
+        },
+        {
+          "label": "full optimizer",
+          "value": "201.80",
+          "unit": "USD/share"
+        },
+        {
+          "label": "fixed hurdle",
+          "value": "222.68",
+          "unit": "USD/share"
+        },
+        {
+          "label": "fixed optimizer",
+          "value": "191.67",
+          "unit": "USD/share"
+        },
+        {
+          "label": "compound hurdle",
+          "value": "8",
+          "unit": "%"
+        },
+        {
+          "label": "optimizer direct COST target",
+          "value": "5",
+          "unit": "%"
+        },
+        {
+          "label": "lease-interest allocation",
+          "value": "0",
+          "unit": "USD millions"
+        },
+        {
+          "label": "convergence horizon",
+          "value": "5",
+          "unit": "years"
+        }
+      ],
+      "source_file": "docs/entry-price.md",
+      "as_of": "2026-10-29"
+    },
+    {
+      "id": "entry_base",
+      "statement": "Edition B base conditional highest passing prices. The hurdle measures compound return; entry measures direct COST selected by the optimizer.",
+      "values": [
+        {
+          "label": "full hurdle",
+          "value": "290.08",
+          "unit": "USD/share"
+        },
+        {
+          "label": "full optimizer",
+          "value": "251.44",
+          "unit": "USD/share"
+        },
+        {
+          "label": "fixed hurdle",
+          "value": "280.66",
+          "unit": "USD/share"
+        },
+        {
+          "label": "fixed optimizer",
+          "value": "241.58",
+          "unit": "USD/share"
+        },
+        {
+          "label": "compound hurdle",
+          "value": "8",
+          "unit": "%"
+        },
+        {
+          "label": "optimizer direct COST target",
+          "value": "5",
+          "unit": "%"
+        },
+        {
+          "label": "lease-interest allocation",
+          "value": "0",
+          "unit": "USD millions"
+        },
+        {
+          "label": "convergence horizon",
+          "value": "5",
+          "unit": "years"
+        }
+      ],
+      "source_file": "docs/entry-price.md",
+      "as_of": "2026-10-29"
+    },
+    {
+      "id": "entry_upside",
+      "statement": "Edition B upside conditional highest passing prices. The hurdle measures compound return; entry measures direct COST selected by the optimizer.",
+      "values": [
+        {
+          "label": "full hurdle",
+          "value": "330.11",
+          "unit": "USD/share"
+        },
+        {
+          "label": "full optimizer",
+          "value": "285.95",
+          "unit": "USD/share"
+        },
+        {
+          "label": "fixed hurdle",
+          "value": "321.07",
+          "unit": "USD/share"
+        },
+        {
+          "label": "fixed optimizer",
+          "value": "276.36",
+          "unit": "USD/share"
+        },
+        {
+          "label": "compound hurdle",
+          "value": "8",
+          "unit": "%"
+        },
+        {
+          "label": "optimizer direct COST target",
+          "value": "5",
+          "unit": "%"
+        },
+        {
+          "label": "lease-interest allocation",
+          "value": "0",
+          "unit": "USD millions"
+        },
+        {
+          "label": "convergence horizon",
+          "value": "5",
+          "unit": "years"
+        }
+      ],
+      "source_file": "docs/entry-price.md",
+      "as_of": "2026-10-29"
+    },
+    {
+      "id": "reverse_a",
+      "statement": "Project 1 Edition A required merchandise gross margin for each allocation.",
+      "values": [
+        {
+          "label": "required margin at allocation 0",
+          "value": "17.1146",
+          "unit": "%"
+        },
+        {
+          "label": "required margin at allocation 63",
+          "value": "17.0912",
+          "unit": "%"
+        }
+      ],
+      "source_file": "data/committee/costco_project1_reverse_dcf.md",
+      "as_of": "2025-10-08"
+    },
+    {
+      "id": "reverse_b",
+      "statement": "Edition B reverse DCF holds the operating assumptions and market-price WACC fixed and solves the required merchandise gross margin.",
+      "values": [
+        {
+          "label": "required gross margin at allocation 0",
+          "value": "18.1163",
+          "unit": "%"
+        },
+        {
+          "label": "required gross margin at allocation 63",
+          "value": "18.0951",
+          "unit": "%"
+        },
+        {
+          "label": "reported FY2026 merchandise gross margin",
+          "value": "11.0911",
+          "unit": "%"
+        },
+        {
+          "label": "matched close",
+          "value": "982.73",
+          "unit": "USD/share"
+        }
+      ],
+      "source_file": "docs/reverse-dcf-edition-b.md",
+      "as_of": "2026-10-29"
+    },
+    {
+      "id": "evidence_assessment",
+      "statement": "The conservative guarded label is does_not_support. BASE is the decision scenario. UPSIDE is also credible only when the guarded label supports material expansion.",
+      "values": [
+        {
+          "label": "runs on most common effective label",
+          "value": "3",
+          "unit": "count"
+        },
+        {
+          "label": "evidence runs",
+          "value": "3",
+          "unit": "count"
+        }
+      ],
+      "source_file": "data/ai_runs/margin_evidence_latest.json",
+      "as_of": "2026-12-07"
+    },
+    {
+      "id": "evidence_driver_a",
+      "statement": "Verified Item 7 quote. IEEPA tariff refunds, net of investment in price reductions for members, positively impacted gross margin by three basis points.",
+      "values": [
+        {
+          "label": "verified Item 7 wording",
+          "value": "IEEPA tariff refunds, net of investment in price reductions for members, positively impacted gross margin by three basis points.",
+          "unit": "source text"
+        },
+        {
+          "label": "SEC filing form",
+          "value": "10-K",
+          "unit": "document"
+        },
+        {
+          "label": "SEC item number",
+          "value": "7",
+          "unit": "number"
+        },
+        {
+          "label": "filing fiscal year",
+          "value": "2026",
+          "unit": "number"
+        }
+      ],
+      "source_file": "data/edition_b/mdna_fy2026.txt",
+      "as_of": "2026-10-07"
+    },
+    {
+      "id": "evidence_driver_b",
+      "statement": "Verified Item 7 quote. The gross margin in core merchandise categories when expressed as a percentage of their own sales increased 15 basis points.",
+      "values": [
+        {
+          "label": "verified Item 7 wording",
+          "value": "The gross margin in core merchandise categories when expressed as a percentage of their own sales increased 15 basis points.",
+          "unit": "source text"
+        },
+        {
+          "label": "SEC filing form",
+          "value": "10-K",
+          "unit": "document"
+        },
+        {
+          "label": "SEC item number",
+          "value": "7",
+          "unit": "number"
+        },
+        {
+          "label": "filing fiscal year",
+          "value": "2026",
+          "unit": "number"
+        }
+      ],
+      "source_file": "data/edition_b/mdna_fy2026.txt",
+      "as_of": "2026-10-07"
+    },
+    {
+      "id": "evidence_driver_c",
+      "statement": "Verified Item 7 quote. Gross margin percentage decreased three basis points. Excluding the impact of gasoline price inflation on net sales, gross margin percentage was 11.22%, an increase of 10 basis points.",
+      "values": [
+        {
+          "label": "verified Item 7 wording",
+          "value": "Gross margin percentage decreased three basis points. Excluding the impact of gasoline price inflation on net sales, gross margin percentage was 11.22%, an increase of 10 basis points.",
+          "unit": "source text"
+        },
+        {
+          "label": "SEC filing form",
+          "value": "10-K",
+          "unit": "document"
+        },
+        {
+          "label": "SEC item number",
+          "value": "7",
+          "unit": "number"
+        },
+        {
+          "label": "filing fiscal year",
+          "value": "2026",
+          "unit": "number"
+        }
+      ],
+      "source_file": "data/edition_b/mdna_fy2026.txt",
+      "as_of": "2026-10-07"
+    },
+    {
+      "id": "evidence_driver_d",
+      "statement": "Verified Item 7 quote. This increase was positively impacted by 19 basis points in warehouse ancillary and other businesses, primarily gasoline and pharmacy, offset by an 11 basis point decrease in core merchandise categories.",
+      "values": [
+        {
+          "label": "verified Item 7 wording",
+          "value": "This increase was positively impacted by 19 basis points in warehouse ancillary and other businesses, primarily gasoline and pharmacy, offset by an 11 basis point decrease in core merchandise categories.",
+          "unit": "source text"
+        },
+        {
+          "label": "SEC filing form",
+          "value": "10-K",
+          "unit": "document"
+        },
+        {
+          "label": "SEC item number",
+          "value": "7",
+          "unit": "number"
+        },
+        {
+          "label": "filing fiscal year",
+          "value": "2026",
+          "unit": "number"
+        }
+      ],
+      "source_file": "data/edition_b/mdna_fy2026.txt",
+      "as_of": "2026-10-07"
+    },
+    {
+      "id": "evidence_driver_e",
+      "statement": "Verified Item 7 quote. A higher penetration of gasoline sales will generally lower our gross margin percentage.",
+      "values": [
+        {
+          "label": "verified Item 7 wording",
+          "value": "A higher penetration of gasoline sales will generally lower our gross margin percentage.",
+          "unit": "source text"
+        },
+        {
+          "label": "SEC filing form",
+          "value": "10-K",
+          "unit": "document"
+        },
+        {
+          "label": "SEC item number",
+          "value": "7",
+          "unit": "number"
+        },
+        {
+          "label": "filing fiscal year",
+          "value": "2026",
+          "unit": "number"
+        }
+      ],
+      "source_file": "data/edition_b/mdna_fy2026.txt",
+      "as_of": "2026-10-07"
+    },
+    {
+      "id": "evidence_driver_f",
+      "statement": "Verified Item 7 quote. IEEPA tariff refunds, net of investment in price reductions for members, positively impacted gross margin by three basis points",
+      "values": [
+        {
+          "label": "verified Item 7 wording",
+          "value": "IEEPA tariff refunds, net of investment in price reductions for members, positively impacted gross margin by three basis points",
+          "unit": "source text"
+        },
+        {
+          "label": "SEC filing form",
+          "value": "10-K",
+          "unit": "document"
+        },
+        {
+          "label": "SEC item number",
+          "value": "7",
+          "unit": "number"
+        },
+        {
+          "label": "filing fiscal year",
+          "value": "2026",
+          "unit": "number"
+        }
+      ],
+      "source_file": "data/edition_b/mdna_fy2026.txt",
+      "as_of": "2026-10-07"
+    },
+    {
+      "id": "evidence_driver_g",
+      "statement": "Verified Item 7 quote. A higher penetration of gasoline sales will generally lower our gross margin percentage",
+      "values": [
+        {
+          "label": "verified Item 7 wording",
+          "value": "A higher penetration of gasoline sales will generally lower our gross margin percentage",
+          "unit": "source text"
+        },
+        {
+          "label": "SEC filing form",
+          "value": "10-K",
+          "unit": "document"
+        },
+        {
+          "label": "SEC item number",
+          "value": "7",
+          "unit": "number"
+        },
+        {
+          "label": "filing fiscal year",
+          "value": "2026",
+          "unit": "number"
+        }
+      ],
+      "source_file": "data/edition_b/mdna_fy2026.txt",
+      "as_of": "2026-10-07"
+    },
+    {
+      "id": "evidence_driver_h",
+      "statement": "Verified Item 7 quote. offset by an 11 basis point decrease in core merchandise categories",
+      "values": [
+        {
+          "label": "verified Item 7 wording",
+          "value": "offset by an 11 basis point decrease in core merchandise categories",
+          "unit": "source text"
+        },
+        {
+          "label": "SEC filing form",
+          "value": "10-K",
+          "unit": "document"
+        },
+        {
+          "label": "SEC item number",
+          "value": "7",
+          "unit": "number"
+        },
+        {
+          "label": "filing fiscal year",
+          "value": "2026",
+          "unit": "number"
+        }
+      ],
+      "source_file": "data/edition_b/mdna_fy2026.txt",
+      "as_of": "2026-10-07"
+    },
+    {
+      "id": "limits_assumptions",
+      "statement": "Beta and ERP are carried over from Edition A. Edition B operating assumptions were carried over. Terminal value is a large part of the modeled enterprise value. The system cannot establish whether these assumptions will hold.",
+      "values": [
+        {
+          "label": "base terminal share of enterprise value",
+          "value": "77.48",
+          "unit": "%"
+        }
+      ],
+      "source_file": "pages/3_Committee.py",
+      "as_of": "2026-10-29"
+    },
+    {
+      "id": "limits_history",
+      "statement": "Historical means and correlations describe the sample. They cannot establish future returns or the exact QQQ holding at the decision date.",
+      "values": [
+        {
+          "label": "monthly return observations",
+          "value": "59",
+          "unit": "count"
+        },
+        {
+          "label": "QQQ holdings snapshot",
+          "value": "2026-06-30",
+          "unit": "date"
+        },
+        {
+          "label": "QQQ filing date",
+          "value": "2026-08-28",
+          "unit": "date"
+        },
+        {
+          "label": "COST weight in QQQ",
+          "value": "1.797536029512",
+          "unit": "%"
+        }
+      ],
+      "source_file": "docs/interface-audit.md",
+      "as_of": "2026-10-29"
+    },
+    {
+      "id": "limits_quality",
+      "statement": "The Buffett checks summarize the reported financial ratios and cash flows. They cannot establish a durable moat.",
+      "values": [],
+      "source_file": "data/committee/COST_numbers.md",
+      "as_of": "2026-11-03"
+    },
+    {
+      "id": "trigger_price",
+      "statement": "Candidate trigger: closing price at or below the Edition B base compound hurdle.",
+      "values": [
+        {
+          "label": "frozen comparison price",
+          "value": "982.73",
+          "unit": "USD/share"
+        },
+        {
+          "label": "base hurdle",
+          "value": "290.08",
+          "unit": "USD/share"
+        }
+      ],
+      "source_file": "docs/entry-price.md",
+      "as_of": "2026-10-29"
+    },
+    {
+      "id": "trigger_margin",
+      "statement": "Candidate trigger: reported merchandise gross margin in a new 10-K at or above the zero-allocation Edition B reverse-DCF margin.",
+      "values": [
+        {
+          "label": "reported FY2026 margin",
+          "value": "11.0911",
+          "unit": "%"
+        },
+        {
+          "label": "required margin",
+          "value": "18.1163",
+          "unit": "%"
+        }
+      ],
+      "source_file": "docs/reverse-dcf-edition-b.md",
+      "as_of": "2026-10-29"
+    },
+    {
+      "id": "trigger_rate",
+      "statement": "Candidate trigger: DGS10 moves by more than one percentage point from the Edition B rate.",
+      "values": [
+        {
+          "label": "baseline DGS10",
+          "value": "4.99",
+          "unit": "%"
+        },
+        {
+          "label": "absolute change threshold",
+          "value": "1",
+          "unit": "pp"
+        }
+      ],
+      "source_file": "pages/3_Committee.py",
+      "as_of": "2026-10-29"
+    },
+    {
+      "id": "trigger_cap",
+      "statement": "Candidate trigger: proposed direct plus QQQ-mediated COST exposure exceeds the issuer cap.",
+      "values": [
+        {
+          "label": "Historical current total",
+          "value": "5.0000",
+          "unit": "%"
+        },
+        {
+          "label": "DCF-implied current total",
+          "value": "0.3595",
+          "unit": "%"
+        },
+        {
+          "label": "cap",
+          "value": "5",
+          "unit": "%"
+        }
+      ],
+      "source_file": "pages/3_Committee.py",
+      "as_of": "2026-10-29"
+    },
+    {
+      "id": "interface_contract",
+      "statement": "The portfolio consumes the valuation JSON. Valuation uses unadjusted close and the portfolio uses adjusted monthly closes. Historic monthly arithmetic means are annualized, and the DCF compound return receives a variance adjustment. Percent and dollars per share are distinct units.",
+      "values": [],
+      "source_file": "docs/interface-audit.md",
+      "as_of": "2026-10-29"
+    },
+    {
+      "id": "test_record",
+      "statement": "The recorded capstone suite ran against its frozen source fingerprint. This fact describes the archived run on its stated date.",
+      "values": [
+        {
+          "label": "recorded test results",
+          "value": "40",
+          "unit": "count"
+        },
+        {
+          "label": "archived suite status",
+          "value": "passed",
+          "unit": "label"
+        }
+      ],
+      "source_file": "data/scorecard.json",
+      "as_of": "2026-12-07"
+    }
+  ]
+}
