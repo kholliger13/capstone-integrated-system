@@ -23,6 +23,17 @@ class ChatGuardTests(unittest.TestCase):
             with self.subTest(answer=answer):
                 self.assertEqual(guard_chat(raw(answer), FACTS)["verdict"], "PASS")
 
+    def test_allowlisted_identifiers_are_not_numeric_figures(self):
+        for label in ("10-K", "10‑K", "10-Q", "Form 10-K", "Item 7", "S&P 500", "Nasdaq-100", "FY2026"):
+            with self.subTest(label=label):
+                self.assertEqual(guard_chat(raw(f"{label}: base value is $269.25."), FACTS)["verdict"], "PASS")
+
+    def test_identifiers_do_not_exempt_nearby_or_non_identifier_numbers(self):
+        for answer in ("Form 10‑K: value is $1,000.", "Item 7.5% was stated.", "S&P 900 was stated.",
+                       "FY2026 had a return of 11%."):
+            with self.subTest(answer=answer):
+                self.assertEqual(guard_chat(raw(answer), FACTS)["verdict"], "BLOCKED")
+
     def test_invented_number_is_blocked(self):
         result = guard_chat(raw("The value is $1,000."), FACTS)
         self.assertEqual(result["verdict"], "BLOCKED")

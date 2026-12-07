@@ -11,7 +11,7 @@ from ai.genai_client import ROOT, api_key, call_genai, utc_now
 FACTS = ROOT / "data/chat/facts.json"
 REPLAY = ROOT / "data/chat/replay.json"
 LOGS = ROOT / "data/chat_logs"
-PROMPT = ROOT / "ai/prompts/analyst_chat_v1.txt"
+PROMPT = ROOT / "ai/prompts/analyst_chat_v2.txt"
 MODEL = "gpt-oss:120b"
 
 

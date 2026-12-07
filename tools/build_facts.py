@@ -83,12 +83,19 @@ def build_facts():
           value("capped grid mixes per mode", portfolio["mixes_tested"]["Historical"], "count")],
          "docs/interface-audit.md", decision)
     for case, modes in entry["scenarios"].items():
-        fact(f"entry_{case}", f"Edition B {case} conditional highest passing prices. The hurdle measures compound return; entry measures direct COST selected by the optimizer.",
-             [price(f"{method} {kind}", row["highest_cent"]) for method, endpoints in modes.items()
-              for kind, row in endpoints.items() if row["status"] == "solved"]
-             + [percent("compound hurdle", OBJECTIVE, 0), percent("optimizer direct COST target", CAP, 0),
-                value("lease-interest allocation", 0, "USD millions"), value("convergence horizon", 5, "years")],
-             "docs/entry-price.md", decision)
+        for kind, fact_id, meaning, condition in (
+            ("hurdle", "hurdle_price_8pct_compound",
+             "The continuous hurdle is the price at which the five-year implied compound return equals 8%. The reported price is the highest passing cent.",
+             percent("compound return objective", OBJECTIVE, 0)),
+            ("optimizer", "optimizer_entry_price_5pct",
+             "This is the highest price at which the optimizer selects 5% direct COST under the portfolio mandate, including QQQ look-through.",
+             percent("optimizer direct COST weight", CAP, 0)),
+        ):
+            fact(f"{fact_id}_{case}", f"Edition B {case} scenario. {meaning}",
+                 [price(f"{method} cent threshold", result[kind]["highest_cent"])
+                  for method, result in modes.items() if result[kind]["status"] == "solved"]
+                 + [condition, value("lease-interest allocation", 0, "USD millions"),
+                    value("convergence horizon", 5, "years")], "docs/entry-price.md", decision)
 
     reverse_a_path = "data/committee/costco_project1_reverse_dcf.md"
     legacy = (ROOT / reverse_a_path).read_text()

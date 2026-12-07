@@ -31,10 +31,17 @@ if not api_key():
     st.info("Live chat needs GENAI_API_KEY. These recorded questions use the frozen facts and guard.")
     try:
         replay = json.loads(REPLAY.read_text())
-        if replay["fact_sha256"] != hashlib.sha256(FACTS.read_bytes()).hexdigest():
-            st.caption("This replay used an earlier frozen fact snapshot.")
-        for record in replay["interactions"]:
+        latest_hash = replay.get("v2_fact_sha256", replay["fact_sha256"])
+        if latest_hash != hashlib.sha256(FACTS.read_bytes()).hexdigest():
+            st.caption("The latest replay used an earlier frozen fact snapshot.")
+        revisions = {item["question_number"]: item for item in replay.get("revisions", [])}
+        for number, record in enumerate(replay["interactions"], 1):
             st.subheader(record["question"])
+            revision = revisions.get(number)
+            if revision:
+                st.caption("Latest replay · v2")
+                show(revision["interaction"])
+                st.caption("Original replay · v1 · earlier fact snapshot")
             show(record)
     except (OSError, ValueError, KeyError) as error:
         st.error(f"Frozen chat replay unavailable. {error}")

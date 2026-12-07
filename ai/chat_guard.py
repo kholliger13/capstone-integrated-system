@@ -40,7 +40,13 @@ PENDING_DECISION = re.compile(
     r"\b(?:the\s+)?committee\s+(?:has\s+)?(?:decided|approved|rejected|voted|will\s+(?:buy|sell|hold|approve|reject))\b",
     re.I,
 )
-DIGIT = re.compile(r"(?P<date>\b\d{4}-\d{2}-\d{2}\b)|(?P<doc>\b10-K\b)|(?P<number>(?<!\d)[+−-]?\$?[+−-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)", re.I)
+IDENTIFIER = re.compile(
+    r"\b(?:(?:form\s+)?10\s*[-‐‑‒–—−]\s*[KQ]|item\s+(?:1[0-6]|[1-9])[A-C]?|"
+    r"S\s*&\s*P\s+500|Nasdaq\s*[-‐‑‒–—−]\s*100|FY\s*\d{4})"
+    r"(?!\w|\.\d|\s*%)",
+    re.I,
+)
+DIGIT = re.compile(r"(?P<date>\b\d{4}-\d{2}-\d{2}\b)|(?P<number>(?<!\d)[+−-]?\$?[+−-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)", re.I)
 SUFFIX = re.compile(
     r"^\s*[-‑]?\s*(?P<unit>%|percent(?:age points?)?|pp\b|basis points?\b|bps\b|USD\s+millions?\b|million\s+dollars?\b|USD\s*/\s*share\b|years?\b|months?\b)",
     re.I,
@@ -77,13 +83,11 @@ def unit_after(text, end, token=""):
 
 def numeric_mentions(text):
     # Analyze prose as text so fact IDs are kept in the separate JSON field.
-    text = text.replace("–", " to ").replace("—", " ")
+    text = IDENTIFIER.sub(" ", text).replace("–", " to ").replace("—", " ")
     for match in DIGIT.finditer(text):
         raw = match.group()
         if match["date"]:
             yield raw, raw, "date"
-        elif match["doc"]:
-            yield raw, raw.upper(), "document"
         else:
             numeric = raw.replace(",", "").replace("$", "").replace("−", "-")
             yield raw, Decimal(numeric), unit_after(text, match.end(), raw)
@@ -99,9 +103,9 @@ def candidates(cited):
             if unit == "source text":
                 for _, number, token_unit in numeric_mentions(item["value"]):
                     yield number, "USD millions" if token_unit == "USD/share" else token_unit
-            elif unit in ("date", "document"):
+            elif unit == "date":
                 yield item["value"], unit
-            elif unit != "label":
+            elif unit not in {"label", "document"}:
                 yield Decimal(item["value"]), unit
 
 

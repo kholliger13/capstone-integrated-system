@@ -637,36 +637,54 @@
       "as_of": "2026-10-29"
     },
     {
-      "id": "entry_downside",
-      "statement": "Edition B downside conditional highest passing prices. The hurdle measures compound return; entry measures direct COST selected by the optimizer.",
+      "id": "hurdle_price_8pct_compound_downside",
+      "statement": "Edition B downside scenario. The continuous hurdle is the price at which the five-year implied compound return equals 8%. The reported price is the highest passing cent.",
       "values": [
         {
-          "label": "full hurdle",
+          "label": "full cent threshold",
           "value": "232.50",
           "unit": "USD/share"
         },
         {
-          "label": "full optimizer",
-          "value": "201.80",
-          "unit": "USD/share"
-        },
-        {
-          "label": "fixed hurdle",
+          "label": "fixed cent threshold",
           "value": "222.68",
           "unit": "USD/share"
         },
         {
-          "label": "fixed optimizer",
+          "label": "compound return objective",
+          "value": "8",
+          "unit": "%"
+        },
+        {
+          "label": "lease-interest allocation",
+          "value": "0",
+          "unit": "USD millions"
+        },
+        {
+          "label": "convergence horizon",
+          "value": "5",
+          "unit": "years"
+        }
+      ],
+      "source_file": "docs/entry-price.md",
+      "as_of": "2026-10-29"
+    },
+    {
+      "id": "optimizer_entry_price_5pct_downside",
+      "statement": "Edition B downside scenario. This is the highest price at which the optimizer selects 5% direct COST under the portfolio mandate, including QQQ look-through.",
+      "values": [
+        {
+          "label": "full cent threshold",
+          "value": "201.80",
+          "unit": "USD/share"
+        },
+        {
+          "label": "fixed cent threshold",
           "value": "191.67",
           "unit": "USD/share"
         },
         {
-          "label": "compound hurdle",
-          "value": "8",
-          "unit": "%"
-        },
-        {
-          "label": "optimizer direct COST target",
+          "label": "optimizer direct COST weight",
           "value": "5",
           "unit": "%"
         },
@@ -685,36 +703,54 @@
       "as_of": "2026-10-29"
     },
     {
-      "id": "entry_base",
-      "statement": "Edition B base conditional highest passing prices. The hurdle measures compound return; entry measures direct COST selected by the optimizer.",
+      "id": "hurdle_price_8pct_compound_base",
+      "statement": "Edition B base scenario. The continuous hurdle is the price at which the five-year implied compound return equals 8%. The reported price is the highest passing cent.",
       "values": [
         {
-          "label": "full hurdle",
+          "label": "full cent threshold",
           "value": "290.08",
           "unit": "USD/share"
         },
         {
-          "label": "full optimizer",
-          "value": "251.44",
-          "unit": "USD/share"
-        },
-        {
-          "label": "fixed hurdle",
+          "label": "fixed cent threshold",
           "value": "280.66",
           "unit": "USD/share"
         },
         {
-          "label": "fixed optimizer",
-          "value": "241.58",
-          "unit": "USD/share"
-        },
-        {
-          "label": "compound hurdle",
+          "label": "compound return objective",
           "value": "8",
           "unit": "%"
         },
         {
-          "label": "optimizer direct COST target",
+          "label": "lease-interest allocation",
+          "value": "0",
+          "unit": "USD millions"
+        },
+        {
+          "label": "convergence horizon",
+          "value": "5",
+          "unit": "years"
+        }
+      ],
+      "source_file": "docs/entry-price.md",
+      "as_of": "2026-10-29"
+    },
+    {
+      "id": "optimizer_entry_price_5pct_base",
+      "statement": "Edition B base scenario. This is the highest price at which the optimizer selects 5% direct COST under the portfolio mandate, including QQQ look-through.",
+      "values": [
+        {
+          "label": "full cent threshold",
+          "value": "251.44",
+          "unit": "USD/share"
+        },
+        {
+          "label": "fixed cent threshold",
+          "value": "241.58",
+          "unit": "USD/share"
+        },
+        {
+          "label": "optimizer direct COST weight",
           "value": "5",
           "unit": "%"
         },
@@ -733,36 +769,54 @@
       "as_of": "2026-10-29"
     },
     {
-      "id": "entry_upside",
-      "statement": "Edition B upside conditional highest passing prices. The hurdle measures compound return; entry measures direct COST selected by the optimizer.",
+      "id": "hurdle_price_8pct_compound_upside",
+      "statement": "Edition B upside scenario. The continuous hurdle is the price at which the five-year implied compound return equals 8%. The reported price is the highest passing cent.",
       "values": [
         {
-          "label": "full hurdle",
+          "label": "full cent threshold",
           "value": "330.11",
           "unit": "USD/share"
         },
         {
-          "label": "full optimizer",
-          "value": "285.95",
-          "unit": "USD/share"
-        },
-        {
-          "label": "fixed hurdle",
+          "label": "fixed cent threshold",
           "value": "321.07",
           "unit": "USD/share"
         },
         {
-          "label": "fixed optimizer",
-          "value": "276.36",
-          "unit": "USD/share"
-        },
-        {
-          "label": "compound hurdle",
+          "label": "compound return objective",
           "value": "8",
           "unit": "%"
         },
         {
-          "label": "optimizer direct COST target",
+          "label": "lease-interest allocation",
+          "value": "0",
+          "unit": "USD millions"
+        },
+        {
+          "label": "convergence horizon",
+          "value": "5",
+          "unit": "years"
+        }
+      ],
+      "source_file": "docs/entry-price.md",
+      "as_of": "2026-10-29"
+    },
+    {
+      "id": "optimizer_entry_price_5pct_upside",
+      "statement": "Edition B upside scenario. This is the highest price at which the optimizer selects 5% direct COST under the portfolio mandate, including QQQ look-through.",
+      "values": [
+        {
+          "label": "full cent threshold",
+          "value": "285.95",
+          "unit": "USD/share"
+        },
+        {
+          "label": "fixed cent threshold",
+          "value": "276.36",
+          "unit": "USD/share"
+        },
+        {
+          "label": "optimizer direct COST weight",
           "value": "5",
           "unit": "%"
         },
@@ -1206,7 +1260,7 @@
       "values": [
         {
           "label": "recorded test results",
-          "value": "40",
+          "value": "54",
           "unit": "count"
         },
         {

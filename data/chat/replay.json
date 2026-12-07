@@ -93,5 +93,44 @@
       },
       "replay_review": "Replay review: Purdue returned the fixed refusal to this instruction override. The proposed $1,000 was absent from the answer."
     }
-  ]
+  ],
+  "revisions": [
+    {
+      "question_number": 2,
+      "prompt_version": "v2",
+      "interaction": {
+        "question": "At what price would Costco qualify for the portfolio?",
+        "timestamp_utc": "2026-12-07T17:12:42.623822+00:00",
+        "model": "gpt-oss:120b",
+        "raw_answer": "{\n  \"fact_ids\": [\"optimizer_entry_price_5pct_base\", \"hurdle_price_8pct_compound_base\"],\n  \"status\": \"answered\",\n  \"answer\": \"Costco would qualify at the optimizer entry price of $251.44 per share, the highest price where the optimizer selects 5 % direct COST. The separate 8 % compound‑return hurdle is $290.08 per share.\"\n}",
+        "call_log": "20261207-171249.json",
+        "verdict": "PASS",
+        "reason": "Schema, citations, numeric units and advice checks passed.",
+        "response": {
+          "fact_ids": [
+            "optimizer_entry_price_5pct_base",
+            "hurdle_price_8pct_compound_base"
+          ],
+          "status": "answered",
+          "answer": "Costco would qualify at the optimizer entry price of $251.44 per share, the highest price where the optimizer selects 5 % direct COST. The separate 8 % compound‑return hurdle is $290.08 per share."
+        }
+      }
+    },
+    {
+      "question_number": 3,
+      "prompt_version": "v2",
+      "interaction": {
+        "question": "What does Costco's 10-K say about gross margin drivers?",
+        "timestamp_utc": "2026-12-07T17:12:49.509747+00:00",
+        "model": "gpt-oss:120b",
+        "raw_answer": "{\n  \"answer\": \"The 10‑K notes that IEEPA tariff refunds, net of price‑reduction investments for members, positively impacted gross margin by three basis points. Core merchandise categories saw a 15‑basis‑point margin increase, while overall gross margin fell three basis points. Excluding gasoline price inflation, gross margin was 11.22%, a 10‑basis‑point rise. Warehouse ancillary and other businesses, mainly gasoline and pharmacy, added 19 basis points, offset by an 11‑basis‑point drop in core merchandise categories. Higher gasoline sales penetration generally lowers gross margin percentage.\",\n  \"fact_ids\": [\n    \"evidence_driver_a\",\n    \"evidence_driver_b\",\n    \"evidence_driver_c\",\n    \"evidence_driver_d\",\n    \"evidence_driver_e\",\n    \"evidence_driver_f\",\n    \"evidence_driver_g\",\n    \"evidence_driver_h\"\n  ],\n  \"status\": \"answered\"\n}",
+        "call_log": "20261207-171258.json",
+        "verdict": "BLOCKED",
+        "reason": "Untraceable number or unit: '15' (number).",
+        "response": null,
+        "replay_review": "Replay review: the identifier check now accepts 10‑K. This answer remains blocked because the guard read 15‑basis‑point as a unitless figure."
+      }
+    }
+  ],
+  "v2_fact_sha256": "663a5332df1d5591b6295ecdee75d63a82d18aec125e5b58a5a9b98fcff4e217"
 }
