@@ -1,0 +1,45 @@
+{
+  "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+  "edgar_filing_index": "https://www.sec.gov/Archives/edgar/data/909832/0000909832-26-000093-index.html",
+  "accession": "0000909832-26-000093",
+  "filing_date": "2026-10-07",
+  "identity_check": "EDGAR index primary-document URL and filing date, plus matching inline XBRL CIK and period.",
+  "retrieval_method": "Manual Chrome browser download by Kayla Holliger after automated SEC requests returned HTTP 403",
+  "retrieved_date": "2026-12-07",
+  "retrieval_time": "Clock time not supplied",
+  "frozen_at_utc": "2026-12-07T16:52:47.324575+00:00",
+  "user_agent": "Chrome; exact User-Agent not recorded",
+  "sha256": "7bd10994e8b23af79c10e89c2b44d717b505cc1632464f27619e201432b36d14",
+  "cross_check": {
+    "net_sales": {
+      "frozen_usd_millions": 297247,
+      "official_usd_millions": 297247,
+      "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "context": "c-4"
+    },
+    "membership_fees": {
+      "frozen_usd_millions": 5907,
+      "official_usd_millions": 5907,
+      "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "context": "c-7"
+    },
+    "ebit": {
+      "frozen_usd_millions": 11685,
+      "official_usd_millions": 11685,
+      "tag": "us-gaap:OperatingIncomeLoss",
+      "context": "c-1"
+    },
+    "net_income": {
+      "frozen_usd_millions": 9226,
+      "official_usd_millions": 9226,
+      "tag": "us-gaap:NetIncomeLoss",
+      "context": "c-1"
+    },
+    "total_assets": {
+      "frozen_usd_millions": 89045,
+      "official_usd_millions": 89045,
+      "tag": "us-gaap:Assets",
+      "context": "c-12"
+    }
+  }
+}

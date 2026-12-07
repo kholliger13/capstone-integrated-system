@@ -1,0 +1,8 @@
+{
+  "source_file": "sec-fy2026-10k.html",
+  "source_file_sha256": "7bd10994e8b23af79c10e89c2b44d717b505cc1632464f27619e201432b36d14",
+  "extraction_method": "lxml XHTML text nodes from the unique Item 7 body heading up to the unique Item 7A body heading, exclusive. Join inline fragments and normalize whitespace within each block, retaining document order.",
+  "character_count": 28708,
+  "word_count": 4399,
+  "sha256": "d34532308a84faf63e7dca0ea8bb128e94948ca8a2d5b7c23167e6ca2be20c33"
+}
