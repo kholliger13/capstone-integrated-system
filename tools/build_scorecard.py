@@ -45,6 +45,7 @@ def test_group(test):
         "CrossComponentTests": "cross-component",
         "SharedInputFailureTests": "handoff failure",
         "EntryPriceTests": "entry price",
+        "LockedRecordTests": "Locked record",
         "StatementReconciliationTests": "reconciliation",
     }[case]
 

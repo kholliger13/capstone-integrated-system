@@ -70,9 +70,9 @@ def solve_boundary(metric: Callable[[float], float], threshold, maximum, *, cont
     )
 
 
-def build_entry_results():
+def build_entry_results(*, risk_free_override=None):
     decision, price_date, config = load_edition_b()
-    risk_free = load_risk_free_rate(decision).decimal
+    risk_free = load_risk_free_rate(decision).decimal if risk_free_override is None else risk_free_override
     cost_of_equity = model.calculate_cost_of_equity(risk_free, config=config)
     market_price = config.valuation["price"]
     market_wacc = model.calculate_wacc(decision, risk_free_override=risk_free, config=config)
