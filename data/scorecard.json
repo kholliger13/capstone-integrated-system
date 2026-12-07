@@ -1,0 +1,181 @@
+{
+  "git_commit": "d693c814a7fbe40147e48371cb5fd44c8376f674",
+  "completed_at_utc": "2026-12-07T16:31:43.191026+00:00",
+  "suite_passed": true,
+  "tests": [
+    {
+      "test": "tests.test_cross_component.CrossComponentTests.test_both_editions_disagree_across_scenarios_and_allocations",
+      "group": "cross-component",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:41.662866+00:00"
+    },
+    {
+      "test": "tests.test_cross_component.CrossComponentTests.test_edition_b_base_components_disagree",
+      "group": "cross-component",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:41.663807+00:00"
+    },
+    {
+      "test": "tests.test_cross_component.CrossComponentTests.test_return_conversion_and_issuer_exposure",
+      "group": "cross-component",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:41.663834+00:00"
+    },
+    {
+      "test": "tests.test_cross_component.SharedInputFailureTests.test_future_price_date_is_rejected",
+      "group": "handoff failure",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:41.665127+00:00"
+    },
+    {
+      "test": "tests.test_cross_component.SharedInputFailureTests.test_missing_required_field_is_rejected",
+      "group": "handoff failure",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:41.665769+00:00"
+    },
+    {
+      "test": "tests.test_cross_component.SharedInputFailureTests.test_model_hash_mismatch_is_rejected",
+      "group": "handoff failure",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:41.666366+00:00"
+    },
+    {
+      "test": "tests.test_cross_component.SharedInputFailureTests.test_nonfinite_implied_return_is_rejected",
+      "group": "handoff failure",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:41.667071+00:00"
+    },
+    {
+      "test": "tests.test_edition_a.EditionATests.test_as_built",
+      "group": "known answer",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:41.668111+00:00"
+    },
+    {
+      "test": "tests.test_edition_a.EditionATests.test_point_in_time",
+      "group": "known answer",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:41.671650+00:00"
+    },
+    {
+      "test": "tests.test_edition_a.RiskFreeGateTests.test_future_vintage_rejected",
+      "group": "gate",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:41.672246+00:00"
+    },
+    {
+      "test": "tests.test_edition_a.RiskFreeGateTests.test_missing_observation_rejected",
+      "group": "gate",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:41.672877+00:00"
+    },
+    {
+      "test": "tests.test_edition_a.RiskFreeGateTests.test_same_day_observation_rejected",
+      "group": "gate",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:41.673589+00:00"
+    },
+    {
+      "test": "tests.test_edition_a.RiskFreeGateTests.test_uncaptured_decision_date_rejected",
+      "group": "gate",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:41.673876+00:00"
+    },
+    {
+      "test": "tests.test_edition_b.EditionBTests.test_decision_date_inside_fy2027_stub",
+      "group": "gate",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:41.681763+00:00"
+    },
+    {
+      "test": "tests.test_edition_b.EditionBTests.test_handoff_matches_both_editions",
+      "group": "cross-component",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:41.688774+00:00"
+    },
+    {
+      "test": "tests.test_edition_b.EditionBTests.test_net_income_reconciles_every_year",
+      "group": "reconciliation",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:41.688994+00:00"
+    },
+    {
+      "test": "tests.test_edition_b.EditionBTests.test_no_fy2026_cash_flow_is_discounted",
+      "group": "gate",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:41.689039+00:00"
+    },
+    {
+      "test": "tests.test_edition_b.EditionBTests.test_opening_balance_sheet_balances",
+      "group": "reconciliation",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:41.689063+00:00"
+    },
+    {
+      "test": "tests.test_entry_price.EntryPriceTests.test_full_optimizer_agrees_at_base_entry_boundary",
+      "group": "entry price",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:42.524467+00:00"
+    },
+    {
+      "test": "tests.test_entry_price.EntryPriceTests.test_hurdle_roots_match_eight_percent_and_next_cent_fails",
+      "group": "entry price",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:42.524583+00:00"
+    },
+    {
+      "test": "tests.test_entry_price.EntryPriceTests.test_optimizer_switches_at_cent_boundary",
+      "group": "entry price",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:42.524635+00:00"
+    },
+    {
+      "test": "tests.test_entry_price.EntryPriceTests.test_results_are_deterministic",
+      "group": "entry price",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:42.873875+00:00"
+    },
+    {
+      "test": "tests.test_entry_price.EntryPriceTests.test_unbracketed_and_nonmonotonic_results_are_reported",
+      "group": "entry price",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:42.873930+00:00"
+    },
+    {
+      "test": "tests.test_implied_return.ImpliedReturnTests.test_bad_inputs_raise",
+      "group": "known answer",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:42.874018+00:00"
+    },
+    {
+      "test": "tests.test_implied_return.ImpliedReturnTests.test_higher_value_increases_return",
+      "group": "known answer",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:42.874037+00:00"
+    },
+    {
+      "test": "tests.test_implied_return.ImpliedReturnTests.test_value_equal_to_price_returns_cost_of_equity_exactly",
+      "group": "known answer",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:42.874057+00:00"
+    },
+    {
+      "test": "tests.test_project2_regression.Project2RegressionTests.test_all_months",
+      "group": "regression",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:43.007187+00:00"
+    },
+    {
+      "test": "tests.test_project2_regression.Project2RegressionTests.test_last_36_months",
+      "group": "regression",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:43.174596+00:00"
+    },
+    {
+      "test": "tests.test_statement_reconciliation.StatementReconciliationTests.test_forecast_net_income_matches_cash_flow_start",
+      "group": "reconciliation",
+      "status": "pass",
+      "timestamp_utc": "2026-12-07T16:31:43.174957+00:00"
+    }
+  ]
+}
