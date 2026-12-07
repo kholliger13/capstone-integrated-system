@@ -1,4 +1,4 @@
-"""Run the full suite and write a scorecard tied to the tested Git HEAD."""
+"""Run the full suite and record the tested code and input fingerprint."""
 
 import json
 import subprocess
@@ -10,6 +10,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data" / "scorecard.json"
 
+if __package__ in (None, ""):
+    sys.path.insert(0, str(ROOT))
+
+from tools.source_fingerprint import source_fingerprint
+
 
 def timestamp():
     return datetime.now(timezone.utc).isoformat()
@@ -17,6 +22,10 @@ def timestamp():
 
 def test_group(test):
     case, method = test.id().split(".")[-2:]
+    if case == "SourceFingerprintTests":
+        return "gate"
+    if case == "ReverseDCFTests":
+        return "known answer"
     if case == "EditionBTests":
         if method == "test_handoff_matches_both_editions":
             return "cross-component"
@@ -90,16 +99,17 @@ def head():
 
 def main():
     commit = head()
+    fingerprint = source_fingerprint()
     suite = unittest.defaultTestLoader.discover(str(ROOT / "tests"), top_level_dir=str(ROOT))
     result = unittest.TextTestRunner(verbosity=2, resultclass=ScorecardResult).run(suite)
-    if head() != commit:
-        raise RuntimeError("Git HEAD changed during the scorecard run.")
+    if source_fingerprint() != fingerprint:
+        raise RuntimeError("Tested source files changed during the scorecard run.")
     passed = (
         result.wasSuccessful() and len(result.records) == result.testsRun > 0
         and all(row["status"] == "pass" and row["group"] != "unclassified" for row in result.records)
     )
     scorecard = {
-        "git_commit": commit, "completed_at_utc": timestamp(),
+        "git_commit": commit, "source_sha256": fingerprint, "completed_at_utc": timestamp(),
         "suite_passed": passed, "tests": result.records,
     }
     OUTPUT.write_text(json.dumps(scorecard, indent=2) + "\n")

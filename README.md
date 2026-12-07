@@ -29,6 +29,6 @@ Regenerate both editions from the frozen inputs with
 The Committee page compares evidence and conditional entry prices. The
 recommendation fields are reserved for the analyst. Refresh the trust
 scorecard for the current checkout with `python tools/build_scorecard.py`.
-A committed scorecard records the code revision it tested. The commit
-that adds the report advances HEAD, so the page marks the archived run
-stale until the command is run at the new HEAD.
+The scorecard records the tested code and input fingerprint. It stays current
+when the report is committed and becomes stale when a tested file changes.
+The tested commit is shown for reference.

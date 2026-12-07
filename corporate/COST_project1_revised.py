@@ -479,16 +479,19 @@ def scenarios_report():
     return '\n'.join(out)+'\n'
 
 
-def reverse_margin(target=None, lease_interest_in_costs=0.0, tolerance=.000001):
+def reverse_margin(target=None, lease_interest_in_costs=0.0, tolerance=.000001, *,
+                   valuation_date=EDITION_A_DATE, config=EDITION_A_CONFIG):
     from math import isfinite
-    target=VALUATION['price'] if target is None else target
+    target=config.valuation['price'] if target is None else target
     if not isfinite(target) or target<=0 or not isfinite(tolerance) or tolerance<=0:
         raise ValueError('Positive finite target and tolerance required.')
+    wacc=calculate_wacc(valuation_date, config=config)
     def value(margin):
         overrides=dict(SCENARIOS['base']['assumption_overrides'])
         overrides['gross_margin']=margin
-        return dcf(assumption_overrides=overrides,
-                   terminal_method='continuity',lease_interest_in_costs=lease_interest_in_costs)
+        return dcf(wacc=wacc, valuation_date=valuation_date, config=config,
+                   assumption_overrides=overrides, terminal_method='continuity',
+                   lease_interest_in_costs=lease_interest_in_costs)
     lower=MODEL_ASSUMPTIONS['gross_margin'];upper=.20
     low_value=value(lower)['per_share'];high_value=value(upper)['per_share']
     # Check the actual implemented path before using bisection; no global

@@ -1,14 +1,15 @@
 import hashlib
 import json
 import re
-import subprocess
 
 import streamlit as st
 
 from corporate.COST_project1_revised import MODEL_ASSUMPTIONS
 from corporate.entry_price import build_entry_results
+from corporate.reverse_dcf import edition_b_reverse_dcf
 from corporate.valuation_output import ROOT
 from investment.satellite import CAP, run_comparison
+from tools.source_fingerprint import source_fingerprint
 
 DATA = ROOT / "data"
 QUALITY = DATA / "committee"
@@ -40,12 +41,14 @@ try:
     portfolio = run_comparison("B", "base", "0", "5")
     values = portfolio["valuation"]
     entries = build_entry_results()
+    b_reverse = edition_b_reverse_dcf()["endpoints"]
     quality, quality_date = read_evidence("COST_numbers.md")
     reverse, reverse_date = read_evidence("costco_project1_reverse_dcf.md")
     margin_level = re.search(r"\| 0 million \| ([\d.]+)%", reverse)
     if margin_level is None:
         raise ValueError("Edition A reverse-DCF margin is missing from the frozen report.")
-    reverse_margin = float(margin_level.group(1))
+    a_reverse_margin = float(margin_level.group(1))
+    b_reverse_margin = b_reverse["0"]["solution"]
     actuals = json.loads((DATA / "edition_b" / "fy2026_actuals.json").read_text())
 except (ValueError, OSError, KeyError) as error:
     st.error(str(error))
@@ -104,25 +107,30 @@ with left:
 with right:
     st.subheader("Valuation gap")
     st.write(f"Edition B base value at zero allocation is ${base:,.2f} USD/share, or ${price - base:,.2f} below the {values['price_date']} close.")
-    st.write(f"Edition A reverse DCF required {reverse_margin:.4f}% gross margin at zero allocation, versus the {MODEL_ASSUMPTIONS['gross_margin']:.4%} base assumption.")
-    st.caption(f"Project 1 costco_project1_reverse_dcf.md, valuation date {reverse_date}. This is an Edition A benchmark.")
+    if b_reverse_margin is None:
+        st.write("Edition B reverse DCF did not bracket the market price at zero allocation.")
+    else:
+        st.write(f"Edition B reverse DCF requires {b_reverse_margin:.4%} gross margin at zero allocation, versus the {MODEL_ASSUMPTIONS['gross_margin']:.4%} base assumption.")
+    other_margin = b_reverse["63"]["solution"]
+    if other_margin is None:
+        st.write("The USD 63 million allocation did not bracket the market price.")
+    else:
+        st.write(f"The USD 63 million allocation requires {other_margin:.4%}.")
+    st.caption(f"Edition B reverse DCF as of {decision}. Edition A comparison: {a_reverse_margin:.4f}% at zero allocation, Project 1 reverse-DCF report as of {reverse_date}.")
 
 st.header("Trust scorecard")
 scorecard_file = DATA / "scorecard.json"
 stale_message = "Scorecard is stale — rerun tools/build_scorecard.py"
 try:
     scorecard = json.loads(scorecard_file.read_text())
-    head = subprocess.check_output(
-        ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL,
-    ).strip()
-except (OSError, ValueError, subprocess.SubprocessError):
+    current = scorecard.get("source_sha256") == source_fingerprint()
+except (OSError, ValueError):
     st.warning(stale_message)
 else:
-    current = scorecard["git_commit"] == head
     if not current:
         st.warning(stale_message)
     elif scorecard["suite_passed"]:
-        st.success("All recorded tests passed at current HEAD.")
+        st.success("All recorded tests passed for the current code and inputs.")
     else:
         st.error("The current test suite has failures.")
     st.caption(f"Recorded run {scorecard['completed_at_utc']} · Tested commit {scorecard['git_commit'][:12]}")
@@ -157,7 +165,8 @@ st.table([
      "Threshold": f"At or below {price_label(base_hurdle)} USD/share (Edition B 8% compound hurdle)"},
     {"Signal": "Reported merchandise gross margin",
      "Current": f"{reported_margin:.4f}% for FY2026 ended {actuals['fiscal_year_end']}",
-     "Threshold": f"New 10-K at or above {reverse_margin:.4f}% (Edition A reverse-DCF benchmark)"},
+     "Threshold": (f"New 10-K at or above {b_reverse_margin:.4%} (Edition B reverse DCF, zero allocation)"
+                   if b_reverse_margin is not None else "Unavailable: Edition B reverse DCF was unbracketed")},
     {"Signal": f"{risk_free['series']} yield",
      "Current": f"{risk_free['value_percent']:.2f}% on {risk_free['observation_date']}, vintage {risk_free['vintage_date']}",
      "Threshold": f"Move greater than 1 pp from baseline, below {risk_free['value_percent'] - 1:.2f}% or above {risk_free['value_percent'] + 1:.2f}%"},
@@ -165,7 +174,7 @@ st.table([
      "Current": f"{historical['total']:.4%} Historical and {dcf['total']:.4%} DCF-implied as of {decision}",
      "Threshold": f"Proposed direct plus QQQ exposure above {CAP:.0%}"},
 ])
-st.caption("Sources are the Edition B entry solver, FY2026 10-K income statement, frozen Edition A reverse DCF, ALFRED DGS10 vintage, and Portfolio issuer check.")
+st.caption("Sources are the Edition B entry solver, FY2026 10-K income statement, Edition B reverse DCF, ALFRED DGS10 vintage, and Portfolio issuer check.")
 
 st.header("Recommendation")
 st.info("Analyst decision pending — to be written by Kayla Holliger.")
