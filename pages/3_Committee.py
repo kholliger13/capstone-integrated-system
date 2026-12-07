@@ -136,13 +136,17 @@ try:
     if LATEST.is_file():
         evidence = load_replay(*mdna_inputs)
         st.caption(f"Guarded replay · {evidence['model']} · {evidence['timestamp_utc']}")
-        for claim in evidence["claims"]:
-            st.text(f"{claim['verdict']} · {claim['direction']} · {claim['driver']}")
-            st.text(f"“{claim['quote']}”")
-            st.caption(claim["reason"])
+        st.write(f"{evidence['agreement_count']} of {evidence['run_count']} runs agreed on the most common effective label.")
+        for index, run in enumerate(evidence["runs"], 1):
+            label = run["final_assessment"] or "insufficient_evidence (rejected run)"
+            with st.expander(f"Run {index} · {label}", expanded=index == 1):
+                for claim in run["claims"]:
+                    st.text(f"{claim['verdict']} · {claim['direction']} · {claim['driver']}")
+                    st.text(f"“{claim['quote']}”")
+                    st.caption(claim["reason"])
+                st.caption(run["reason"])
         assessment = evidence["final_assessment"]
-        st.write(f"Guard verdict {evidence['status']} · Final assessment {assessment or 'unavailable'}")
-        st.caption(evidence["reason"])
+        st.write(f"Guard verdict {evidence['status']} · Conservative final assessment {assessment}")
     else:
         st.info("No guarded replay is available.")
 except (ValueError, OSError, KeyError) as error:

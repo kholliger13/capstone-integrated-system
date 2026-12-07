@@ -5,6 +5,8 @@ import re
 
 from jsonschema import Draft202012Validator
 
+from ai.number_words import word_tokens
+
 ASSESSMENTS = ("supports_material_expansion", "does_not_support", "insufficient_evidence")
 SCHEMA = {
     "type": "object",
@@ -57,6 +59,7 @@ def guard_evidence(raw_output, mdna_text):
         return {**failures, "reason": "Rationale exceeds 80 words."}
     source = normalize(mdna_text)
     source_numbers = numbers(source)
+    source_words = {value for _, value in word_tokens(source)}
     verdicts = []
     for claim in result["claims"]:
         quote = normalize(claim["quote"])
@@ -66,10 +69,18 @@ def guard_evidence(raw_output, mdna_text):
         if quote not in source:
             errors.append("Quote does not appear verbatim in the frozen Item 7.")
         cited = set()
+        quote_words = {value for _, value in word_tokens(quote)}
+        quote_digits = numbers(quote)
         for citation in claim["numbers_cited"]:
             tokens = numbers(citation)
-            if not tokens:
+            written = list(word_tokens(citation))
+            if not tokens and not written:
                 errors.append("A numbers_cited entry contains no numeric token.")
+            for match, value in written:
+                numeric = {str(value), str(value) + "%"}
+                if not ((value in quote_words or numeric & quote_digits)
+                        and (value in source_words or numeric & source_numbers)):
+                    errors.append(f"Written number {match.group()!r} is absent from the quoted source.")
             cited.update(tokens)
         missing = (numbers(quote) | cited) - source_numbers
         if missing:

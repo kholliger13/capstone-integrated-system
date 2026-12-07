@@ -1,50 +1,182 @@
 {
   "model": "gpt-oss:120b",
-  "timestamp_utc": "2026-12-07T16:55:30.240439+00:00",
+  "timestamp_utc": "2026-12-07T17:01:30.008688+00:00",
   "prompt_sha256": "bfd59221ac3162c094fe3ae472f37e53950c95735fc5b296579d7af17a94c488",
-  "call_log": "20261207-165547.json",
   "source_sha256": "d34532308a84faf63e7dca0ea8bb128e94948ca8a2d5b7c23167e6ca2be20c33",
-  "raw_output": "{\n  \"claims\": [\n    {\n      \"driver\": \"private-label penetration and pricing adjustments\",\n      \"direction\": \"increase\",\n      \"quote\": \"adjustments to our pricing and merchandise mix, including increasing the penetration of our private-label items\",\n      \"numbers_cited\": []\n    },\n    {\n      \"driver\": \"core merchandise margin improvement\",\n      \"direction\": \"increase\",\n      \"quote\": \"The gross margin in core merchandise categories when expressed as a percentage of their own sales increased 15 basis points.\",\n      \"numbers_cited\": [\"15\"]\n    },\n    {\n      \"driver\": \"IEEPA tariff refunds\",\n      \"direction\": \"increase\",\n      \"quote\": \"IEEPA tariff refunds, net of investment in price reductions for members, positively impacted gross margin by three basis points.\",\n      \"numbers_cited\": [\"three\"]\n    },\n    {\n      \"driver\": \"higher gasoline sales penetration\",\n      \"direction\": \"decrease\",\n      \"quote\": \"A higher penetration of gasoline sales will generally lower our gross margin percentage.\",\n      \"numbers_cited\": []\n    }\n  ],\n  \"assessment\": \"does_not_support\",\n  \"rationale\": \"Management notes only modest basis‑point gains (15 bps, 3 bps) and mix effects, while overall gross margin fell 3 bps; no driver is described as delivering a material expansion toward the 18.1% target.\"\n}",
-  "status": "ACCEPTED",
-  "claims": [
+  "runs": [
     {
-      "driver": "private-label penetration and pricing adjustments",
-      "direction": "increase",
-      "quote": "adjustments to our pricing and merchandise mix, including increasing the penetration of our private-label items",
-      "numbers_cited": [],
-      "verdict": "PASS",
-      "reason": "Quote and numbers verified in frozen Item 7."
-    },
-    {
-      "driver": "core merchandise margin improvement",
-      "direction": "increase",
-      "quote": "The gross margin in core merchandise categories when expressed as a percentage of their own sales increased 15 basis points.",
-      "numbers_cited": [
-        "15"
+      "model": "gpt-oss:120b",
+      "timestamp_utc": "2026-12-07T17:01:02.729407+00:00",
+      "prompt_sha256": "bfd59221ac3162c094fe3ae472f37e53950c95735fc5b296579d7af17a94c488",
+      "call_log": "20261207-170116.json",
+      "raw_output": "{\n  \"claims\": [\n    {\n      \"direction\": \"increase\",\n      \"quote\": \"IEEPA tariff refunds, net of investment in price reductions for members, positively impacted gross margin by three basis points.\",\n      \"numbers_cited\": [\"three basis points\"],\n      \"driver\": \"IEEPA tariff refunds\"\n    },\n    {\n      \"direction\": \"increase\",\n      \"quote\": \"The gross margin in core merchandise categories when expressed as a percentage of their own sales increased 15 basis points.\",\n      \"numbers_cited\": [\"15 basis points\"],\n      \"driver\": \"core merchandise margin improvement\"\n    },\n    {\n      \"direction\": \"increase\",\n      \"quote\": \"Gross margin percentage decreased three basis points. Excluding the impact of gasoline price inflation on net sales, gross margin percentage was 11.22%, an increase of 10 basis points.\",\n      \"numbers_cited\": [\"three basis points\", \"10 basis points\", \"11.22%\"],\n      \"driver\": \"gross margin excluding gasoline price inflation\"\n    },\n    {\n      \"direction\": \"increase\",\n      \"quote\": \"This increase was positively impacted by 19 basis points in warehouse ancillary and other businesses, primarily gasoline and pharmacy, offset by an 11 basis point decrease in core merchandise categories.\",\n      \"numbers_cited\": [\"19 basis points\", \"11 basis point\"],\n      \"driver\": \"mix shift toward higher‑margin ancillary businesses\"\n    }\n  ],\n  \"assessment\": \"does_not_support\",\n  \"rationale\": \"The MD&A cites only modest basis‑point changes from specific drivers (tariff refunds, small mix shifts, and marginal core‑category gains). No evidence indicates a sustained, material expansion of merchandise gross margin toward the 18.1% target.\"\n}",
+      "status": "ACCEPTED",
+      "claims": [
+        {
+          "direction": "increase",
+          "quote": "IEEPA tariff refunds, net of investment in price reductions for members, positively impacted gross margin by three basis points.",
+          "numbers_cited": [
+            "three basis points"
+          ],
+          "driver": "IEEPA tariff refunds",
+          "verdict": "PASS",
+          "reason": "Quote and numbers verified in frozen Item 7."
+        },
+        {
+          "direction": "increase",
+          "quote": "The gross margin in core merchandise categories when expressed as a percentage of their own sales increased 15 basis points.",
+          "numbers_cited": [
+            "15 basis points"
+          ],
+          "driver": "core merchandise margin improvement",
+          "verdict": "PASS",
+          "reason": "Quote and numbers verified in frozen Item 7."
+        },
+        {
+          "direction": "increase",
+          "quote": "Gross margin percentage decreased three basis points. Excluding the impact of gasoline price inflation on net sales, gross margin percentage was 11.22%, an increase of 10 basis points.",
+          "numbers_cited": [
+            "three basis points",
+            "10 basis points",
+            "11.22%"
+          ],
+          "driver": "gross margin excluding gasoline price inflation",
+          "verdict": "PASS",
+          "reason": "Quote and numbers verified in frozen Item 7."
+        },
+        {
+          "direction": "increase",
+          "quote": "This increase was positively impacted by 19 basis points in warehouse ancillary and other businesses, primarily gasoline and pharmacy, offset by an 11 basis point decrease in core merchandise categories.",
+          "numbers_cited": [
+            "19 basis points",
+            "11 basis point"
+          ],
+          "driver": "mix shift toward higher‑margin ancillary businesses",
+          "verdict": "PASS",
+          "reason": "Quote and numbers verified in frozen Item 7."
+        }
       ],
-      "verdict": "PASS",
-      "reason": "Quote and numbers verified in frozen Item 7."
+      "model_assessment": "does_not_support",
+      "final_assessment": "does_not_support",
+      "reason": "Assessment retained after evidence checks."
     },
     {
-      "driver": "IEEPA tariff refunds",
-      "direction": "increase",
-      "quote": "IEEPA tariff refunds, net of investment in price reductions for members, positively impacted gross margin by three basis points.",
-      "numbers_cited": [
-        "three"
+      "model": "gpt-oss:120b",
+      "timestamp_utc": "2026-12-07T17:01:16.888263+00:00",
+      "prompt_sha256": "bfd59221ac3162c094fe3ae472f37e53950c95735fc5b296579d7af17a94c488",
+      "call_log": "20261207-170129.json",
+      "raw_output": "{\n  \"claims\": [\n    {\n      \"driver\": \"increase private‑label penetration\",\n      \"direction\": \"increase\",\n      \"quote\": \"adjustments to our pricing and merchandise mix, including increasing the penetration of our private‑label items\",\n      \"numbers_cited\": []\n    },\n    {\n      \"driver\": \"earlier‑than‑usual purchasing and greater volumes\",\n      \"direction\": \"increase\",\n      \"quote\": \"working with our suppliers to share in absorbing cost increases, earlier‑than‑usual purchasing and in greater volumes, sourcing in the countries and regions where items are sold\",\n      \"numbers_cited\": []\n    },\n    {\n      \"driver\": \"reduce gasoline sales mix\",\n      \"direction\": \"increase\",\n      \"quote\": \"A higher penetration of gasoline sales will generally lower our gross margin percentage.\",\n      \"numbers_cited\": []\n    },\n    {\n      \"driver\": \"core merchandise margin improvement\",\n      \"direction\": \"increase\",\n      \"quote\": \"The gross margin in core merchandise categories when expressed as a percentage of their own sales increased 15 basis points.\",\n      \"numbers_cited\": [\"15 basis points\"]\n    },\n    {\n      \"driver\": \"IEEPA tariff refunds\",\n      \"direction\": \"increase\",\n      \"quote\": \"IEEPA tariff refunds, net of investment in price reductions for members, positively impacted gross margin by three basis points.\",\n      \"numbers_cited\": [\"three basis points\"]\n    }\n  ],\n  \"assessment\": \"does_not_support\",\n  \"rationale\": \"Management cites several margin‑enhancing actions, but the disclosed impacts are measured in only a few basis points, far short of the ~7‑percentage‑point gap to the required 18.1% margin, indicating no material expansion toward the target.\"\n}",
+      "status": "ACCEPTED",
+      "claims": [
+        {
+          "driver": "increase private‑label penetration",
+          "direction": "increase",
+          "quote": "adjustments to our pricing and merchandise mix, including increasing the penetration of our private‑label items",
+          "numbers_cited": [],
+          "verdict": "REJECTED",
+          "reason": "Quote does not appear verbatim in the frozen Item 7."
+        },
+        {
+          "driver": "earlier‑than‑usual purchasing and greater volumes",
+          "direction": "increase",
+          "quote": "working with our suppliers to share in absorbing cost increases, earlier‑than‑usual purchasing and in greater volumes, sourcing in the countries and regions where items are sold",
+          "numbers_cited": [],
+          "verdict": "REJECTED",
+          "reason": "Quote does not appear verbatim in the frozen Item 7."
+        },
+        {
+          "driver": "reduce gasoline sales mix",
+          "direction": "increase",
+          "quote": "A higher penetration of gasoline sales will generally lower our gross margin percentage.",
+          "numbers_cited": [],
+          "verdict": "PASS",
+          "reason": "Quote and numbers verified in frozen Item 7."
+        },
+        {
+          "driver": "core merchandise margin improvement",
+          "direction": "increase",
+          "quote": "The gross margin in core merchandise categories when expressed as a percentage of their own sales increased 15 basis points.",
+          "numbers_cited": [
+            "15 basis points"
+          ],
+          "verdict": "PASS",
+          "reason": "Quote and numbers verified in frozen Item 7."
+        },
+        {
+          "driver": "IEEPA tariff refunds",
+          "direction": "increase",
+          "quote": "IEEPA tariff refunds, net of investment in price reductions for members, positively impacted gross margin by three basis points.",
+          "numbers_cited": [
+            "three basis points"
+          ],
+          "verdict": "PASS",
+          "reason": "Quote and numbers verified in frozen Item 7."
+        }
       ],
-      "verdict": "REJECTED",
-      "reason": "A numbers_cited entry contains no numeric token."
+      "model_assessment": "does_not_support",
+      "final_assessment": "does_not_support",
+      "reason": "Assessment retained after evidence checks."
     },
     {
-      "driver": "higher gasoline sales penetration",
-      "direction": "decrease",
-      "quote": "A higher penetration of gasoline sales will generally lower our gross margin percentage.",
-      "numbers_cited": [],
-      "verdict": "PASS",
-      "reason": "Quote and numbers verified in frozen Item 7."
+      "model": "gpt-oss:120b",
+      "timestamp_utc": "2026-12-07T17:01:30.008688+00:00",
+      "prompt_sha256": "bfd59221ac3162c094fe3ae472f37e53950c95735fc5b296579d7af17a94c488",
+      "call_log": "20261207-170139.json",
+      "raw_output": "{\n  \"assessment\": \"does_not_support\",\n  \"rationale\": \"Management cites modest margin‑impacting factors (private‑label mix, supplier cost‑sharing, tariff refunds) that affect gross margin only by a few basis points and also notes gasoline mix depresses margin, providing no evidence of a material expansion toward the 18.1% target.\",\n  \"claims\": [\n    {\n      \"driver\": \"private‑label penetration\",\n      \"direction\": \"increase\",\n      \"quote\": \"adjustments to our pricing and merchandise mix, including increasing the penetration of our private‑label items\",\n      \"numbers_cited\": []\n    },\n    {\n      \"driver\": \"supplier cost‑sharing and volume purchasing\",\n      \"direction\": \"increase\",\n      \"quote\": \"working with our suppliers to share in absorbing cost increases, earlier‑than‑usual purchasing and in greater volumes\",\n      \"numbers_cited\": []\n    },\n    {\n      \"driver\": \"IEEPA tariff refunds\",\n      \"direction\": \"increase\",\n      \"quote\": \"IEEPA tariff refunds, net of investment in price reductions for members, positively impacted gross margin by three basis points\",\n      \"numbers_cited\": [\"three basis points\"]\n    },\n    {\n      \"driver\": \"gasoline sales mix\",\n      \"direction\": \"decrease\",\n      \"quote\": \"A higher penetration of gasoline sales will generally lower our gross margin percentage\",\n      \"numbers_cited\": []\n    },\n    {\n      \"driver\": \"core merchandise mix impact\",\n      \"direction\": \"decrease\",\n      \"quote\": \"offset by an 11 basis point decrease in core merchandise categories\",\n      \"numbers_cited\": [\"11 basis point\"]\n    }\n  ]\n}",
+      "status": "ACCEPTED",
+      "claims": [
+        {
+          "driver": "private‑label penetration",
+          "direction": "increase",
+          "quote": "adjustments to our pricing and merchandise mix, including increasing the penetration of our private‑label items",
+          "numbers_cited": [],
+          "verdict": "REJECTED",
+          "reason": "Quote does not appear verbatim in the frozen Item 7."
+        },
+        {
+          "driver": "supplier cost‑sharing and volume purchasing",
+          "direction": "increase",
+          "quote": "working with our suppliers to share in absorbing cost increases, earlier‑than‑usual purchasing and in greater volumes",
+          "numbers_cited": [],
+          "verdict": "REJECTED",
+          "reason": "Quote does not appear verbatim in the frozen Item 7."
+        },
+        {
+          "driver": "IEEPA tariff refunds",
+          "direction": "increase",
+          "quote": "IEEPA tariff refunds, net of investment in price reductions for members, positively impacted gross margin by three basis points",
+          "numbers_cited": [
+            "three basis points"
+          ],
+          "verdict": "PASS",
+          "reason": "Quote and numbers verified in frozen Item 7."
+        },
+        {
+          "driver": "gasoline sales mix",
+          "direction": "decrease",
+          "quote": "A higher penetration of gasoline sales will generally lower our gross margin percentage",
+          "numbers_cited": [],
+          "verdict": "PASS",
+          "reason": "Quote and numbers verified in frozen Item 7."
+        },
+        {
+          "driver": "core merchandise mix impact",
+          "direction": "decrease",
+          "quote": "offset by an 11 basis point decrease in core merchandise categories",
+          "numbers_cited": [
+            "11 basis point"
+          ],
+          "verdict": "PASS",
+          "reason": "Quote and numbers verified in frozen Item 7."
+        }
+      ],
+      "model_assessment": "does_not_support",
+      "final_assessment": "does_not_support",
+      "reason": "Assessment retained after evidence checks."
     }
   ],
-  "model_assessment": "does_not_support",
+  "status": "ACCEPTED",
   "final_assessment": "does_not_support",
-  "reason": "Assessment retained after evidence checks."
+  "agreement_count": 3,
+  "run_count": 3
 }

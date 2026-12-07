@@ -3,6 +3,8 @@
 import hashlib
 import json
 import os
+from collections import Counter
+from time import monotonic, sleep
 from string import Template
 from tempfile import NamedTemporaryFile
 
@@ -45,13 +47,39 @@ def prompt_sha256(messages):
     return hashlib.sha256(json.dumps(messages, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
 
 
-def freeze_guarded(response, mdna_text):
+ASSESSMENT_ORDER = ("does_not_support", "insufficient_evidence", "supports_material_expansion")
+RUN_COUNT = 3
+MIN_REQUEST_INTERVAL = 3.1
+
+
+def summarize_runs(runs):
+    if not runs:
+        raise ValueError("At least one guarded evidence run is required.")
+    labels = [run["final_assessment"] or "insufficient_evidence" for run in runs]
+    return {
+        "runs": runs,
+        "status": "ACCEPTED" if any(run["status"] == "ACCEPTED" for run in runs) else "REJECTED",
+        "final_assessment": min(labels, key=ASSESSMENT_ORDER.index),
+        "agreement_count": Counter(labels).most_common(1)[0][1],
+        "run_count": len(runs),
+    }
+
+
+def guard_run(response, mdna_text):
     raw = response["content"]
-    record = {
+    return {
         "model": response["model"], "timestamp_utc": response["timestamp_utc"],
         "prompt_sha256": response["prompt_sha256"], "call_log": response.get("call_log"),
-        "source_sha256": hashlib.sha256(mdna_text.encode()).hexdigest(),
         "raw_output": raw, **guard_evidence(raw, mdna_text),
+    }
+
+
+def freeze_runs(runs, mdna_text):
+    record = {
+        "model": runs[0]["model"], "timestamp_utc": runs[-1]["timestamp_utc"],
+        "prompt_sha256": runs[0]["prompt_sha256"],
+        "source_sha256": hashlib.sha256(mdna_text.encode()).hexdigest(),
+        **summarize_runs(runs),
     }
     RUNS.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile(mode="w", encoding="utf-8", dir=RUNS, delete=False) as temp:
@@ -65,8 +93,15 @@ def check_margin_evidence(mdna_text, required_margin, reported_margin):
     model = json.loads(MODELS.read_text())["selected_model"]
     if not model:
         raise ValueError("Run Purdue model discovery before the live evidence check.")
-    response = call_genai(build_messages(mdna_text, required_margin, reported_margin), model, SCHEMA)
-    return freeze_guarded(response, mdna_text)
+    messages = build_messages(mdna_text, required_margin, reported_margin)
+    runs = []
+    for _ in range(RUN_COUNT):
+        start = monotonic()
+        response = call_genai(messages, model, SCHEMA)
+        runs.append(guard_run(response, mdna_text))
+        if len(runs) < RUN_COUNT:
+            sleep(max(0, MIN_REQUEST_INTERVAL - (monotonic() - start)))
+    return freeze_runs(runs, mdna_text)
 
 
 def load_replay(mdna_text, required_margin, reported_margin):
@@ -75,11 +110,13 @@ def load_replay(mdna_text, required_margin, reported_margin):
         raise ValueError("Cached AI evidence refers to a different Item 7 source.")
     if record["prompt_sha256"] != prompt_sha256(build_messages(mdna_text, required_margin, reported_margin)):
         raise ValueError("Cached AI evidence refers to different margin inputs or prompt.")
-    return {**record, **guard_evidence(record["raw_output"], mdna_text)}
+    runs = [guard_run({**run, "content": run["raw_output"]}, mdna_text) for run in record.get("runs", [record])]
+    return {**record, **summarize_runs(runs)}
 
 
 def guard_manual(raw, model, mdna_text, required_margin, reported_margin):
-    return freeze_guarded({
+    run = guard_run({
         "content": raw, "model": model, "timestamp_utc": utc_now().isoformat(),
         "prompt_sha256": prompt_sha256(build_messages(mdna_text, required_margin, reported_margin)),
     }, mdna_text)
+    return freeze_runs([run], mdna_text)

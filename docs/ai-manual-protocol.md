@@ -26,3 +26,9 @@ about gross margin or merchandise costs before retaining
 establish the economic sufficiency of a claim. The committee starts
 with BASE and also displays UPSIDE as credible when that assessment
 survives. The evidence does not change a valuation input.
+
+Live margin checks run three times with identical messages and report
+agreement. The system uses the most conservative guarded label in the
+order `does_not_support`, `insufficient_evidence`, then
+`supports_material_expansion`. A rejected run contributes
+`insufficient_evidence`. A manual replay records its single guarded run.

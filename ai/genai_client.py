@@ -34,10 +34,10 @@ def utc_now():
     return datetime.now(timezone.utc)
 
 
-def write_call_log(record):
-    RUNS.mkdir(parents=True, exist_ok=True)
+def write_call_log(record, directory=RUNS):
+    directory.mkdir(parents=True, exist_ok=True)
     while True:
-        path = RUNS / utc_now().strftime("%Y%m%d-%H%M%S.json")
+        path = directory / utc_now().strftime("%Y%m%d-%H%M%S.json")
         try:
             with path.open("x", encoding="utf-8") as log:
                 json.dump(record, log, ensure_ascii=False, indent=2)
@@ -105,7 +105,7 @@ def discover_models():
     return result
 
 
-def call_genai(messages, model, response_schema):
+def call_genai(messages, model, response_schema, *, log_directory=RUNS):
     """Call chat completions and preserve a credential-redacted attempt trace."""
     key = api_key()
     if not key:
@@ -118,7 +118,8 @@ def call_genai(messages, model, response_schema):
     payload = {
         "model": model, "messages": messages, "stream": False, "temperature": 0,
         "response_format": {"type": "json_schema", "json_schema": {
-            "name": "margin_evidence", "strict": True, "schema": response_schema,
+            "name": "analyst_chat" if "answer" in response_schema["properties"] else "margin_evidence",
+            "strict": True, "schema": response_schema,
         }},
     }
     started = monotonic()
@@ -165,7 +166,7 @@ def call_genai(messages, model, response_schema):
         "latency_seconds": monotonic() - started, "retries": len(attempts) - 1,
         "attempts": attempts, "error": error,
     }
-    log = write_call_log(record)
+    log = write_call_log(record, log_directory)
     if error:
         raise ValueError(f"{error} Attempts: {len(attempts)}. Call log: {log}")
     return {"content": content, "model": model, "timestamp_utc": timestamp, "prompt_sha256": prompt_hash, "call_log": log}
