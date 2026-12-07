@@ -5,6 +5,7 @@ The commit column records the last commit affecting each file at that revision.
 
 | Capstone file | Original path | Original commit | Original SHA256 | Capstone changes |
 |---|---|---|---|---|
+| `tools/verify_claims.py` | Project 2 local clone `lab13-19-review/verify_claims.py` | `dd1a5fa984fed975f93987f2a8c61ff74d400d62` | `ff23864d4e2a769beebeac32ea1a13e11cfb169405517fc665b34c85a38967c9` | Copied from the frozen revision and adapted document anchors, output recomputation, untraced reporting, and mutation self-test for this capstone. |
 | `corporate/COST_project1_revised.py` | `/Users/kaylaholliger/Documents/Courses/AIFinance2026/KaylaHolliger/COST_project1_revised.py` | uploaded copy, no commit history | `71d866e8466e8cae66e1045fecf1766a291e78bea668919df4d0e7cacd6d64a0` | Copied, then wired the prior-day DGS10 gate into WACC and continuity scenarios |
 | `investment/portfolio_core.py` | `/Users/kaylaholliger/Documents/Courses/AIFinance2026/KaylaHolliger/lab13-19-review/portfolio_core.py` | `4a9a2d5801432e1049f090169112eaf54caca171` | `9a65a32301776431fc1aa95b881e76b197dfbea5f8c6680f779a356e3536d5a3` | copied unchanged |
 | `investment/portfolio.py` | `/Users/kaylaholliger/Documents/Courses/AIFinance2026/KaylaHolliger/lab13-19-review/portfolio.py` | `dd1a5fa984fed975f93987f2a8c61ff74d400d62` | `5b5dff5c95b0911717e17ee84dd6c2c243df778cbcc5c2526cfe198d6964ec48` | Added optional last-sleeve grid cap and issuer screen. The original six-fund defaults are preserved. |
