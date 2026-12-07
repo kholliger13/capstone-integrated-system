@@ -2,43 +2,74 @@ AI use: I used OpenAI Codex to build, test and document this system and Claude (
 
 # Integrated Financial Analysis System
 
-From the checkout root, using Python 3.13:
+This FIN 43900 capstone evaluates a Costco satellite in a six-fund core.
+The corporate component values Costco and writes scenario values and
+implied returns to `data/handoff/valuation_output.json`. The investment
+component validates that handoff and compares DCF-implied and historical
+return inputs under the same mandate. Both valuation editions use the
+shared, frozen ALFRED DGS10 gate for the risk-free rate. The Committee
+page assembles the evidence, conditional entry prices, limitations and
+test results for analyst review.
+
+## Clean-checkout setup and review
+
+From the repository root with Python 3.13 and Git installed:
 
 ```sh
 python3.13 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
+./review.sh
+```
+
+The review runs the unit suite, numbers audit and mutation self-test,
+locked DGS10 experiment, and A-to-B attribution. It then regenerates
+`data/chat/facts.json` and `data/scorecard.json`. The scorecard remains
+current across a commit of the generated report when the tested code
+and input fingerprint is unchanged. Use `python tools/verify_claims.py`
+to list untraced citations.
+
+## Run the app
+
+```sh
 python -m streamlit run app.py
 ```
 
-Edition A uses the frozen ALFRED DGS10 snapshot for the October 8, 2025
-decision. The app and tests run without an API key.
+- **Valuation** compares the Edition A and B scenarios, prices, source dates and implied returns.
+- **Portfolio** compares the capped COST allocations under Historical and DCF-implied modes and reports mandate checks.
+- **Committee** shows the price thresholds, reverse DCF, guarded filing evidence, trust scorecard and candidate reversal triggers.
+- **Ask the analyst** replays guarded questions and answers, or accepts live questions about the system's output when a key is available.
 
-[Source files, open repairs, and the Edition A comparison](docs/reuse-and-repairs.md)
+## AI components
 
-Edition B uses FY2026 actuals, forecasts FY2027–FY2031, and values Costco
-as of October 29, 2026. The Valuation page reads the committed handoff.
-Regenerate both editions from the frozen inputs with
-`python -m corporate.valuation_output`.
+- `ai/margin_evidence.py` and `check_margin_evidence` run the filing evidence check and combine the guarded assessments.
+- `ai/chat_guard.py` validates chat citations, numeric provenance and units, and applies the advice boundary.
+- `ai/genai_client.py` and `call_genai` send live requests to Purdue GenAI Studio.
 
-[Edition A forecast accuracy](docs/edition-a-vs-fy2026-actuals.md) ·
-[Edition B roll-forward](docs/edition-b-roll-forward.md)
+The key is optional. With no key, both AI features use frozen replay.
+Set `GENAI_API_KEY` in the environment or the ignored local `.env` for
+live calls. The review and tests use frozen inputs and mocked network
+responses.
 
-The Committee page compares evidence and conditional entry prices. The
-recommendation fields are reserved for the analyst. Refresh the trust
-scorecard for the current checkout with `python tools/build_scorecard.py`.
-The scorecard records the tested code and input fingerprint. It stays current
-when the report is committed and becomes stale when a tested file changes.
-The tested commit is shown for reference.
+## Evidence and review files
 
-The Committee page replays frozen AI evidence with no API key. Set the
-optional `GENAI_API_KEY` in the environment or local `.env` to enable
-**Re-run live**. The [manual evidence protocol](docs/ai-manual-protocol.md)
-uses the same deterministic guard.
+- [AI challenge — Kayla](docs/ai-challenge-kayla.md) — analyst-authored challenge to the margin evidence.
+- [AI manual protocol](docs/ai-manual-protocol.md) — exact prompt and offline guard workflow.
+- [Chat replay review](docs/chat-replay-review.md) — live replay outcomes and guard limitations.
+- [Clean-room run](docs/cold-run-codex.md) — independent GitHub checkout and first failure.
+- [Cross-component contradiction](docs/contradiction-test.md) — historical versus DCF-implied outcomes across editions.
+- [Driver attribution](docs/driver-attribution-a-to-b.md) — A-to-B Shapley decomposition and all orderings.
+- [Forecast accuracy](docs/edition-a-vs-fy2026-actuals.md) — Edition A forecast versus FY2026 reported results.
+- [Edition B roll-forward](docs/edition-b-roll-forward.md) — filing inputs, forecast years and stub method.
+- [Entry-price diagnostics](docs/entry-price.md) — separate return hurdle and optimizer entry calculations.
+- [Evidence graph](docs/evidence-graph.md) — committee claims, source files, tests and triggers.
+- [Failure-budget candidates](docs/failure-budget-candidates.md) — unranked candidates for analyst selection.
+- [Number-word guard defect](docs/guard-defect-number-words.md) — original rejection and offline recheck.
+- [Interface audit](docs/interface-audit.md) — data, unit, timing and handoff contracts.
+- [Locked prediction — Kayla](docs/locked-record-prediction.md) — analyst-authored AI-off prediction.
+- [Locked changed-input record](docs/locked-record.md) — DGS10 stress and prediction comparison.
+- [Locked capex rerun](docs/repair1-locked-capex-rerun.md) — rerun at the final Project 1 WACC.
+- [Reuse and repairs](docs/reuse-and-repairs.md) — provenance of reused material and repairs.
+- [Edition B reverse DCF](docs/reverse-dcf-edition-b.md) — gross-margin roots at the frozen share price.
 
-**Ask the analyst** uses a frozen fact set and replay without a key.
-With a key, live questions use Purdue GenAI Studio and are checked
-before display. A blocked answer is available collapsed for review.
-Local interaction logs are gitignored. Refresh the facts with
-`python tools/build_facts.py` before rebuilding the scorecard.
+## Recommendation: pending analyst decision
