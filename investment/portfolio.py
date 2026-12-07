@@ -131,6 +131,19 @@ def meets_objective(portfolio_return, objective):
 GRID_UNITS = 20
 
 
+def grid_weights(count, last_sleeve_max_units=GRID_UNITS):
+    """Yield fully invested weights in the engine's stable grid order."""
+    def compositions(total, count, prefix=()):
+        if count == 1:
+            if total <= last_sleeve_max_units:
+                yield prefix + (total,)
+        else:
+            for value in range(total + 1):
+                yield from compositions(total - value, count - 1, prefix + (value,))
+    for units in compositions(GRID_UNITS, count):
+        yield [value / GRID_UNITS for value in units]
+
+
 def search_portfolio(sleeves, correlations, objective, reserve_minimum, return_details=False,
                      *, last_sleeve_max_units=GRID_UNITS, admissible=None):
     """Return the least volatile feasible 5-percentage-point mix, or None.
@@ -147,20 +160,11 @@ def search_portfolio(sleeves, correlations, objective, reserve_minimum, return_d
         raise ValueError("Final sleeve cap must be an integer number of grid units.")
     covariance = build_covariance_matrix(sleeves, correlations)
 
-    def compositions(total, count, prefix=()):
-        if count == 1:
-            if total <= last_sleeve_max_units:
-                yield prefix + (total,)
-        else:
-            for value in range(total + 1):
-                yield from compositions(total - value, count - 1, prefix + (value,))
-
     best = None
     tested = qualifying = 0
     maximum = None
-    for units in compositions(GRID_UNITS, len(sleeves)):
+    for weights in grid_weights(len(sleeves), last_sleeve_max_units):
         tested += 1
-        weights = [value / GRID_UNITS for value in units]
         if admissible is not None and not admissible(weights):
             continue
         result = expected_return(weights, sleeves)
