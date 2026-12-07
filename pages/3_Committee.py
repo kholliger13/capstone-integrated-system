@@ -195,7 +195,8 @@ st.markdown(
     "Actual holdings at the decision date remain unverified.\n"
     f"- Portfolio estimates use {portfolio['monthly_returns']} monthly returns through September 2026. "
     "Historical means and covariance describe that sample. Future returns and correlations are unknown.\n"
-    "- The Buffett checks summarize filed financial ratios and cash flow. The persistence of those results and the durability of a moat remain unverified."
+    "- The Buffett checks summarize filed financial ratios and cash flow. The persistence of those results and the durability of a moat remain unverified.\n"
+    "- The 10-K evidence check verifies that quotes and numbers are real, not how much weight they deserve. Example: a verified 15 bp core-margin gain is small relative to the ~703 bp gap to the market-implied margin (see docs/ai-challenge-kayla.md)."
 )
 
 st.header("CANDIDATES — analyst to select")

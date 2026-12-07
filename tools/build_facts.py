@@ -144,6 +144,11 @@ def build_facts():
          "docs/interface-audit.md", decision)
     fact("limits_quality", "The Buffett checks summarize the reported financial ratios and cash flows. They cannot establish a durable moat.",
          [], "data/committee/COST_numbers.md", "2026-11-03")
+    fact("limits_evidence_weight",
+         "The 10-K evidence check verifies that quotes and numbers are real, not how much weight they deserve. Example: a verified 15 bp core-margin gain is small relative to the ~703 bp gap to the market-implied margin (see docs/ai-challenge-kayla.md).",
+         [value("verified core-margin gain", 15, "bps"),
+          value("market-implied margin gap, rounded", round((required-reported)*10000), "bps")],
+         "docs/ai-challenge-kayla.md", decision)
     fact("trigger_price", "Candidate trigger: closing price at or below the Edition B base compound hurdle.",
          [price("frozen comparison price", editions["B"]["price"]),
           price("base hurdle", entry["scenarios"]["base"]["full"]["hurdle"]["highest_cent"])],

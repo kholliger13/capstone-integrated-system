@@ -1171,6 +1171,24 @@
       "as_of": "2026-11-03"
     },
     {
+      "id": "limits_evidence_weight",
+      "statement": "The 10-K evidence check verifies that quotes and numbers are real, not how much weight they deserve. Example: a verified 15 bp core-margin gain is small relative to the ~703 bp gap to the market-implied margin (see docs/ai-challenge-kayla.md).",
+      "values": [
+        {
+          "label": "verified core-margin gain",
+          "value": "15",
+          "unit": "bps"
+        },
+        {
+          "label": "market-implied margin gap, rounded",
+          "value": "703",
+          "unit": "bps"
+        }
+      ],
+      "source_file": "docs/ai-challenge-kayla.md",
+      "as_of": "2026-10-29"
+    },
+    {
       "id": "trigger_price",
       "statement": "Candidate trigger: closing price at or below the Edition B base compound hurdle.",
       "values": [
@@ -1260,7 +1278,7 @@
       "values": [
         {
           "label": "recorded test results",
-          "value": "54",
+          "value": "56",
           "unit": "count"
         },
         {
