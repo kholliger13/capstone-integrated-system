@@ -1,0 +1,11 @@
+{
+  "fund": "Invesco QQQ Trust, Series 1",
+  "fund_ticker": "QQQ",
+  "holding_ticker": "COST",
+  "holding_issuer": "Costco Wholesale Corp.",
+  "holding_cusip": "22160K105",
+  "currency": "USD",
+  "as_of": "2026-06-30",
+  "published": "2026-08-28",
+  "percentage_of_net_assets": 1.797536029512
+}

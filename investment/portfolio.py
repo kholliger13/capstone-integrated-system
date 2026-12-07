@@ -131,20 +131,26 @@ def meets_objective(portfolio_return, objective):
 GRID_UNITS = 20
 
 
-def search_portfolio(sleeves, correlations, objective, reserve_minimum, return_details=False):
+def search_portfolio(sleeves, correlations, objective, reserve_minimum, return_details=False,
+                     *, last_sleeve_max_units=GRID_UNITS, admissible=None):
     """Return the least volatile feasible 5-percentage-point mix, or None.
 
     Fully invested integer compositions of 20 units enumerate every long-only
-    grid allocation exactly once. Results retain unrounded decimal values.
+    grid allocation exactly once. An optional cap limits the final sleeve
+    before counting grid mixes. An admissibility predicate applies additional
+    portfolio constraints to the counted mixes. Results retain full precision.
     """
     validate_inputs(sleeves, correlations, objective)
     if not math.isfinite(reserve_minimum) or not 0 <= reserve_minimum <= 1:
         raise ValueError("Reserve minimum must be between 0 and 1.")
+    if not isinstance(last_sleeve_max_units, int) or not 0 <= last_sleeve_max_units <= GRID_UNITS:
+        raise ValueError("Final sleeve cap must be an integer number of grid units.")
     covariance = build_covariance_matrix(sleeves, correlations)
 
     def compositions(total, count, prefix=()):
         if count == 1:
-            yield prefix + (total,)
+            if total <= last_sleeve_max_units:
+                yield prefix + (total,)
         else:
             for value in range(total + 1):
                 yield from compositions(total - value, count - 1, prefix + (value,))
@@ -155,6 +161,8 @@ def search_portfolio(sleeves, correlations, objective, reserve_minimum, return_d
     for units in compositions(GRID_UNITS, len(sleeves)):
         tested += 1
         weights = [value / GRID_UNITS for value in units]
+        if admissible is not None and not admissible(weights):
+            continue
         result = expected_return(weights, sleeves)
         reserve = reserve_eligible_weight(weights, sleeves)
         # Tolerance only absorbs floating-point arithmetic at exact boundaries.
