@@ -142,7 +142,8 @@ def references():
     row(evidence, ("DCF-implied mode selects *",), {0: [100 * dcf["direct"], 100 * dcf["indirect"]]})
     row(evidence, ("Required margin *",), {0: [100 * item["solution"] for item in reverse.values()]})
     row(evidence, ("DGS10 stress raised base value *",),
-        {0: [100 * locked["stress"]["risk_free"], locked["stress"]["value"], 100 * locked["stress"]["cost_weight"]]})
+        {0: [locked["stress"]["value"], 100 * locked["stress"]["cost_weight"]],
+         4: [100 * locked["before"]["risk_free"], 100 * locked["stress"]["risk_free"]]})
     return mappings
 
 
