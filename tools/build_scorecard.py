@@ -33,6 +33,8 @@ def test_group(test):
             return "reconciliation"
         return "gate"
     return {
+        "EvidenceGuardTests": "AI guard",
+        "GenAIClientTests": "AI guard",
         "EditionATests": "known answer",
         "ImpliedReturnTests": "known answer",
         "Project2RegressionTests": "regression",

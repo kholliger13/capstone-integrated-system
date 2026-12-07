@@ -4,6 +4,8 @@ import re
 
 import streamlit as st
 
+from ai.genai_client import api_key
+from ai.margin_evidence import LATEST, check_margin_evidence, frozen_question_inputs, load_replay
 from corporate.COST_project1_revised import MODEL_ASSUMPTIONS
 from corporate.entry_price import build_entry_results
 from corporate.reverse_dcf import edition_b_reverse_dcf
@@ -117,6 +119,42 @@ with right:
     else:
         st.write(f"The USD 63 million allocation requires {other_margin:.4%}.")
     st.caption(f"Edition B reverse DCF as of {decision}. Edition A comparison: {a_reverse_margin:.4f}% at zero allocation, Project 1 reverse-DCF report as of {reverse_date}.")
+
+st.header("AI evidence check")
+st.write("Does Costco management describe drivers that could move merchandise gross margin materially toward the Edition B reverse-DCF requirement?")
+st.caption("Source: Costco FY2026 10-K Item 7, EDGAR accession 0000909832-26-000093, filed October 7, 2026.")
+assessment = None
+try:
+    mdna_inputs = frozen_question_inputs()
+    _, required, reported = mdna_inputs
+    st.caption(f"FY2026 reported margin {reported:.4%} · Edition B required margin {required:.4%} at zero allocation.")
+    if api_key() and st.button("Re-run live", key="margin_evidence_live"):
+        try:
+            check_margin_evidence(*mdna_inputs)
+        except (ValueError, OSError, KeyError) as error:
+            st.error(str(error))
+    if LATEST.is_file():
+        evidence = load_replay(*mdna_inputs)
+        st.caption(f"Guarded replay · {evidence['model']} · {evidence['timestamp_utc']}")
+        for claim in evidence["claims"]:
+            st.text(f"{claim['verdict']} · {claim['direction']} · {claim['driver']}")
+            st.text(f"“{claim['quote']}”")
+            st.caption(claim["reason"])
+        assessment = evidence["final_assessment"]
+        st.write(f"Guard verdict {evidence['status']} · Final assessment {assessment or 'unavailable'}")
+        st.caption(evidence["reason"])
+    else:
+        st.info("No guarded replay is available.")
+except (ValueError, OSError, KeyError) as error:
+    st.error(str(error))
+st.caption(
+    "Decision rule: BASE is the decision scenario. A guarded supports_material_expansion finding "
+    "also adds UPSIDE as a credible case. The AI does not change model inputs or values."
+)
+st.write("Decision scenario: BASE.")
+if assessment == "supports_material_expansion":
+    upside = values["scenarios"]["upside"]["0"]
+    st.write(f"Additional credible case under the rule: UPSIDE, ${upside['value_per_share']:,.2f} USD/share at zero allocation.")
 
 st.header("Trust scorecard")
 scorecard_file = DATA / "scorecard.json"

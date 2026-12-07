@@ -28,6 +28,7 @@ pyarrow==26.0.0
 pycparser==3.12
 pydeck==0.9.3
 python-dateutil==2.9.0.post0
+python-dotenv==1.2.1
 python-multipart==0.0.32
 pytz==2026.5
 referencing==0.37.0

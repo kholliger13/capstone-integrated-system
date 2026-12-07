@@ -1,4 +1,4 @@
-AI use: I used OpenAI Codex to build, test and document this system and Claude (Anthropic) to plan the design and write my Codex prompts. [AI component to be added.] The analysis and the decision are mine. Education, not investment advice.
+AI use: I used OpenAI Codex to build, test and document this system and Claude (Anthropic) to plan the design and write my Codex prompts. Purdue GenAI Studio (model: gpt-oss:120b) reads Costco's FY2026 10-K MD&A to find evidence on gross-margin drivers; a deterministic guard verifies every quote and number before use. The analysis and the decision are mine. Education, not investment advice.
 
 # Integrated Financial Analysis System
 
@@ -32,3 +32,8 @@ scorecard for the current checkout with `python tools/build_scorecard.py`.
 The scorecard records the tested code and input fingerprint. It stays current
 when the report is committed and becomes stale when a tested file changes.
 The tested commit is shown for reference.
+
+The Committee page replays frozen AI evidence with no API key. Set the
+optional `GENAI_API_KEY` in the environment or local `.env` to enable
+**Re-run live**. The [manual evidence protocol](docs/ai-manual-protocol.md)
+uses the same deterministic guard.
