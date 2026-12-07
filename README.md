@@ -25,3 +25,10 @@ Regenerate both editions from the frozen inputs with
 
 [Edition A forecast accuracy](docs/edition-a-vs-fy2026-actuals.md) ·
 [Edition B roll-forward](docs/edition-b-roll-forward.md)
+
+The Committee page compares evidence and conditional entry prices. The
+recommendation fields are reserved for the analyst. Refresh the trust
+scorecard for the current checkout with `python tools/build_scorecard.py`.
+A committed scorecard records the code revision it tested. The commit
+that adds the report advances HEAD, so the page marks the archived run
+stale until the command is run at the new HEAD.

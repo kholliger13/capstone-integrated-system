@@ -1,4 +1,172 @@
+import hashlib
+import json
+import re
+import subprocess
+
 import streamlit as st
 
+from corporate.COST_project1_revised import MODEL_ASSUMPTIONS
+from corporate.entry_price import build_entry_results
+from corporate.valuation_output import ROOT
+from investment.satellite import CAP, run_comparison
+
+DATA = ROOT / "data"
+QUALITY = DATA / "committee"
+
+
+def read_evidence(name):
+    path = QUALITY / name
+    content = path.read_bytes()
+    sidecar = json.loads((QUALITY / f"{name}.json").read_text())
+    if hashlib.sha256(content).hexdigest() != sidecar["sha256"]:
+        raise ValueError(f"Committee evidence checksum mismatch for {name}.")
+    return content.decode(), sidecar["as_of"]
+
+
+def price_label(boundary):
+    if boundary["status"] != "solved":
+        return boundary["status"]
+    return f"${boundary['highest_cent']:,.2f}"
+
+
 st.title("Committee")
-st.info("Committee review will be added in a later step.")
+with (ROOT / "README.md").open() as readme:
+    st.caption(readme.readline().strip())
+st.header("Decision question")
+st.write("Should the committee add a 5% Costco satellite to the six-fund core, and should it approve, revise, defer or reject this system for decision use?")
+
+st.header("Evidence summary")
+try:
+    portfolio = run_comparison("B", "base", "0", "5")
+    values = portfolio["valuation"]
+    entries = build_entry_results()
+    quality, quality_date = read_evidence("COST_numbers.md")
+    reverse, reverse_date = read_evidence("costco_project1_reverse_dcf.md")
+    margin_level = re.search(r"\| 0 million \| ([\d.]+)%", reverse)
+    if margin_level is None:
+        raise ValueError("Edition A reverse-DCF margin is missing from the frozen report.")
+    reverse_margin = float(margin_level.group(1))
+    actuals = json.loads((DATA / "edition_b" / "fy2026_actuals.json").read_text())
+except (ValueError, OSError, KeyError) as error:
+    st.error(str(error))
+    st.stop()
+
+decision = values["decision_date"]
+price = values["price"]
+risk_free = values["risk_free"]
+dcf = portfolio["portfolios"]["DCF-implied"]
+historical = portfolio["portfolios"]["Historical"]
+base = values["scenarios"]["base"]["0"]["value_per_share"]
+st.caption(
+    f"Edition B decision {decision}. Yahoo Finance unadjusted close ${price:,.2f} USD/share "
+    f"on {values['price_date']}. Values and compound returns come from the frozen valuation handoff."
+)
+st.table([
+    {
+        "Scenario": case.title(),
+        "Value at allocation 0 (USD/share)": f"${endpoints['0']['value_per_share']:,.2f}",
+        "Value at allocation 63 (USD/share)": f"${endpoints['63']['value_per_share']:,.2f}",
+        "5-year compound return, allocation 0": f"{endpoints['0']['implied_annual_returns']['5']:.2%}",
+        "5-year compound return, allocation 63": f"{endpoints['63']['implied_annual_returns']['5']:.2%}",
+    }
+    for case, endpoints in values["scenarios"].items()
+])
+st.caption(
+    f"Portfolio as of {decision}, Edition B base, zero allocation, five-year DCF horizon. "
+    f"Frozen Yahoo history supplies {portfolio['monthly_returns']} monthly returns through September 2026."
+)
+st.table([
+    {"Return source": mode, "Direct COST": f"{row['direct']:.2%}",
+     "Annual portfolio volatility": f"{row['volatility']:.4%}"}
+    for mode, row in portfolio["portfolios"].items()
+])
+st.write(f"Annual volatility difference, Historical minus DCF-implied: {100 * (historical['volatility'] - dcf['volatility']):+.4f} percentage points.")
+st.caption(
+    f"Entry-price solver as of {decision}. USD/share, allocation 0, five-year horizon. "
+    f"The simplified comparison holds WACC at the frozen Edition B market-price value of {entries['market_wacc']:.6%}."
+)
+st.table([
+    {"Scenario": case.title(),
+     "8% hurdle, full loop": price_label(row["full"]["hurdle"]),
+     "8% hurdle, fixed WACC": price_label(row["fixed"]["hurdle"]),
+     "5% optimizer entry, full loop": price_label(row["full"]["optimizer"]),
+     "5% optimizer entry, fixed WACC": price_label(row["fixed"]["optimizer"])}
+    for case, row in entries["scenarios"].items()
+])
+
+st.header("Quality vs price")
+checks = quality.split("## Buffett panel checks\n", 1)[1].split("\n## ", 1)[0]
+left, right = st.columns(2)
+with left:
+    st.subheader("Buffett checks")
+    st.markdown(checks.strip())
+    st.caption(f"Frozen Project 2 COST_numbers.md report dated {quality_date}, covering FY2022–FY2026. The report postdates the decision. Its underlying filing dates are recorded in the source table.")
+with right:
+    st.subheader("Valuation gap")
+    st.write(f"Edition B base value at zero allocation is ${base:,.2f} USD/share, or ${price - base:,.2f} below the {values['price_date']} close.")
+    st.write(f"Edition A reverse DCF required {reverse_margin:.4f}% gross margin at zero allocation, versus the {MODEL_ASSUMPTIONS['gross_margin']:.4%} base assumption.")
+    st.caption(f"Project 1 costco_project1_reverse_dcf.md, valuation date {reverse_date}. This is an Edition A benchmark.")
+
+st.header("Trust scorecard")
+scorecard_file = DATA / "scorecard.json"
+stale_message = "Scorecard is stale — rerun tools/build_scorecard.py"
+try:
+    scorecard = json.loads(scorecard_file.read_text())
+    head = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL,
+    ).strip()
+except (OSError, ValueError, subprocess.SubprocessError):
+    st.warning(stale_message)
+else:
+    current = scorecard["git_commit"] == head
+    if not current:
+        st.warning(stale_message)
+    elif scorecard["suite_passed"]:
+        st.success("All recorded tests passed at current HEAD.")
+    else:
+        st.error("The current test suite has failures.")
+    st.caption(f"Recorded run {scorecard['completed_at_utc']} · Tested commit {scorecard['git_commit'][:12]}")
+    for group in sorted({row["group"] for row in scorecard["tests"]}):
+        group_rows = [row for row in scorecard["tests"] if row["group"] == group]
+        with st.expander(f"{group.title()} · {len(group_rows)} tests"):
+            st.table([{
+                "Test": row["test"],
+                "Result": row["status"].title() if current else f"Stale · recorded {row['status']}",
+                "UTC": row["timestamp_utc"],
+            } for row in group_rows])
+
+st.header("What this system cannot establish")
+holdings = portfolio["holdings"]
+st.markdown(
+    f"- Edition B carries over Edition A beta and ERP. It also reapplies the same operating assumptions to the new base year.\n"
+    f"- Terminal value accounts for {entries['terminal_share']['base']:.2%} of modeled enterprise value "
+    f"in the Edition B base case at zero allocation as of {decision}.\n"
+    f"- The QQQ look-through uses holdings as of {holdings['as_of']}, filed {holdings['published']}. "
+    "Actual holdings at the decision date remain unverified.\n"
+    f"- Portfolio estimates use {portfolio['monthly_returns']} monthly returns through September 2026. "
+    "Historical means and covariance describe that sample. Future returns and correlations are unknown.\n"
+    "- The Buffett checks summarize filed financial ratios and cash flow. The persistence of those results and the durability of a moat remain unverified."
+)
+
+st.header("CANDIDATES — analyst to select")
+income = actuals["income_statement"]
+reported_margin = 100 * (income["sales"] - income["merchandise_costs"]) / income["sales"]
+base_hurdle = entries["scenarios"]["base"]["full"]["hurdle"]
+st.table([
+    {"Signal": "COST price", "Current": f"${price:,.2f} USD/share on {values['price_date']}",
+     "Threshold": f"At or below {price_label(base_hurdle)} USD/share (Edition B 8% compound hurdle)"},
+    {"Signal": "Reported merchandise gross margin",
+     "Current": f"{reported_margin:.4f}% for FY2026 ended {actuals['fiscal_year_end']}",
+     "Threshold": f"New 10-K at or above {reverse_margin:.4f}% (Edition A reverse-DCF benchmark)"},
+    {"Signal": f"{risk_free['series']} yield",
+     "Current": f"{risk_free['value_percent']:.2f}% on {risk_free['observation_date']}, vintage {risk_free['vintage_date']}",
+     "Threshold": f"Move greater than 1 pp from baseline, below {risk_free['value_percent'] - 1:.2f}% or above {risk_free['value_percent'] + 1:.2f}%"},
+    {"Signal": "Total COST issuer exposure",
+     "Current": f"{historical['total']:.4%} Historical and {dcf['total']:.4%} DCF-implied as of {decision}",
+     "Threshold": f"Proposed direct plus QQQ exposure above {CAP:.0%}"},
+])
+st.caption("Sources are the Edition B entry solver, FY2026 10-K income statement, frozen Edition A reverse DCF, ALFRED DGS10 vintage, and Portfolio issuer check.")
+
+st.header("Recommendation")
+st.info("Analyst decision pending — to be written by Kayla Holliger.")
+st.info("System verdict pending — to be written by Kayla Holliger.")
