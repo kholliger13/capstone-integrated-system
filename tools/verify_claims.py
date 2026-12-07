@@ -127,6 +127,22 @@ def references():
                 for mode, p in portfolio(edition, case, allocation)["portfolios"].items():
                     row("contradiction-test.md", (mode, edition, case, allocation),
                         {4: [100*p["direct"]], 5: [100*p["return"]], 6: [100*p["volatility"]]})
+    evidence = "evidence-graph.md"
+    for scenario, endpoints in read_json("data/handoff/valuation_output.json")["editions"]["B"]["scenarios"].items():
+        row(evidence, (f"{scenario.title()} value *",),
+            {0: [item["value_per_share"] for item in endpoints.values()]})
+        row(evidence, (f"{scenario.title()} compound return *",),
+            {0: [100 * item["implied_annual_returns"]["5"] for item in endpoints.values()]})
+        full = entry["scenarios"][scenario]["full"]
+        row(evidence, (f"{scenario.title()} hurdle *",),
+            {0: [full["hurdle"]["highest_cent"], full["optimizer"]["highest_cent"]]})
+    evidence_portfolios = portfolio("B", "base", "0")["portfolios"]
+    row(evidence, ("Historical mode selects *",), {0: [100 * evidence_portfolios["Historical"]["direct"]]})
+    dcf = evidence_portfolios["DCF-implied"]
+    row(evidence, ("DCF-implied mode selects *",), {0: [100 * dcf["direct"], 100 * dcf["indirect"]]})
+    row(evidence, ("Required margin *",), {0: [100 * item["solution"] for item in reverse.values()]})
+    row(evidence, ("DGS10 stress raised base value *",),
+        {0: [100 * locked["stress"]["risk_free"], locked["stress"]["value"], 100 * locked["stress"]["cost_weight"]]})
     return mappings
 
 
@@ -170,7 +186,11 @@ def audit_file(path, rows, *, display=None):
         # Links, dates and filenames are identifiers. Scan visible numeric prose and table cells.
         line = re.sub(r"\]\([^)]*\)|https?://\S+|`[^`]*`|\b\d{4}-\d{2}-\d{2}\b|\b10-[KQ]\b", "", raw)
         cells = [s.strip() for s in line.strip().strip("|").split("|")] if line.lstrip().startswith("|") else [line]
-        key = next((key for key in sorted(rows, key=len, reverse=True) if tuple(cells[:len(key)]) == key), None)
+        key = next((key for key in sorted(rows, key=len, reverse=True)
+                    if len(cells) >= len(key) and all(
+                        cell.startswith(anchor[:-1]) if anchor.endswith("*") else cell == anchor
+                        for cell, anchor in zip(cells, key)
+                    )), None)
         if key:
             seen.add(key)
         for idx, cell in enumerate(cells):
