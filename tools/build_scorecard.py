@@ -34,6 +34,9 @@ def test_group(test):
         return "gate"
     return {
         "EvidenceGuardTests": "AI guard",
+        "EvidenceConsistencyTests": "AI guard",
+        "ChatGuardTests": "Chat guard",
+        "ChatInteractionTests": "Chat guard",
         "GenAIClientTests": "AI guard",
         "EditionATests": "known answer",
         "ImpliedReturnTests": "known answer",

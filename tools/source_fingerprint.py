@@ -16,7 +16,7 @@ def source_fingerprint(root=ROOT):
     for path in sorted(paths):
         relative = path.relative_to(root)
         if (
-            relative.parts[:2] == ("data", "ai_runs")
+            relative.parts[:2] in (("data", "ai_runs"), ("data", "chat_logs"))
             or relative.as_posix() == "data/scorecard.json"
             or "__pycache__" in relative.parts
             or path.suffix in (".pyc", ".pyo")

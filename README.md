@@ -1,4 +1,4 @@
-AI use: I used OpenAI Codex to build, test and document this system and Claude (Anthropic) to plan the design and write my Codex prompts. Purdue GenAI Studio (model: gpt-oss:120b) reads Costco's FY2026 10-K MD&A to find evidence on gross-margin drivers; a deterministic guard verifies every quote and number before use. The analysis and the decision are mine. Education, not investment advice.
+AI use: I used OpenAI Codex to build, test and document this system and Claude (Anthropic) to plan the design and write my Codex prompts. Purdue GenAI Studio (model: gpt-oss:120b) reads Costco's FY2026 10-K MD&A to find evidence on gross-margin drivers; a deterministic guard verifies every quote and number before use, and an 'Ask the analyst' chatbot answers committee questions only from the system's own outputs; a guard blocks any number it cannot trace. The analysis and the decision are mine. Education, not investment advice.
 
 # Integrated Financial Analysis System
 
@@ -13,8 +13,7 @@ python -m streamlit run app.py
 ```
 
 Edition A uses the frozen ALFRED DGS10 snapshot for the October 8, 2025
-decision. The valuation and tests run without an API key. Portfolio and
-Committee are placeholders.
+decision. The app and tests run without an API key.
 
 [Source files, open repairs, and the Edition A comparison](docs/reuse-and-repairs.md)
 
@@ -37,3 +36,9 @@ The Committee page replays frozen AI evidence with no API key. Set the
 optional `GENAI_API_KEY` in the environment or local `.env` to enable
 **Re-run live**. The [manual evidence protocol](docs/ai-manual-protocol.md)
 uses the same deterministic guard.
+
+**Ask the analyst** uses a frozen fact set and replay without a key.
+With a key, live questions use Purdue GenAI Studio and are checked
+before display. A blocked answer is available collapsed for review.
+Local interaction logs are gitignored. Refresh the facts with
+`python tools/build_facts.py` before rebuilding the scorecard.
