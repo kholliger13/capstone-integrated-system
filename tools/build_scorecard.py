@@ -46,6 +46,7 @@ def test_group(test):
         "SharedInputFailureTests": "handoff failure",
         "EntryPriceTests": "entry price",
         "LockedRecordTests": "Locked record",
+        "AttributionTests": "attribution",
         "StatementReconciliationTests": "reconciliation",
     }[case]
 
