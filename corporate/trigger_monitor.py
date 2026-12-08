@@ -2,6 +2,7 @@
 
 from math import isfinite
 
+from corporate.COST_project1_revised import SCENARIOS
 from corporate.decision_map import evaluate_cell, frozen_inputs, optimizer_grid
 from corporate.entry_price import build_entry_results
 from investment.satellite import CAP, exposure, load_holdings
@@ -52,9 +53,11 @@ def evaluate_triggers(price, rate, margin, qqq_cost):
          "value": f"{frozen_mix_exposure:.4%}", "fired": frozen_mix_exposure > CAP + 1e-12},
     ]
     return {**case, "signals": signals, "scenario_exposure": result_exposure,
-            "decision_changes": case["cost_weight"] != frozen_weight, "ceiling": ceiling}
+            "decision_changes": case["cost_weight"] != frozen_weight, "ceiling": ceiling,
+            "frozen_hurdle_price": hurdle}
 
 
 def monitor_defaults():
-    _, _, config, rate, reported, _ = frozen_inputs()
-    return config.valuation["price"], rate, reported, load_holdings()["percentage_of_net_assets"] / 100
+    _, _, config, rate, _, _ = frozen_inputs()
+    margin = SCENARIOS["base"]["assumption_overrides"]["gross_margin"]
+    return config.valuation["price"], rate, margin, load_holdings()["percentage_of_net_assets"] / 100

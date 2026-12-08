@@ -12,6 +12,12 @@ class TriggerMonitorTests(unittest.TestCase):
         self.assertEqual(result["cost_weight"], 0)
         self.assertFalse(result["decision_changes"])
 
+    def test_defaults_match_frozen_hurdle_and_optimizer_entry_to_the_cent(self):
+        result = evaluate_triggers(*monitor_defaults())
+        self.assertEqual(result["entry_price"], 251.44)
+        self.assertEqual(result["frozen_hurdle_price"], 290.08)
+        self.assertEqual(round(result["value_per_share"], 2), 269.25)
+
     def test_price_below_base_optimizer_entry_fires_and_picks_five_percent(self):
         _, rate, margin, qqq = monitor_defaults()
         base_entry = build_entry_results()["scenarios"]["base"]["full"]["optimizer"]["highest_cent"]

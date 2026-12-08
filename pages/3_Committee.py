@@ -267,10 +267,18 @@ except (ValueError, OSError, KeyError) as error:
 st.header("Trigger monitor")
 st.caption("Counterfactual Edition B inputs. The exposure trigger screens the frozen allocation under the entered QQQ weight. The optimizer then applies the issuer cap to the new mix.")
 default_price, default_rate, default_margin, default_qqq = monitor_defaults()
+margin_key = "trigger_margin_percent"
+if margin_key not in st.session_state:
+    st.session_state[margin_key] = default_margin * 100
+base_preset, reported_preset = st.columns(2)
+base_preset.button(f"Model base ({default_margin:.4%})",
+                   on_click=st.session_state.__setitem__, args=(margin_key, default_margin * 100))
+reported_preset.button(f"Reported FY2026 ({reported_margin:.4f}%)",
+                       on_click=st.session_state.__setitem__, args=(margin_key, reported_margin))
 with st.form("trigger_monitor"):
     price_in = st.number_input("COST price (USD/share)", value=default_price, format="%.2f")
     rate_in = st.number_input("DGS10 (%)", value=default_rate * 100, format="%.4f")
-    margin_in = st.number_input("Merchandise gross margin from new 10-K (%)", value=default_margin * 100, format="%.4f")
+    margin_in = st.number_input("Merchandise gross margin from new 10-K (%)", key=margin_key, format="%.4f")
     qqq_in = st.number_input("COST weight in QQQ (%)", value=default_qqq * 100, format="%.6f")
     evaluate_monitor = st.form_submit_button("Evaluate")
 if evaluate_monitor:
