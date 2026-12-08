@@ -1,6 +1,6 @@
-import streamlit as st
-
 from pathlib import Path
+
+import streamlit as st
 
 st.set_page_config(page_title="Integrated Financial Analysis System")
 for statement in Path(__file__).with_name("README.md").read_text().split("\n\n", 2)[:2]:

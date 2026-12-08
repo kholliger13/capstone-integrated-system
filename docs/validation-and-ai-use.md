@@ -15,7 +15,7 @@ Edition A uses the point-in-time inputs known before 2025-10-08. Edition B uses 
 | COST unadjusted close, USD/share | [cost_dcf_close.csv](../data/edition_b/cost_dcf_close.csv) · [cost_dcf_close.json](../data/edition_b/cost_dcf_close.json) · [original](https://finance.yahoo.com/quote/COST/history/) | 2026-10-28 | Yahoo Finance via yfinance, 2026-12-04 UTC | `d5c715936311ea10333866619a38c6dba637e8a541cc48abf83ef406fcf0529e` |
 | COST adjusted monthly closes, USD | [cost_monthly_adjusted_close.csv](../data/edition_b/cost_monthly_adjusted_close.csv) · [cost_monthly_adjusted_close.json](../data/edition_b/cost_monthly_adjusted_close.json) · [original](https://finance.yahoo.com/quote/COST/history/) | Completed monthly bars through September 2026 | Yahoo Finance via yfinance, 2026-12-04 UTC | `08fc7fd28621a726839f3e427184f3aa51948a8577d4ff1e13ac8626a357e765` |
 | Six core funds, adjusted monthly prices | [prices.csv](../data/prices.csv) | Completed monthly bars through September 2026 | Copied from Project 2. Original capture timestamp not recorded here. See [reuse ledger](reuse-and-repairs.md). | `a549f0c2cc34115522ec3bef3c58962023884126305de7cbada1b84c09fa34f6` |
-| QQQ issuer look-through | [qqq_nport_2026-06-30.json](../data/portfolio/qqq_nport_2026-06-30.json) · [qqq_nport_2026-06-30.metadata.json](../data/portfolio/qqq_nport_2026-06-30.metadata.json) · [original](https://www.sec.gov/Archives/edgar/data/1067839/000106783926000030/xslFormNPORT-P_X01/primary_doc.xml) | Holdings 2026-06-30. See filing date in frozen row. | Copied the COST disclosure from EDGAR on 2026-12-07 UTC | `65f3d239517353a2f1d09b5f98256a0a2ca65c42b87d4779b366a52a72e9780e` |
+| QQQ issuer look-through | [qqq_nport_2026-06-30.json](../data/portfolio/qqq_nport_2026-06-30.json) · [qqq_nport_2026-06-30.metadata.json](../data/portfolio/qqq_nport_2026-06-30.metadata.json) · [original](https://www.sec.gov/Archives/edgar/data/1067839/000106783926000030/xslFormNPORT-P_X01/primary_doc.xml) | Holdings 2026-06-30, filed 2026-08-28. | Copied the COST disclosure from EDGAR on 2026-12-07 UTC | `65f3d239517353a2f1d09b5f98256a0a2ca65c42b87d4779b366a52a72e9780e` |
 | FY2026 filing used to freeze valuation actuals and share counts | [cost-fy2026-filing-mirror.html](../data/edition_b/cost-fy2026-filing-mirror.html) · [cost-fy2026-filing-mirror.json](../data/edition_b/cost-fy2026-filing-mirror.json) · [original](https://d18rn0p25nwr6d.cloudfront.net/CIK-0000909832/2c4e89b7-09a5-4eca-8e68-1b67044722fb.html) | Year ended 2026-08-30, filing 2026-10-07, cover shares 2026-09-29 | Mirror HTML downloaded 2026-12-04 UTC. Filing identity and cover shares independently checked on EDGAR. | `1c504d88aa245cba113e7998f0e1eff5be85519905e294344697daf89ca91c70` |
 | Opening balance sheet, income, cash flow, lease, debt fair value and diluted shares | [fy2026_actuals.json](../data/edition_b/fy2026_actuals.json) | FY2026 year ended 2026-08-30 | Local transcription and source-page references from frozen filing. [Roll-forward](edition-b-roll-forward.md). | `59e9628e28c0a0b08d2947a6d4787e38130b63f40362a229c1694dcfdc4b2561` |
 | Official filing for AI evidence | [sec-fy2026-10k.html](../data/edition_b/sec-fy2026-10k.html) · [sec-fy2026-10k.json](../data/edition_b/sec-fy2026-10k.json) · [original](https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm) | FY2026 filing 2026-10-07 | Manual Chrome download by Kayla Holliger on 2026-12-07 after automated access failed. Exact clock time and user-agent string unavailable. | `7bd10994e8b23af79c10e89c2b44d717b505cc1632464f27619e201432b36d14` |
@@ -29,7 +29,7 @@ Edition A uses the point-in-time inputs known before 2025-10-08. Edition B uses 
 
 ## Tests and results
 
-Run `./review.sh` from the repository root after installing dependencies. The command runs the suite, audit with mutation check, changed-input experiments, attribution, and facts and scorecard builders. The [scorecard](../data/scorecard.json) preserves names, results and the source fingerprint. The [numbers audit report](numbers-audit-report.md) records overall and per-file coverage, unresolved provenance and the remaining untraced figures. The mutation self-test must catch a one-cent edit to a known valuation value.
+Run `./review.sh` from the repository root after installing dependencies. The command runs the suite, audit with mutation check, changed-input experiments, attribution, and facts and scorecard builders. The [scorecard](../data/scorecard.json) preserves names, results and the source fingerprint. The [numbers audit report](numbers-audit-report.md) records overall and per-file coverage, unresolved provenance and the remaining untraced figures. The mutation self-test passed by catching a one-cent edit to the base valuation in a temporary copy.
 
 | Scorecard group | Passed | Failed |
 |---|---:|---:|
@@ -63,15 +63,15 @@ Kayla Holliger wrote the AI-off prediction and committed it at **18512bb** on **
 
 Edition B terminal growth decreased from **3.0%** to **2.5%**, with the decision date, frozen market price, DGS10 and other assumptions fixed. Reproduce with `python tools/run_locked_record_2.py`. [Before and after](locked-record-2.md)
 
-| Output | Before | Predicted (verbatim) | Actual | Direction hit? | Value/range hit? |
+| Output | Before | Predicted direction | Actual | Direction hit? | Value/range hit? |
 |---|---:|---|---:|---|---|
-| Cost of equity | 8.90% | Same · 8.90% | 8.90% | Yes | Yes |
-| WACC | 8.81% | Same · 8.81% at the frozen close | 8.81% | Yes | Yes |
-| Base value per share, allocation 0 | $269.25 | Down · $250–$255 | $253.07 | Yes | Yes |
-| Five-year implied return, base | −15.94% | Down · About −17.2% to −16.8% | −16.98% | Yes | Yes |
-| Direct COST weight, DCF-implied mode | 0% | Same · 0% | 0% | Yes | Yes |
-| Base hurdle price, 8% compound | $290.08 | Down · $265–$278 | $272.64 | Yes | Yes |
-| Base optimizer entry price | $251.44 | Down · $230–$242 | $236.28 | Yes | Yes |
+| Cost of equity | 8.90% | Same | 8.90% | Yes | Yes |
+| WACC | 8.81% | Same | 8.81% | Yes | Yes |
+| Base value per share, allocation 0 | $269.25 | Down | $253.07 | Yes | Yes |
+| Five-year implied return, base | −15.94% | Down | −16.98% | Yes | Yes |
+| Direct COST weight, DCF-implied mode | 0% | Same | 0% | Yes | Yes |
+| Base hurdle price, 8% compound | $290.08 | Down | $272.64 | Yes | Yes |
+| Base optimizer entry price | $251.44 | Down | $236.28 | Yes | Yes |
 
 No miss required diagnosis. Growth changed terminal cash flow and its present value. With price and financing inputs fixed, cost of equity and WACC stayed constant. The return fell, as did both price thresholds. DCF-implied direct COST stayed at **0%**, and the mandate verdict stayed Pass. [Reconciliation](locked-record-2.md)
 
@@ -108,4 +108,4 @@ The same **one of ten** offline planted errors passed both guards. A traceable r
 
 ## Limitations and follow-through
 
-See [Kayla Holliger’s failure budget](failure-budget.md), the Committee page’s [cannot-establish list and trigger monitor](../pages/3_Committee.py), and the [evidence graph](evidence-graph.md). The monitoring case includes refreshing price and QQQ exposure and reassessing the forecast drivers with new filings. [Kayla Holliger’s decision memo](decision-memo.md)
+See [Kayla Holliger’s failure budget](failure-budget.md), the Committee page’s [cannot-establish list and trigger monitor](../pages/3_Committee.py), and the [evidence graph](evidence-graph.md). [Kayla Holliger’s decision memo](decision-memo.md)

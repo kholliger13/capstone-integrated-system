@@ -34,8 +34,7 @@ WACC remained 8.812082%. The continuity-implied terminal ROIC fell from
 7.9684% to 6.6403%, and the DCF's terminal ROIC input remained 20%.
 Both ROIC measures and WACC exceeded terminal growth in both cases.
 Terminal FCFF fell from $7,514.47 million to $7,477.99 million while the
-WACC-minus-growth spread widened from 5.812082 to 6.312082 percentage
-points. The present value of the explicit forecast stayed fixed.
+WACC-minus-growth spread widened from 5.812082 pp to 6.312082 pp. The present value of the explicit forecast stayed fixed.
 
 **Decision effect.** The DCF-implied mix retained 0% direct COST,
 8.3063% annual portfolio return, and 11.4256% annual volatility. Its

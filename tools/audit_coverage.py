@@ -10,8 +10,9 @@ CLASSES = ("TRACED", "SOURCE-QUOTED", "HUMAN-AUTHORED", "NON-FINANCIAL", "UNTRAC
 FIGURE = re.compile(r"(?<![\w.])[+−-]?\$?[+−-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?!\d)")
 NON_FINANCIAL_SPAN = re.compile(
     r"\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}:\d{2}(?::\d{2})?\b|"
-    r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}(?:,? \d{4})?\b|"
+    r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}(?:[–-]\d{1,2})?(?:,? \d{4})?\b|"
     r"\b(?:FY|Item |Form |[Pp][Pp]?\. )\d+(?:[-–]\d+)?\b|"
+    r"\b(?:GPT-[0-9]+|Claude Opus [0-9.]+|Video \d+)\b|"
     r"\b(?:Python|macOS) \d+(?:\.\d+)*\b|\b\d+\s*(?:tests?|seconds?|s\b|bytes?|words?|characters?|commits?|file versions)\b|"
     r"\b[0-9a-f]{7,64}\b(?<!\b\d{7})|\b(?:10-[KQ]|DGS10|FIN 43900|120b)\b",
     re.I,
@@ -136,7 +137,7 @@ def classify(name, raw, cell, match, lookup, source_text, block):
         span.start() <= match.start() < span.end()
         for span in re.finditer(r"\b(?:CIK|CUSIP) [A-Z0-9]+|\b\d+ unique tracked file versions|"
                                 r"\b(?:pp\. [\d, –-]+(?: and \d+)?|docs/[\w.-]+|Record \d+)\b|"
-                                r"\d{8}-\d{6}(?=\.)|DGS10_[\d_-]+", cell, re.I)
+                                r"\d{8}-\d{6}(?=\.)|DGS10_[\d_-]+|[a-z][a-z0-9_]+_\d{4}-\d{2}-\d{2}(?=\.)", cell, re.I)
     ) or any(
         span.start() <= match.start() < span.end() for span in NON_FINANCIAL_SPAN.finditer(cell)
     )):

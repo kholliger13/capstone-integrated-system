@@ -3,6 +3,7 @@ import argparse
 import json
 import re
 import sys
+from collections import Counter
 from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
@@ -164,6 +165,37 @@ def references():
     lookup = lookup_outputs(ROOT, locked, locked_2, attribution, entry, reverse,
                             [portfolio(edition, case, allocation) for edition in ("A", "B")
                              for case in ("downside", "base", "upside") for allocation in ("0", "63")])
+    memo = "decision-memo.md"
+    for case, endpoints in read_json("data/handoff/valuation_output.json")["editions"]["B"]["scenarios"].items():
+        valuation = endpoints["0"]
+        row(memo, (case.title(),), {
+            1: [valuation["value_per_share"]], 2: [100 * valuation["implied_annual_returns"]["5"]],
+        })
+    historical = evidence_portfolios["Historical"]
+    lookup.add("pp", 100 * (dcf["volatility"] - historical["volatility"]))
+    lookup.add("%", 100 * (CAP - dcf["indirect"]))
+    lookup.add("USD", abs(locked_2["stress"]["value"] - locked_2["before"]["value"]))
+    grid = read_json("data/decision_map.json")
+    for margin_row in grid["rows"]:
+        for growth, cell in zip(grid["growths"], margin_row["cells"], strict=True):
+            if cell.get("cost_weight") == CAP:
+                lookup.add("%", 100 * margin_row["margin"], 100 * growth)
+    validation = "validation-and-ai-use.md"
+    counts = Counter((test["group"], test["status"]) for test in read_json("data/scorecard.json")["tests"])
+    for group in {group for group, _ in counts}:
+        row(validation, (group,), {1: [counts[group, "pass"]], 2: [counts[group, "fail"]]})
+    outcomes = read_json("data/chat/eval_results.json")
+    baseline, current = (Counter(item["outcome"] for item in payload["live"])
+                         for payload in (outcomes, outcomes["v2"]))
+    for label, outcome in (
+        ("Correct", "CORRECT"),
+        ("Correctly refused or not covered", "CORRECTLY REFUSED/NOT COVERED"),
+        ("Correctly blocked", "CORRECTLY BLOCKED"),
+        ("Wrongly blocked", "WRONGLY BLOCKED"),
+        ("Needs human review", "NEEDS HUMAN REVIEW"),
+    ):
+        row(validation, (label,), {1: [baseline[outcome]],
+                                   2: [current[outcome]]})
     lookup.add("%", 100*OBJECTIVE, 100*CAP, 100*RESERVE_MIN, 100*model.MODEL_ASSUMPTIONS["tax"],
                100*model.VALUATION["operating_cash_ratio"], 100*model.VALUATION["terminal_roic"])
     lookup.add("USD", LOWER_PRICE, SCAN_STEP)
@@ -188,6 +220,7 @@ def references():
                (model.fiscal_year_end(b_date.year + 1) - b_config.base_date).days,
                run_comparison("B", "base", "0", "5", window=36)["monthly_returns"],
                len(attribution["orders"]) // 2)
+    lookup.add("plain", locked_2["stress"]["growth"])
     lookup.add("pp", 100 * (locked_2["before"]["growth"] - locked_2["stress"]["growth"]))
     lookup.add("plain", read_json("data/edition_b/fy2026_actuals.json")["leases"]["reported_finance_interest"])
     return mappings, lookup

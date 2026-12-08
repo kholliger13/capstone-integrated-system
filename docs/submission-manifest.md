@@ -10,8 +10,7 @@ Evidence snapshot: `8b307df25bcbc751a349bdabe41694aa23bffb69`. GitHub links will
 
 | Artifact | Location | Status or evidence |
 |---|---|---|
-| GitHub repository | [Frozen source tree](https://github.com/kholliger13/capstone-integrated-system/tree/8b307df25bcbc751a349bdabe41694aa23bffb69) | Instructional-team access: PENDING |
-| README and reproduction instructions | [README](https://github.com/kholliger13/capstone-integrated-system/blob/8b307df25bcbc751a349bdabe41694aa23bffb69/README.md) | Includes setup, review and app commands |
+| GitHub repository | [Frozen source tree](https://github.com/kholliger13/capstone-integrated-system/tree/8b307df25bcbc751a349bdabe41694aa23bffb69) · [README](https://github.com/kholliger13/capstone-integrated-system/blob/8b307df25bcbc751a349bdabe41694aa23bffb69/README.md) | Instructional-team access: PENDING |
 | Visible executed output | [Committee evidence and decision](https://github.com/kholliger13/capstone-integrated-system/blob/8b307df25bcbc751a349bdabe41694aa23bffb69/docs/decision-memo.md#evidence) · [Frozen valuation output](https://github.com/kholliger13/capstone-integrated-system/blob/8b307df25bcbc751a349bdabe41694aa23bffb69/data/handoff/valuation_output.json) · [Portfolio results](https://github.com/kholliger13/capstone-integrated-system/blob/8b307df25bcbc751a349bdabe41694aa23bffb69/docs/contradiction-test.md) | Material inputs, as-of and decision visible without execution |
 | Research evolution | Not required for capstone | Editions retained for internal comparison |
 | Decision memo or deck | [Decision memo](https://github.com/kholliger13/capstone-integrated-system/blob/8b307df25bcbc751a349bdabe41694aa23bffb69/docs/decision-memo.md) | Attach matching Markdown |
