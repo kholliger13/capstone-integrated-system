@@ -299,6 +299,6 @@ if evaluate_monitor:
 
 st.header("Recommendation")
 words = analyst_sections(ROOT)
-st.info("**Written by Kayla Holliger**\n\n" + words[4])
+st.info("**Written by Kayla Holliger**\n\n" + words[4].replace("$", r"\$"))
 st.subheader("System verdict")
-st.info("**Written by Kayla Holliger**\n\n" + words[5])
+st.info("**Written by Kayla Holliger**\n\n" + words[5].replace("$", r"\$"))
