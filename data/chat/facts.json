@@ -1364,7 +1364,7 @@
       "values": [
         {
           "label": "recorded test results",
-          "value": "58",
+          "value": "59",
           "unit": "count"
         },
         {
@@ -1374,7 +1374,7 @@
         }
       ],
       "source_file": "data/scorecard.json",
-      "as_of": "2026-12-07"
+      "as_of": "2026-12-08"
     }
   ]
 }
