@@ -21,7 +21,10 @@ from tools.attribution_a_to_b import DRIVERS, attribute
 from tools.run_locked_record import run_locked_record
 from tools.run_locked_record_2 import run_locked_record_2
 
-FIGURE = re.compile(r"(?<![\w.])(?:[+−-]?\$?[+−-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?!\d)")
+from tools.audit_coverage import (
+    CLASSES, FIGURE, HUMAN, classify, counts_for, coverage, lookup_outputs, number, quote_normalize,
+)
+
 LOCKED = {"Cost of equity": ("cost_of_equity", 100), "WACC": ("wacc", 100),
           "Base value per share (alloc 0)": ("value", 1), "5-yr implied return, base": ("compound", 100),
           "COST weight, DCF-implied mode": ("cost_weight", 100), "Base hurdle price (8%)": ("hurdle", 1),
@@ -158,48 +161,53 @@ def references():
     row(evidence, ("Terminal-growth stress lowered base value *",),
         {0: [locked_2["stress"]["value"], 100 * locked_2["stress"]["cost_weight"]],
          4: [100 * locked_2["before"]["growth"], 100 * locked_2["stress"]["growth"]]})
-    return mappings
-
-
-@lru_cache(maxsize=1)
-def direct_lookups():
-    b = portfolio("B", "base", "0")
-    entry = build_entry_results()
-    reverse = edition_b_reverse_dcf()["endpoints"]["0"]
-    income = read_json("data/edition_b/fy2026_actuals.json")["income_statement"]
-    reported = 100*(income["sales"]-income["merchandise_costs"])/income["sales"]
-    required = 100 * reverse["solution"]
-    gap_pp = round(required, 2) - round(reported, 2)
-    observations = {
-        "ai-challenge-kayla.md": [15, reported, required, gap_pp, 100*gap_pp],
-        "locked-record-prediction.md": [4.99, 3.99, b["valuation"]["price"]],
-        "interface-audit.md": [
-            4.18, b["valuation"]["risk_free"]["value_percent"], 100*b["compound"],
-            100*b["volatility"], 100*b["arithmetic"], 100*(b["arithmetic"] - b["compound"]),
-            b["monthly_returns"], b["monthly_returns"] + 1, b["mixes_tested"]["Historical"],
-            b["holdings"]["percentage_of_net_assets"], 100*CAP,
-        ],
-        "chat-replay-review.md": [entry["scenarios"]["base"]["full"][key]["highest_cent"] for key in ("hurdle", "optimizer")],
-    }
-    return observations
+    lookup = lookup_outputs(ROOT, locked, locked_2, attribution, entry, reverse,
+                            [portfolio(edition, case, allocation) for edition in ("A", "B")
+                             for case in ("downside", "base", "upside") for allocation in ("0", "63")])
+    lookup.add("%", 100*OBJECTIVE, 100*CAP, 100*RESERVE_MIN, 100*model.MODEL_ASSUMPTIONS["tax"],
+               100*model.VALUATION["operating_cash_ratio"], 100*model.VALUATION["terminal_roic"])
+    lookup.add("USD", LOWER_PRICE, SCAN_STEP)
+    for label, values in forecast_rows().items():
+        unit = "%" if " / " in label else "USD"
+        lookup.add(unit, *values[:2])
+        lookup.add("pp" if unit == "%" else "USD", values[2])
+        lookup.add("%", values[3])
+    # Frozen Edition A regression input, separate from the point-in-time gate.
+    as_built_rate = 0.0413
+    as_built_wacc = model.calculate_wacc(risk_free_override=as_built_rate)
+    lookup.add("%", 100 * as_built_rate, 100 * as_built_wacc)
+    for case, result in model.run_scenarios(wacc=as_built_wacc).items():
+        values = [item["valuation"]["per_share"] for item in result["allocation_endpoints"].values()]
+        lookup.add("USD", *values)
+        frozen = read_json("data/handoff/valuation_output.json")["editions"]["A"]["scenarios"][case]
+        row("reuse-and-repairs.md", (f"{case.title()} continuity value (USD/share)",),
+            {1: values, 2: [item["value_per_share"] for item in frozen.values()]})
+    b_date, _, b_config = load_edition_b()
+    lookup.add("plain", (model.EDITION_A_DATE - model.EDITION_A_CONFIG.base_date).days,
+               (b_date - b_config.base_date).days,
+               (model.fiscal_year_end(b_date.year + 1) - b_config.base_date).days,
+               run_comparison("B", "base", "0", "5", window=36)["monthly_returns"],
+               len(attribution["orders"]) // 2)
+    lookup.add("pp", 100 * (locked_2["before"]["growth"] - locked_2["stress"]["growth"]))
+    lookup.add("plain", read_json("data/edition_b/fy2026_actuals.json")["leases"]["reported_finance_interest"])
+    return mappings, lookup
 
 
 def equal_at_precision(cited, expected):
-    number = normalized(cited)
-    return number == Decimal(str(expected)).quantize(Decimal(1).scaleb(number.as_tuple().exponent))
+    amount = number(cited)
+    return amount == Decimal(str(expected)).quantize(Decimal(1).scaleb(amount.as_tuple().exponent))
 
 
-def audit_file(path, rows, *, display=None):
+def audit_file(path, rows, lookup, source_text="", *, display=None):
     name = display or path.name
     seen = set()
-    checked, untraced, failures = [], [], []
+    records, failures = [], []
     block = False
     for line_number, raw in enumerate(path.read_text().splitlines(), 1):
         if raw.lstrip().startswith("```"):
             block = not block
             continue
-        # Links, dates and filenames are identifiers. Scan visible numeric prose and table cells.
-        line = re.sub(r"\]\([^)]*\)|https?://\S+|`[^`]*`|\b\d{4}-\d{2}-\d{2}\b|\b10-[KQ]\b", "", raw)
+        line = re.sub(r"\]\([^)]*\)|https?://\S+", "", raw)
         cells = [s.strip() for s in line.strip().strip("|").split("|")] if line.lstrip().startswith("|") else [line]
         key = next((key for key in sorted(rows, key=len, reverse=True)
                     if len(cells) >= len(key) and all(
@@ -209,33 +217,57 @@ def audit_file(path, rows, *, display=None):
         if key:
             seen.add(key)
         for idx, cell in enumerate(cells):
-            tokens = FIGURE.findall(cell)
+            matches = list(FIGURE.finditer(cell))
             expected = rows[key].get(idx) if key else None
-            if expected is not None and not block and not raw.lstrip().startswith(">"):
-                if len(tokens) != len(expected) or not all(equal_at_precision(a, b) for a, b in zip(tokens, expected)):
-                    failures.append(f"{name}:{line_number} {key} column {idx+1}: cited {tokens}, expected {expected}")
+            fixed = expected is not None and not block and not raw.lstrip().startswith(">") and name not in HUMAN
+            if fixed and len(matches) != len(expected):
+                failures.append(f"{name}:{line_number} {key}: invalid figure count in column {idx+1}.")
+            for position, match in enumerate(matches):
+                token = match.group()
+                if fixed:
+                    correct = position < len(expected) and equal_at_precision(token, expected[position])
+                    group = "TRACED" if correct else "FAIL"
+                    reason = "Exact contextual output check" if correct else f"Contextual mismatch: expected {expected}"
+                    if not correct:
+                        failures.append(f"{name}:{line_number} {key}: cited {token}, expected {expected}.")
                 else:
-                    checked.extend(tokens)
-            elif not block and not raw.lstrip().startswith(">") and name in direct_lookups():
-                for token in tokens:
-                    if any(equal_at_precision(token, item) for item in direct_lookups()[name]):
-                        checked.append(token)
-                    else:
-                        untraced.append(f"{name}:{line_number} {token}")
-            else:
-                untraced.extend(f"{name}:{line_number} {token}" for token in tokens)
-    failures.extend(f"{name}: missing cited row {key}" for key in rows.keys() - seen)
-    return checked, untraced, failures
+                    group, reason = classify(name, raw, cell, match, lookup, source_text, block)
+                records.append({"file": name, "line": line_number, "figure": token,
+                                "class": group, "reason": reason, "text": raw.strip()})
+    if name not in HUMAN:
+        failures.extend(f"{name}: missing cited row {key}" for key in rows.keys() - seen)
+    return records, failures
 
 
-def self_test(mappings):
+def write_report(records, by_file):
+    totals = counts_for(records)
+    lines = ["# Numbers audit report", "",
+             "Coverage is traced ÷ (traced + untraced) for financial figures. Exact contextual checks fail on mismatches. Unit and display-rounding lookups establish numeric provenance and can match more than one context. Human-authored figures, exact source quotations and non-financial metadata are outside the coverage denominator. The baseline was 501 checked and 422 untraced (54.3% under the earlier classification).", "",
+             "| File | Traced | Source-quoted | Human-authored | Non-financial | Untraced | Coverage |",
+             "|---|---:|---:|---:|---:|---:|---:|"]
+    for name, counts in [("**Total**", totals), *by_file.items()]:
+        rate = coverage(counts)
+        label = f"{rate:.1f}%" if rate is not None else "—"
+        lines.append("| " + " | ".join([name, *(str(counts[key]) for key in CLASSES), label]) + " |")
+    lines.extend(["", "## Remaining untraced figures", "",
+                  "These figures have no compatible frozen or recomputed value under the audit's unit and display checks.", "",
+                  "| Location | Figure | Reason | Document context |", "|---|---|---|---|"])
+    for row in records:
+        if row["class"] == "UNTRACED":
+            context = row["text"].replace("|", "&#124;").replace("<", "&lt;").replace(">", "&gt;")
+            lines.append(f"| {row['file']}:{row['line']} | {row['figure']} | {row['reason']} | {context} |")
+    lines.extend(["", "The report's own numbers are audit metadata. Its generated rows are excluded from the table above.",
+                  "Run `python tools/verify_claims.py --self-test` for the full classification log.", ""])
+    (ROOT / "docs/numbers-audit-report.md").write_text("\n".join(lines))
+
+def self_test(mappings, lookup):
     source = (ROOT / "docs/locked-record.md").read_text()
     before = "| Base value per share (alloc 0) | $269.25 |"
     assert source.count(before) == 1
     with TemporaryDirectory() as directory:
         altered = Path(directory) / "locked-record.md"
         altered.write_text(source.replace(before, before.replace("269.25", "269.26")))
-        _, _, failures = audit_file(altered, mappings["locked-record.md"])
+        _, failures = audit_file(altered, mappings["locked-record.md"], lookup)
     if len(failures) != 1 or "269.26" not in failures[0]:
         raise ValueError(f"Mutation self-test expected one specific failure: {failures}")
     print("PASS self-test caught $269.25 → $269.26 in a temporary copy.")
@@ -245,22 +277,35 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--summary", action="store_true", help="Omit individual untraced entries")
+    parser.add_argument("--write-report", action="store_true")
     args = parser.parse_args()
-    mappings = references()
-    checked, untraced, failures = [], [], []
+    mappings, lookup = references()
+    source_text = quote_normalize(" ".join(
+        path.read_text() for path in [ROOT / "data/edition_b/mdna_fy2026.txt",
+                                     *sorted((ROOT / "data/rates_source_vintages").glob("*.csv")),
+                                     *(ROOT / "docs" / name for name in sorted(HUMAN))]
+    ))
+    all_records, failures, by_file = [], [], {}
     for path in [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md"))]:
-        a, b, c = audit_file(path, mappings.get(path.name, {}))
-        checked.extend(a)
-        untraced.extend(b)
-        failures.extend(c)
+        rows, problems = audit_file(path, mappings.get(path.name, {}), lookup, source_text)
+        if path.name != "numbers-audit-report.md":
+            by_file[path.name] = counts_for(rows)
+        all_records.extend(rows)
+        failures.extend(problems)
     if not args.summary:
-        for entry in untraced:
-            print(f"UNTRACED {entry}")
+        for row in all_records:
+            print(f"{row['class']} {row['file']}:{row['line']} {row['figure']} — {row['reason']}")
     for failure in failures:
         print(f"FAIL {failure}")
-    print(f"Numbers audit: {len(checked)} checked / {len(untraced)} untraced / {len(failures)} failed.")
+    actual = [r for r in all_records if r["file"] != "numbers-audit-report.md"]
+    totals = counts_for(actual)
+    ratio = coverage(totals)
+    print(f"Numbers audit: {totals['TRACED']} traced / {totals['UNTRACED']} untraced / "
+          f"{len(failures)} failed. Financial coverage: {ratio:.1f}%.")
     if args.self_test:
-        self_test(mappings)
+        self_test(mappings, lookup)
+    if args.write_report and not failures:
+        write_report(actual, by_file)
     return int(bool(failures))
 
 
