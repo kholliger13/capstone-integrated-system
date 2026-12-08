@@ -30,7 +30,7 @@
     "data/prices.csv": "a549f0c2cc34115522ec3bef3c58962023884126305de7cbada1b84c09fa34f6",
     "data/rates_source_vintages/DGS10_2024-08-01_2026-10-29_2026-10-28.csv": "9048b109c022054e632a266b65897032404d5dbe68745cb24c1a0e5489f585c4",
     "data/rates_source_vintages/DGS10_2024-08-01_2026-10-29_2026-10-28.json": "b85668f60c860dce6f22655f1f52f3ebd644ced9ae026085c0a79d996d3025c1",
-    "investment/entry_check.py": "5c9fe0f7ae8ceb6643a702b02d70489fc713dad64df1a43a13ef502f410becc1",
+    "investment/entry_check.py": "0dce73cb05cefc44f07a509684fc9a32109daa771d2b00e025a8081a5a61c35a",
     "investment/portfolio.py": "cd6db9f90d29fe95fff90a93bbb54181d6b4537d1cea6bc17394f25931a639a0",
     "investment/satellite.py": "8ad7881a9b08ff0d848ccb184d74378f925c0b93bc82ceb7d636e71d8bf61aa8"
   },
@@ -588,5 +588,5 @@
       ]
     }
   ],
-  "built_at_utc": "2026-12-08T01:03:40.026873+00:00"
+  "built_at_utc": "2026-12-08T01:05:05.844126+00:00"
 }

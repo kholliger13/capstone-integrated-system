@@ -45,6 +45,8 @@ def test_group(test):
         "CrossComponentTests": "cross-component",
         "SharedInputFailureTests": "handoff failure",
         "EntryPriceTests": "entry price",
+        "DecisionMapTests": "Decision map",
+        "TriggerMonitorTests": "Trigger monitor",
         "LockedRecordTests": "Supporting changed-input test",
         "LockedRecord2Tests": "Locked Changed-Input Record",
         "AttributionTests": "attribution",

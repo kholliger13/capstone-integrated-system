@@ -11,6 +11,7 @@ from corporate.COST_project1_revised import MODEL_ASSUMPTIONS
 from corporate.decision_map import CACHE, input_hashes, map_reading
 from corporate.entry_price import build_entry_results
 from corporate.reverse_dcf import edition_b_reverse_dcf
+from corporate.trigger_monitor import evaluate_triggers, monitor_defaults
 from corporate.valuation_output import ROOT
 from investment.satellite import CAP, run_comparison
 from tools.source_fingerprint import source_fingerprint
@@ -262,6 +263,30 @@ try:
         st.caption("A cell marked AT CLOSE with no bracket stays eligible at the scan ceiling. The exact entry boundary is outside the tested interval.")
 except (ValueError, OSError, KeyError) as error:
     st.error(f"Decision Map unavailable: {error}")
+
+st.header("Trigger monitor")
+st.caption("Counterfactual Edition B inputs. The exposure trigger screens the frozen allocation under the entered QQQ weight. The optimizer then applies the issuer cap to the new mix.")
+default_price, default_rate, default_margin, default_qqq = monitor_defaults()
+with st.form("trigger_monitor"):
+    price_in = st.number_input("COST price (USD/share)", value=default_price, format="%.2f")
+    rate_in = st.number_input("DGS10 (%)", value=default_rate * 100, format="%.4f")
+    margin_in = st.number_input("Merchandise gross margin from new 10-K (%)", value=default_margin * 100, format="%.4f")
+    qqq_in = st.number_input("COST weight in QQQ (%)", value=default_qqq * 100, format="%.6f")
+    evaluate_monitor = st.form_submit_button("Evaluate")
+if evaluate_monitor:
+    try:
+        outcome = evaluate_triggers(price_in, rate_in / 100, margin_in / 100, qqq_in / 100)
+    except (ValueError, OSError, KeyError) as error:
+        st.error(f"Trigger monitor: {error}")
+    else:
+        st.table([{"Trigger": row["signal"], "Threshold": row["threshold"], "New value": row["value"],
+                   "Status": "FIRED" if row["fired"] else "NOT FIRED"} for row in outcome["signals"]])
+        st.write(f"Direct COST {outcome['cost_weight']:.0%} · Total COST {outcome['scenario_exposure']:.4%} · "
+                 f"Five-year compound implied return {outcome['compound_return']:.2%}.")
+        monitor_entry = outcome["entry_price"]
+        st.write(f"Optimizer entry price: ${monitor_entry:,.2f}" if monitor_entry is not None
+                 else f"Optimizer entry boundary: none ≤ ${outcome['ceiling']:,.2f} in the scan.")
+        st.write("Decision changes: " + ("yes" if outcome["decision_changes"] else "no") + " (direct COST weight).")
 
 st.header("Recommendation")
 st.info("Analyst decision pending — to be written by Kayla Holliger.")
