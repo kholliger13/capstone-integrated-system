@@ -1,4 +1,6 @@
-AI use: I used OpenAI Codex to build, test and document this system and Claude (Anthropic) to plan the design and write my Codex prompts. Purdue GenAI Studio (model: gpt-oss:120b) reads Costco's FY2026 10-K MD&A to find evidence on gross-margin drivers; a deterministic guard verifies every quote and number before use, and an 'Ask the analyst' chatbot answers committee questions only from the system's own outputs; a guard blocks any number it cannot trace. The analysis and the decision are mine. Education, not investment advice.
+AI use: I used OpenAI Codex to build, test and document this system, and Claude (Anthropic) to plan the design, write my Codex prompts and review my drafts for clarity. Inside the system, Purdue GenAI Studio (gpt-oss:120b) reads Costco's FY2026 10-K MD&A for gross-margin evidence, and an 'Ask the analyst' chatbot answers committee questions only from the system's outputs; deterministic guards verify every quote and number. The analysis and the decision are mine.
+
+Education, not investment advice.
 
 # Integrated Financial Analysis System
 
@@ -40,10 +42,11 @@ python -m streamlit run app.py
 - **Committee** shows the price thresholds, reverse DCF, Decision Map, trigger monitor, guarded filing evidence and trust scorecard.
 - **Ask the analyst** replays guarded questions and answers, or accepts live questions about the system's output when a key is available.
 
-## AI components
+## AI component
 
 - `ai/margin_evidence.py` and `check_margin_evidence` run the filing evidence check and combine the guarded assessments.
-- `ai/chat_guard.py` validates chat citations, numeric provenance and units, and applies the advice boundary.
+- `ai/guard.py` and `guard_evidence` verify the filing quotes and numbers.
+- `ai/chat_guard.py` and `guard_chat` validate chat citations, numeric provenance and units, and applies the advice boundary.
 - `ai/genai_client.py` and `call_genai` send live requests to Purdue GenAI Studio.
 
 The key is optional. With no key, both AI features use frozen replay.
@@ -76,4 +79,19 @@ responses.
 - [Reuse and repairs](docs/reuse-and-repairs.md) — provenance of reused material and repairs.
 - [Edition B reverse DCF](docs/reverse-dcf-edition-b.md) — gross-margin roots at the frozen share price.
 
-## Recommendation: pending analyst decision
+- [Analyst decisions and reflections](docs/kayla-authored-decisions.md) — Kayla Holliger’s original committee decisions and reflections.
+- [Decision memo](docs/decision-memo.md) — committee ask, recommendation, decision evidence and system verdict.
+- [Final failure budget](docs/failure-budget.md) — Kayla Holliger’s selected risks and responses.
+- [Launch-post draft](docs/launch-post.md) — public-facing account of the capstone and its validation.
+- [Submission manifest](docs/submission-manifest.md) — artifact locations and pending video and access checks.
+- [Validation and AI use](docs/validation-and-ai-use.md) — sources, tests, locked records and AI disclosures.
+
+## Recommendation
+
+**Written by Kayla Holliger**
+
+I ask the committee to vote to keep direct COST at 0% for this decision and adopt these conditions for reconsideration.
+
+[Decision memo](docs/decision-memo.md) · [Committee page](pages/3_Committee.py)
+
+Videos: links to be added
