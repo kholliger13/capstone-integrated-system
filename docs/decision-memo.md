@@ -4,6 +4,17 @@ Education, not investment advice.
 
 # Costco satellite | Committee decision memo
 
+## Decision frame
+
+| Item | Scope |
+|---|---|
+| Intended user | Investment committee for the six-fund core |
+| Action | Whether to add a direct COST satellite, with total COST exposure capped at 5% including QQQ look-through |
+| Horizon | 5-year implied return, decision date 2026-10-29 |
+| Constraints | 8% return objective, ≥20% in LQD + TLT, 5% issuer cap, 5-point weight grid |
+| Valuation editions | Edition A is 2025-10-08 point-in-time. Edition B is 2026-10-29 after the FY2026 10-K. |
+| Committee ask | [See Kayla Holliger’s committee ask below](#committee-ask) |
+
 ## Committee ask
 
 **Written by Kayla Holliger**
