@@ -161,6 +161,8 @@ if assessment == "supports_material_expansion":
     st.write(f"Additional credible case under the rule: UPSIDE, ${upside['value_per_share']:,.2f} USD/share at zero allocation.")
 
 st.header("Trust scorecard")
+st.caption("The Locked Changed-Input Record tests terminal growth. The supporting changed-input test covers DGS10.")
+
 scorecard_file = DATA / "scorecard.json"
 stale_message = "Scorecard is stale — rerun tools/build_scorecard.py"
 try:

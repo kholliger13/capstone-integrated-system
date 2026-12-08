@@ -19,6 +19,7 @@ from corporate.reverse_dcf import edition_b_reverse_dcf
 from investment.satellite import CAP, OBJECTIVE, RESERVE_MIN, run_comparison
 from tools.attribution_a_to_b import DRIVERS, attribute
 from tools.run_locked_record import run_locked_record
+from tools.run_locked_record_2 import run_locked_record_2
 
 FIGURE = re.compile(r"(?<![\w.])(?:[+−-]?\$?[+−-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?!\d)")
 LOCKED = {"Cost of equity": ("cost_of_equity", 100), "WACC": ("wacc", 100),
@@ -68,6 +69,7 @@ def forecast_rows():
 
 def references():
     locked = run_locked_record()
+    locked_2 = run_locked_record_2()
     attribution = attribute()
     entry = build_entry_results()
     reverse = edition_b_reverse_dcf()["endpoints"]
@@ -79,6 +81,15 @@ def references():
     for label, (key, scale) in LOCKED.items():
         row("locked-record.md", (label,), {1: [locked["before"][key]*scale], 3: [locked["stress"][key]*scale]})
         row("locked-record-prediction.md", (label,), {1: [locked["before"][key]*scale]})
+
+    labels_2 = ("Cost of equity", "WACC", "Base value per share, allocation 0",
+                "Five-year implied return, base", "Direct COST weight, DCF-implied mode",
+                "Base hurdle price, 8% compound", "Base optimizer entry price")
+    for label, (key, scale) in zip(labels_2, LOCKED.values(), strict=True):
+        row("locked-record-2.md", (label,), {
+            1: [locked_2["before"][key] * scale], 3: [locked_2["stress"][key] * scale],
+        })
+        row("locked-record-2-prediction.md", (label,), {1: [locked_2["before"][key] * scale]})
 
     labels = ("Risk-free rate", "Share price", "FY2026 base-year roll-forward", "Valuation timing")
     for label, driver in zip(labels, DRIVERS, strict=True):
@@ -144,6 +155,9 @@ def references():
     row(evidence, ("DGS10 stress raised base value *",),
         {0: [locked["stress"]["value"], 100 * locked["stress"]["cost_weight"]],
          4: [100 * locked["before"]["risk_free"], 100 * locked["stress"]["risk_free"]]})
+    row(evidence, ("Terminal-growth stress lowered base value *",),
+        {0: [locked_2["stress"]["value"], 100 * locked_2["stress"]["cost_weight"]],
+         4: [100 * locked_2["before"]["growth"], 100 * locked_2["stress"]["growth"]]})
     return mappings
 
 

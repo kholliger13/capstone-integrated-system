@@ -1273,6 +1273,92 @@
       "as_of": "2026-10-29"
     },
     {
+      "id": "locked_record",
+      "statement": "Submitted Locked Changed-Input Record: terminal-growth stress. The DCF-implied mandate verdict stayed Pass.",
+      "values": [
+        {
+          "label": "original input",
+          "value": "3.00",
+          "unit": "%"
+        },
+        {
+          "label": "stressed input",
+          "value": "2.50",
+          "unit": "%"
+        },
+        {
+          "label": "stressed base value",
+          "value": "253.07",
+          "unit": "USD/share"
+        },
+        {
+          "label": "stressed five-year compound return",
+          "value": "-16.9779",
+          "unit": "%"
+        },
+        {
+          "label": "direct COST weight",
+          "value": "0.00",
+          "unit": "%"
+        },
+        {
+          "label": "stressed hurdle price",
+          "value": "272.64",
+          "unit": "USD/share"
+        },
+        {
+          "label": "stressed optimizer entry",
+          "value": "236.28",
+          "unit": "USD/share"
+        }
+      ],
+      "source_file": "docs/locked-record-2.md",
+      "as_of": "2026-10-29"
+    },
+    {
+      "id": "supporting_dgs10_test",
+      "statement": "Supporting changed-input test: DGS10 stress. The DCF-implied mandate verdict stayed Pass.",
+      "values": [
+        {
+          "label": "original input",
+          "value": "4.99",
+          "unit": "%"
+        },
+        {
+          "label": "stressed input",
+          "value": "3.99",
+          "unit": "%"
+        },
+        {
+          "label": "stressed base value",
+          "value": "320.58",
+          "unit": "USD/share"
+        },
+        {
+          "label": "stressed five-year compound return",
+          "value": "-13.7566",
+          "unit": "%"
+        },
+        {
+          "label": "direct COST weight",
+          "value": "0.00",
+          "unit": "%"
+        },
+        {
+          "label": "stressed hurdle price",
+          "value": "328.04",
+          "unit": "USD/share"
+        },
+        {
+          "label": "stressed optimizer entry",
+          "value": "284.13",
+          "unit": "USD/share"
+        }
+      ],
+      "source_file": "docs/locked-record.md",
+      "as_of": "2026-10-29"
+    },
+    {
       "id": "test_record",
       "statement": "The recorded capstone suite ran against its frozen source fingerprint. This fact describes the archived run on its stated date.",
       "values": [

@@ -23,7 +23,7 @@ python -m pip install -r requirements.txt
 ```
 
 The review runs the unit suite, numbers audit and mutation self-test,
-locked DGS10 experiment, and A-to-B attribution. It then regenerates
+locked terminal-growth experiment, supporting DGS10 test, and A-to-B attribution. It then regenerates
 `data/chat/facts.json` and `data/scorecard.json`. The scorecard remains
 current across a commit of the generated report when the tested code
 and input fingerprint is unchanged. Use `python tools/verify_claims.py`
@@ -66,8 +66,10 @@ responses.
 - [Failure-budget candidates](docs/failure-budget-candidates.md) — unranked candidates for analyst selection.
 - [Number-word guard defect](docs/guard-defect-number-words.md) — original rejection and offline recheck.
 - [Interface audit](docs/interface-audit.md) — data, unit, timing and handoff contracts.
-- [Locked prediction — Kayla](docs/locked-record-prediction.md) — analyst-authored AI-off prediction.
-- [Locked changed-input record](docs/locked-record.md) — DGS10 stress and prediction comparison.
+- [Locked prediction — Kayla](docs/locked-record-2-prediction.md) — sealed AI-off terminal-growth prediction.
+- [Locked Changed-Input Record](docs/locked-record-2.md) — submitted terminal-growth test and prediction comparison.
+- [Supporting DGS10 prediction — Kayla](docs/locked-record-prediction.md) — analyst-authored rate-stress prediction.
+- [Supporting changed-input test](docs/locked-record.md) — DGS10 stress and prediction comparison.
 - [Locked capex rerun](docs/repair1-locked-capex-rerun.md) — rerun at the final Project 1 WACC.
 - [Reuse and repairs](docs/reuse-and-repairs.md) — provenance of reused material and repairs.
 - [Edition B reverse DCF](docs/reverse-dcf-edition-b.md) — gross-margin roots at the frozen share price.

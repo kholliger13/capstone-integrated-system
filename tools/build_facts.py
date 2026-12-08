@@ -13,6 +13,8 @@ from ai.margin_evidence import frozen_question_inputs, load_replay
 from corporate.entry_price import build_entry_results
 from corporate.reverse_dcf import edition_b_reverse_dcf
 from investment.satellite import CAP, OBJECTIVE, RESERVE_MIN, run_comparison
+from tools.run_locked_record import run_locked_record
+from tools.run_locked_record_2 import run_locked_record_2
 
 OUTPUT = ROOT / "data/chat/facts.json"
 
@@ -165,6 +167,19 @@ def build_facts():
           percent("cap", CAP, 0)], "pages/3_Committee.py", decision)
     fact("interface_contract", "The portfolio consumes the valuation JSON. Valuation uses unadjusted close and the portfolio uses adjusted monthly closes. Historic monthly arithmetic means are annualized, and the DCF compound return receives a variance adjustment. Percent and dollars per share are distinct units.",
          [], "docs/interface-audit.md", decision)
+    for id_, label, input_key, source_file, result in (
+        ("locked_record", "Submitted Locked Changed-Input Record: terminal-growth stress.",
+         "growth", "docs/locked-record-2.md", run_locked_record_2()),
+        ("supporting_dgs10_test", "Supporting changed-input test: DGS10 stress.",
+         "risk_free", "docs/locked-record.md", run_locked_record()),
+    ):
+        before, stress = result["before"], result["stress"]
+        fact(id_, label + " The DCF-implied mandate verdict stayed Pass.",
+             [percent("original input", before[input_key], 2), percent("stressed input", stress[input_key], 2),
+              price("stressed base value", stress["value"]), percent("stressed five-year compound return", stress["compound"]),
+              percent("direct COST weight", stress["cost_weight"], 2),
+              price("stressed hurdle price", stress["hurdle"]), price("stressed optimizer entry", stress["optimizer_entry"])],
+             source_file, decision)
     score = read("data/scorecard.json")
     fact("test_record", "The recorded capstone suite ran against its frozen source fingerprint. This fact describes the archived run on its stated date.",
          [value("recorded test results", len(score["tests"]), "count"),

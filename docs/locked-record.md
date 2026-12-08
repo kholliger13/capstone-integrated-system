@@ -1,5 +1,14 @@
 # Edition B locked changed-input result
 
+**Status: supporting changed-input test, not the submitted Locked Changed-Input Record. See [docs/locked-record-2.md](locked-record-2.md).**
+
+## Disclosure (Kayla)
+
+To be written by Kayla Holliger.
+
+## Supporting DGS10 stress result
+
+
 Kayla's [AI-off prediction](locked-record-prediction.md) was present in
 [commit 3deb079](https://github.com/kholliger13/capstone-integrated-system/blob/3deb079/docs/locked-record-prediction.md),
 timestamped December 7, 2026 at 12:32:25 EST. Before implementing the
