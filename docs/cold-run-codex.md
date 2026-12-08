@@ -34,3 +34,34 @@ The first published-workflow blocker was the missing review script.
 The interim README in the working repository documents `./review.sh`
 and preserves the working clean-install commands. A published cold run
 of Prompt 7 depends on the analyst pushing those local commits.
+
+## Published Prompt 7 follow-up
+
+Started December 7, 2026 at 19:39:44 EST on macOS 26.6.2 (25G83)
+with Python 3.13.15. A new independent GitHub clone checked out
+`219d3f0618b4e4d4a6a7fb3b8eb004a98138c15c`. This revision contained the
+interim README and executable review script. No `.env` was present, and
+the GenAI environment variable was unset.
+
+| Command or check | Result | Elapsed |
+|---|---|---:|
+| `mktemp -d /private/tmp/capstone-prompt7.XXXXXXXX` | Created a new independent temporary parent | <1 s |
+| `date '+%Y-%m-%d %H:%M:%S %Z'`, `sw_vers`, `python3.13 --version` | Recorded timestamp and host environment | <1 s |
+| `git clone https://github.com/kholliger13/capstone-integrated-system <temporary-parent>/checkout` | Cloned GitHub with approved network access | 0.734 s |
+| `unset GENAI_API_KEY`, `git rev-parse HEAD`, `test ! -e .env`, `sed -n '12,33p' README.md` | Verified revision, absence of a key file and published setup commands | <1 s |
+| `python3.13 -m venv .venv` | Created a fresh environment | 1.307 s |
+| `source .venv/bin/activate` | Activated the environment | <1 s |
+| `python -m pip install -r requirements.txt` | Installed the pinned dependencies | 11.548 s |
+| `./review.sh` | Tests, numbers audit and mutation check, locked record, attribution, facts and scorecard passed | 37.235 s |
+| `env -u GENAI_API_KEY .venv/bin/python` with the headless smoke procedure above | Server healthy and all four pages rendered | 13.803 s |
+| `python3.13` calling `shutil.rmtree` on the new temporary parent | Removed the checkout and environment | <1 s |
+
+The published review ran 58 tests with zero failures. The audit reported
+476 checked figures, 331 untraced and zero mismatches. The mutation
+self-test caught the deliberate change from $269.25 to $269.26. The
+Committee displayed a current scorecard and the evidence-weight limitation.
+Ask the analyst displayed the expected guarded blocks recorded in its
+no-key replay. The server was stopped before deleting the checkout.
+
+The follow-up had no workflow failure and required no additional README
+change. It closes the earlier published-revision gap.
