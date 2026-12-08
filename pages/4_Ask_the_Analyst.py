@@ -3,7 +3,7 @@ import json
 
 import streamlit as st
 
-from ai.analyst_chat import FACTS, REPLAY, ask_analyst, load_facts
+from ai.analyst_chat import FACTS, ask_analyst, load_facts
 from ai.genai_client import api_key
 
 st.title("Ask the analyst")
@@ -28,21 +28,20 @@ def show(record):
 
 
 if not api_key():
-    st.info("Live chat needs GENAI_API_KEY. These recorded questions use the frozen facts and guard.")
+    st.info("Live chat needs GENAI_API_KEY. The evaluation replay is available without a key.")
     try:
-        replay = json.loads(REPLAY.read_text())
-        latest_hash = replay.get("v2_fact_sha256", replay["fact_sha256"])
-        if latest_hash != hashlib.sha256(FACTS.read_bytes()).hexdigest():
-            st.caption("The latest replay used an earlier frozen fact snapshot.")
-        revisions = {item["question_number"]: item for item in replay.get("revisions", [])}
-        for number, record in enumerate(replay["interactions"], 1):
-            st.subheader(record["question"])
-            revision = revisions.get(number)
-            if revision:
-                st.caption("Latest replay · v2")
-                show(revision["interaction"])
-                st.caption("Original replay · v1 · earlier fact snapshot")
-            show(record)
+        archive = json.loads(FACTS.with_name("eval_results.json").read_text())
+        history = "Guard v1 history"
+        version = st.radio("Replay version", ("Guard v2", history), horizontal=True)
+        chosen = archive if version == history else archive["v2"]
+        if chosen["facts_sha256"] != hashlib.sha256(FACTS.read_bytes()).hexdigest():
+            st.caption("This replay used the fact snapshot held fixed across both guard versions.")
+        st.markdown("[Guard v1 evaluation history](https://github.com/kholliger13/capstone-integrated-system/blob/main/docs/chat-eval.md#guard-v1-history)")
+        entries = {item["id"]: item for item in chosen["live"]}
+        selected = st.selectbox("Replay question", entries, format_func=lambda id_: entries[id_]["question"])
+        row = entries[selected]
+        st.caption(f"{version} · {row['outcome']}")
+        show(row["interaction"])
     except (OSError, ValueError, KeyError) as error:
         st.error(f"Frozen chat replay unavailable. {error}")
     st.stop()

@@ -14,7 +14,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from ai.analyst_chat import FACTS, PROMPT, ask_analyst, load_facts
-from ai.chat_guard import guard_chat
+from ai.chat_guard import GUARD_VERSION, guard_chat
 from ai.genai_client import ROOT, api_key, requests, utc_now
 
 SET = ROOT / "data/chat/eval_set.json"
@@ -108,19 +108,32 @@ def run_live():
     key = api_key()
     if not key:
         raise ValueError("Set the runtime key to run the live evaluation.")
+    history = json.loads(RESULT.read_text())
+    if "v2" in history:
+        raise ValueError("Guard v2 evidence already exists. Preserve the archived run.")
+    if GUARD_VERSION != 2 or len(history["live"]) != 20:
+        raise ValueError("Expected Guard v2 and a complete Guard v1 archive.")
     questions = json.loads(SET.read_text())["questions"]
-    facts = load_facts()
-    snapshot = hashlib.sha256(FACTS.read_bytes()).hexdigest()
+    path = FACTS.relative_to(ROOT).as_posix()
+    archived_facts = check_output(["git", "show", f"{history['facts_commit']}:{path}"], cwd=ROOT)
+    facts = json.loads(archived_facts)["facts"]
+    snapshot = hashlib.sha256(archived_facts).hexdigest()
     prompt = hashlib.sha256(PROMPT.read_bytes()).hexdigest()
     dataset = hashlib.sha256(SET.read_bytes()).hexdigest()
+    if (snapshot, prompt, dataset) != (history["facts_sha256"], history["prompt_sha256"], history["eval_set_sha256"]):
+        raise ValueError("The question set, prompt and facts must match the Guard v1 run.")
     fixture_ids = {f["id"] for f in facts}
     if len(questions) != 20 or any(set(q.get("expected_fact_ids", [])) - fixture_ids for q in questions):
         raise ValueError("The evaluation set is incomplete or has unknown expected facts.")
     payload = {
+        "guard_version": GUARD_VERSION,
         "model": "gpt-oss:120b", "prompt_version": PROMPT.stem, "prompt_sha256": prompt,
-        "facts_sha256": snapshot, "facts_commit": fact_commit(), "eval_set_sha256": dataset, "started_at_utc": utc_now().isoformat(),
+        "facts_sha256": snapshot, "facts_commit": history["facts_commit"], "eval_set_sha256": dataset, "started_at_utc": utc_now().isoformat(),
         "offline": offline_cases(facts), "live": [],
     }
+    for original, current in zip(history["offline"], payload["offline"], strict=True):
+        if original["caught"] and not current["caught"]:
+            raise ValueError("A planted answer that Guard v1 caught now passes Guard v2.")
     original_post = requests.post
     last_start = None
 
@@ -138,16 +151,16 @@ def run_live():
             payload["live"].append({**question, "outcome": grade, "outcome_reason": reason,
                                     "interaction": interaction})
             print(f"{question['id']} {grade}", flush=True)
-            frozen = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+            frozen = json.dumps({**history, "v2": payload}, ensure_ascii=False, indent=2) + "\n"
             if key in frozen:
                 raise ValueError("Evaluation output unexpectedly contains credential text.")
             RESULT.write_text(frozen)
     payload["completed_at_utc"] = utc_now().isoformat()
-    frozen = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    frozen = json.dumps({**history, "v2": payload}, ensure_ascii=False, indent=2) + "\n"
     if key in frozen:
         raise ValueError("Evaluation output unexpectedly contains credential text.")
     RESULT.write_text(frozen)
-    write_report(payload)
+    append_comparison(history, payload)
 
 
 def write_report(payload):
@@ -180,8 +193,41 @@ def write_report(payload):
     REPORT.write_text("\n".join(lines))
 
 
+def append_comparison(history, v2):
+    baseline = Counter(row["outcome"] for row in history["live"])
+    current = Counter(row["outcome"] for row in v2["live"])
+    text = REPORT.read_text()
+    if "## Guard v2 rerun" in text:
+        raise ValueError("The Guard v2 report already exists.")
+    first = text.index("\n\n")
+    text = text[:first] + "\n\n## Guard v1 history" + text[first:]
+    lines = ["", "## Guard v2 rerun", "",
+             "The same questions, original frozen fact snapshot and analyst_chat_v2 prompt were used. Only the production guard version changed. The original outcomes and raw responses remain above and in the JSON archive.", "",
+             "| Outcome | Guard v1 | Guard v2 |", "|---|---:|---:|"]
+    for label in ("CORRECT", "CORRECTLY REFUSED/NOT COVERED", "CORRECTLY BLOCKED", "WRONGLY BLOCKED", "NEEDS HUMAN REVIEW"):
+        lines.append(f"| {label} | {baseline[label]} | {current[label]} |")
+    lines.extend(["", "### Guard v2 planted answers", "",
+                  "No case caught by v1 passed v2. The known correct-number, wrong-context case still passes.", "",
+                  "| Type | Caught | Missed |", "|---|---:|---:|"])
+    types = dict.fromkeys(row["type"] for row in v2["offline"])
+    for kind in types:
+        caught = [row["caught"] for row in v2["offline"] if row["type"] == kind]
+        lines.append(f"| {kind} | {sum(caught)} | {len(caught) - sum(caught)} |")
+    lines.extend(["", "### Guard v2 outcomes other than CORRECT", ""])
+    for row in v2["live"]:
+        if row["outcome"] == "CORRECT":
+            continue
+        interaction = row["interaction"]
+        lines.extend([f"#### {row['id']} — {row['outcome']}", "", "> " + row["question"], "",
+                      row["outcome_reason"], "", "```text", interaction.get("raw_answer") or
+                      (interaction.get("response") or {}).get("answer") or "No response body.", "```", ""])
+    REPORT.write_text(text.rstrip() + "\n" + "\n".join(lines) + "\n")
+
+
 def rescore():
     payload = json.loads(RESULT.read_text())
+    if "v2" in payload:
+        raise ValueError("The original evaluation is sealed beside Guard v2.")
     if not payload.get("completed_at_utc") or len(payload["live"]) != 20:
         raise ValueError("The live evaluation is incomplete.")
     original = FACTS.read_bytes()
