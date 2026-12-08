@@ -39,11 +39,11 @@ Edition B decision date **2026-10-29**, base financing convention with zero leas
 | Base | $269.25 | −15.94% |
 | Upside | $308.01 | −13.65% |
 
-- **Margin required by the market price.** The reverse DCF requires **18.1163%** merchandise gross margin versus **11.0911%** reported for FY2026, holding other modeled drivers fixed. [Reverse DCF](reverse-dcf-edition-b.md)
-- **Portfolio contradiction.** Historical returns select **5%** direct COST at **11.4197%** annual portfolio volatility. DCF-implied returns select **0%** at **11.4256%** volatility, about **0.006 pp** higher. Both pass the mandate. [Cross-component test](contradiction-test.md)
-- **Price thresholds.** The base **$290.08** hurdle meets the compound return objective. At or below the **$251.44** optimizer entry price, the model selects a full satellite at the frozen inputs. [Entry-price diagnostics](entry-price.md)
-- **Decision Map.** The only tested cell that selects COST at the frozen close combines **19%** merchandise gross margin with **3.5%** terminal growth. The grid tests those assumptions together. [Frozen map](../data/decision_map.json)
-- **Filing evidence.** All three guarded runs returned `does_not_support` for material expansion toward the required margin. The decision rule retained Base. [Guarded runs](../data/ai_runs/margin_evidence_latest.json) · [Kayla Holliger’s challenge](ai-challenge-kayla.md)
+- **Merchandise gross margin.** Reverse DCF: **18.1163%** required versus **11.0911%** reported for FY2026. [Reverse DCF](reverse-dcf-edition-b.md)
+- **Portfolio contradiction.** Historical selects **5%** direct COST at **11.4197%** annual volatility. DCF-implied selects **0%** at **11.4256%**, about **0.006 pp** higher. Both pass. [Cross-component test](contradiction-test.md)
+- **Base thresholds.** Compound return hurdle **$290.08**. Optimizer entry price **$251.44**. [Entry-price diagnostics](entry-price.md)
+- **Decision Map.** Only **19%** margin with **3.5%** terminal growth selects COST at the frozen close. [Frozen map](../data/decision_map.json)
+- **Filing evidence.** All three guarded runs returned `does_not_support`. The rule retained Base. [Guarded runs](../data/ai_runs/margin_evidence_latest.json) · [Kayla Holliger’s challenge](ai-challenge-kayla.md)
 
 ## Reversal triggers and review cadence
 
