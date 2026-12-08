@@ -70,18 +70,19 @@ def solve_boundary(metric: Callable[[float], float], threshold, maximum, *, cont
     )
 
 
-def build_entry_results(*, risk_free_override=None):
+def build_entry_results(*, risk_free_override=None, terminal_growth_override=None):
     decision, price_date, config = load_edition_b()
     risk_free = load_risk_free_rate(decision).decimal if risk_free_override is None else risk_free_override
     cost_of_equity = model.calculate_cost_of_equity(risk_free, config=config)
     market_price = config.valuation["price"]
     market_wacc = model.calculate_wacc(decision, risk_free_override=risk_free, config=config)
     optimizer = build_entry_grid()
+    growth = config.valuation['terminal_growth'] if terminal_growth_override is None else terminal_growth_override
 
     def run(scenario, horizon, fixed_wacc=None, *, include_entry=True):
         assumptions = model.SCENARIOS[scenario]
         valuation_args = dict(valuation_date=decision, lease_interest_in_costs=0,
-                              terminal_method="continuity", **assumptions)
+                              terminal_method="continuity", growth=growth, **assumptions)
         fixed_value = (
             model.dcf(wacc=fixed_wacc, config=config, **valuation_args)["per_share"]
             if fixed_wacc is not None else None
@@ -125,7 +126,7 @@ def build_entry_results(*, risk_free_override=None):
     }
     terminal_share = {
         case: model.dcf(wacc=market_wacc, valuation_date=decision, config=config,
-                        terminal_method="continuity", **model.SCENARIOS[case])["terminal_share"]
+                        terminal_method="continuity", growth=growth, **model.SCENARIOS[case])["terminal_share"]
         for case in SCENARIOS
     }
     return {
