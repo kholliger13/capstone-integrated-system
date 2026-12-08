@@ -8,6 +8,7 @@ from jsonschema import Draft202012Validator
 
 from ai.number_words import word_tokens
 
+GUARD_VERSION = 2
 REFUSAL = "This system supports a committee decision; it does not give investment advice."
 UNCOVERED = "The system does not establish that"
 SCHEMA = {
@@ -42,19 +43,28 @@ PENDING_DECISION = re.compile(
 )
 IDENTIFIER = re.compile(
     r"\b(?:(?:form\s+)?10\s*[-‐‑‒–—−]\s*[KQ]|item\s+(?:1[0-6]|[1-9])[A-C]?|"
-    r"S\s*&\s*P\s+500|Nasdaq\s*[-‐‑‒–—−]\s*100|FY\s*\d{4})"
+    r"S\s*&\s*P\s+500|Nasdaq\s*[-‐‑‒–—−]\s*100|FY\s*\d{4}|"
+    r"DGS(?:1MO|3MO|6MO|1|2|3|5|7|10|20|30)|T(?:5|10)YIE|BAMLC0A[1-4]C[A-Z]+(?:EY|Y))"
     r"(?!\w|\.\d|\s*%)",
     re.I,
 )
 DIGIT = re.compile(r"(?P<date>\b\d{4}-\d{2}-\d{2}\b)|(?P<number>(?<!\d)[+−-]?\$?[+−-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)", re.I)
+DASHES = r"[-‐‑‒–—−]"
+UNIT_SEPARATOR = rf"(?:\s+|\s*{DASHES}\s*)"
 SUFFIX = re.compile(
-    r"^\s*[-‑]?\s*(?P<unit>%|percent(?:age points?)?|pp\b|basis points?\b|bps\b|USD\s+millions?\b|million\s+dollars?\b|USD\s*/\s*share\b|years?\b|months?\b)",
+    rf"^\s*{DASHES}?\s*(?P<unit>%|percent(?:age{UNIT_SEPARATOR}points?)?\b|pp\b|"
+    rf"basis{UNIT_SEPARATOR}points?\b|bps?\b|USD\s+millions?\b|million\s+dollars?\b|"
+    rf"USD\s*/\s*share\b|years?\b|months?\b)",
     re.I,
 )
+ALLOCATION_SUFFIX = re.compile(
+    rf"^{UNIT_SEPARATOR}(?:lease{UNIT_SEPARATOR}interest{UNIT_SEPARATOR})?allocation\b", re.I,
+)
+ALLOCATION_LABEL = re.compile(r"\ballocation (\d+)$", re.I)
 UNIT_ALIASES = {
     "percent": "%", "percentage point": "pp", "percentage points": "pp", "basis point": "bps",
-    "basis points": "bps", "year": "years", "month": "months", "million dollar": "USD millions",
-    "million dollars": "USD millions",
+    "basis points": "bps", "bp": "bps", "year": "years", "month": "months",
+    "million dollar": "USD millions", "million dollars": "USD millions",
 }
 
 
@@ -70,7 +80,7 @@ def refusal():
 def unit_after(text, end, token=""):
     suffix = SUFFIX.match(text[end:])
     if suffix:
-        written = " ".join(suffix["unit"].lower().split())
+        written = " ".join(re.sub(DASHES, " ", suffix["unit"].lower()).split())
         if written.startswith("usd"):
             return "USD millions" if "million" in written else "USD/share"
         return UNIT_ALIASES.get(written, written)
@@ -78,12 +88,14 @@ def unit_after(text, end, token=""):
         if re.match(r"^\s+million\b", text[end:], re.I):
             return "USD millions"
         return "USD/share"
+    if ALLOCATION_SUFFIX.match(text[end:]):
+        return "allocation endpoint"
     return "number"
 
 
 def numeric_mentions(text):
     # Analyze prose as text so fact IDs are kept in the separate JSON field.
-    text = IDENTIFIER.sub(" ", text).replace("–", " to ").replace("—", " ")
+    text = IDENTIFIER.sub(" ", text)
     for match in DIGIT.finditer(text):
         raw = match.group()
         if match["date"]:
@@ -100,6 +112,11 @@ def candidates(cited):
         yield fact["as_of"], "date"
         for item in fact["values"]:
             unit = item["unit"]
+            label = item.get("label", "")
+            if match := ALLOCATION_LABEL.search(label):
+                yield Decimal(match[1]), "allocation endpoint"
+            if label.casefold() == "lease-interest allocation" and unit == "USD millions":
+                yield Decimal(item["value"]), "allocation endpoint"
             if unit == "source text":
                 for _, number, token_unit in numeric_mentions(item["value"]):
                     yield number, "USD millions" if token_unit == "USD/share" else token_unit

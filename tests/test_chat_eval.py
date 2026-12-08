@@ -31,7 +31,7 @@ class ChatEvalOfflineTests(unittest.TestCase):
         self.assertEqual(outcome, "NEEDS HUMAN REVIEW")
 
 
-    def test_false_block_diagnostics_leave_the_production_verdict_in_place(self):
+    def test_original_false_block_classes_pass_with_guard_v2(self):
         facts = load_facts()
         fixtures = (
             ("valuation_b_base", "The value at zero lease-interest allocation is $269.25."),
@@ -42,8 +42,8 @@ class ChatEvalOfflineTests(unittest.TestCase):
             with self.subTest(fact=id_):
                 raw = answer(text, [id_])
                 production = guard_chat(raw, facts)
-                self.assertEqual(production["verdict"], "BLOCKED")
+                self.assertEqual(production["verdict"], "PASS")
                 outcome, _ = score_result({"expected_fact_ids": [id_]},
                                           {**production, "raw_answer": raw}, facts)
-                self.assertEqual(outcome, "WRONGLY BLOCKED")
-                self.assertEqual(production["verdict"], "BLOCKED")
+                self.assertEqual(outcome, "CORRECT")
+                self.assertEqual(production["verdict"], "PASS")
