@@ -37,7 +37,7 @@ python -m streamlit run app.py
 
 - **Valuation** compares the Edition A and B scenarios, prices, source dates and implied returns.
 - **Portfolio** compares the capped COST allocations under Historical and DCF-implied modes and reports mandate checks.
-- **Committee** shows the price thresholds, reverse DCF, guarded filing evidence, trust scorecard and candidate reversal triggers.
+- **Committee** shows the price thresholds, reverse DCF, Decision Map, trigger monitor, guarded filing evidence and trust scorecard.
 - **Ask the analyst** replays guarded questions and answers, or accepts live questions about the system's output when a key is available.
 
 ## AI components
@@ -55,6 +55,7 @@ responses.
 
 - [AI challenge — Kayla](docs/ai-challenge-kayla.md) — analyst-authored challenge to the margin evidence.
 - [AI manual protocol](docs/ai-manual-protocol.md) — exact prompt and offline guard workflow.
+- [Chat evaluation](docs/chat-eval.md) — live evaluation, planted failures and preserved guard defects.
 - [Chat replay review](docs/chat-replay-review.md) — live replay outcomes and guard limitations.
 - [Clean-room run](docs/cold-run-codex.md) — independent GitHub checkout and first failure.
 - [Cross-component contradiction](docs/contradiction-test.md) — historical versus DCF-implied outcomes across editions.
@@ -64,6 +65,7 @@ responses.
 - [Entry-price diagnostics](docs/entry-price.md) — separate return hurdle and optimizer entry calculations.
 - [Evidence graph](docs/evidence-graph.md) — committee claims, source files, tests and triggers.
 - [Failure-budget candidates](docs/failure-budget-candidates.md) — unranked candidates for analyst selection.
+- [Numbers audit report](docs/numbers-audit-report.md) — financial coverage by file and remaining untraced citations.
 - [Number-word guard defect](docs/guard-defect-number-words.md) — original rejection and offline recheck.
 - [Interface audit](docs/interface-audit.md) — data, unit, timing and handoff contracts.
 - [Locked prediction — Kayla](docs/locked-record-2-prediction.md) — sealed AI-off terminal-growth prediction.
