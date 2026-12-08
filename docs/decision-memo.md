@@ -12,8 +12,10 @@ Education, not investment advice.
 | Action | Whether to add a direct COST satellite, with total COST exposure capped at 5% including QQQ look-through |
 | Horizon | 5-year implied return, decision date 2026-10-29 |
 | Constraints | 8% return objective, ≥20% in LQD + TLT, 5% issuer cap, 5-point weight grid |
-| Valuation editions | Edition A is 2025-10-08 point-in-time. Edition B is 2026-10-29 after the FY2026 10-K. |
+| Valuation editions | Edition A is 2025-10-08 point-in-time. Edition B is 2026-10-29 after the FY2026 10-K (see note below). |
 | Committee ask | [See Kayla Holliger’s committee ask below](#committee-ask) |
+
+In this system, Edition A and Edition B are two valuation dates (2025-10-08 and 2026-10-29). They are not the course's AI-boundary editions, which per the capstone assignment are kept by the student and not submitted.
 
 ## Committee ask
 

@@ -4,6 +4,8 @@ Education, not investment advice.
 
 # Validation and AI use
 
+In this system, Edition A and Edition B are two valuation dates (2025-10-08 and 2026-10-29). They are not the course's AI-boundary editions, which per the capstone assignment are kept by the student and not submitted.
+
 ## Sources and as-of boundary
 
 Edition A uses the point-in-time inputs known before 2025-10-08. Edition B uses 2026-10-29 as its decision date. The DGS10 gate excludes same-day observations and vintages. The close used in Edition B is the last preceding trading close. The historical portfolio uses adjusted monthly bars. QQQ look-through uses a dated filing proxy. The December retrieval dates below are capture dates. [Interface audit](interface-audit.md)

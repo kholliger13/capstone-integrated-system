@@ -13,6 +13,8 @@ shared, frozen ALFRED DGS10 gate for the risk-free rate. The Committee
 page assembles the evidence, conditional entry prices, limitations and
 test results for analyst review.
 
+In this system, Edition A and Edition B are two valuation dates (2025-10-08 and 2026-10-29). They are not the course's AI-boundary editions, which per the capstone assignment are kept by the student and not submitted.
+
 ## Clean-checkout setup and review
 
 From the repository root with Python 3.13 and Git installed:
@@ -85,6 +87,8 @@ responses.
 - [Launch-post draft](docs/launch-post.md) — public-facing account of the capstone and its validation.
 - [Submission manifest](docs/submission-manifest.md) — artifact locations and pending video and access checks.
 - [Validation and AI use](docs/validation-and-ai-use.md) — sources, tests, locked records and AI disclosures.
+
+- [Visible executed output](docs/visible-output.md) — browser captures of the frozen results and guarded replay.
 
 ## Recommendation
 
