@@ -70,6 +70,13 @@ def solve_boundary(metric: Callable[[float], float], threshold, maximum, *, cont
     )
 
 
+def trial_dcf(config, decision, risk_free, price, valuation_args):
+    """Recompute WACC weights and continuity value at a candidate share price."""
+    trial = replace(config, valuation={**config.valuation, "price": price})
+    wacc = model.calculate_wacc(decision, risk_free_override=risk_free, config=trial)
+    return model.dcf(wacc=wacc, config=trial, **valuation_args)
+
+
 def build_entry_results(*, risk_free_override=None, terminal_growth_override=None):
     decision, price_date, config = load_edition_b()
     risk_free = load_risk_free_rate(decision).decimal if risk_free_override is None else risk_free_override
@@ -90,9 +97,7 @@ def build_entry_results(*, risk_free_override=None, terminal_growth_override=Non
 
         def compound(price):
             if fixed_value is None:
-                trial = replace(config, valuation={**config.valuation, "price": price})
-                wacc = model.calculate_wacc(decision, risk_free_override=risk_free, config=trial)
-                value = model.dcf(wacc=wacc, config=trial, **valuation_args)["per_share"]
+                value = trial_dcf(config, decision, risk_free, price, valuation_args)["per_share"]
             else:
                 value = fixed_value
             return implied_annual_return(value, price, cost_of_equity, horizon)

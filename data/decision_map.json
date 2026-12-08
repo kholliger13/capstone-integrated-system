@@ -1,0 +1,592 @@
+{
+  "decision_date": "2026-10-29",
+  "price_date": "2026-10-28",
+  "frozen_price": 982.7299804688,
+  "growths": [
+    0.02,
+    0.025,
+    0.03,
+    0.035
+  ],
+  "input_hashes": {
+    "corporate/COST_project1_revised.py": "c7312ef0fab90654b10dbcb84c98320f202b9c3d000abdc21656b7a281114d16",
+    "corporate/decision_map.py": "135ae97fa73ddb61c44697f301b291416874a63b5ef9bcc2eca39257e46a3ecb",
+    "corporate/edition_b.py": "8b154377e7d827e28323cbba115b1117f8ad12f269de59dc5d481d844103f4e6",
+    "corporate/entry_price.py": "8832fc7dc2a0e5bd404e439f38d6e1bf9ca1f3599a106ebf6504707fc38bcc0f",
+    "corporate/implied_return.py": "cf9c63207e79e3a8ea7baaa779d71a13c178498c44da6c737391490dcf2c53c4",
+    "corporate/reverse_dcf.py": "9e15b84d2ff25155365f176e8b59910d4da8b4f1eead3e23041c14ba56be70f1",
+    "corporate/risk_free.py": "6b340510259202ffa496caf46272e15ff3f6e57bc24e6681f30aafd98ad07b07",
+    "data/edition_b/cost-fy2026-filing-mirror.html": "1c504d88aa245cba113e7998f0e1eff5be85519905e294344697daf89ca91c70",
+    "data/edition_b/cost-fy2026-filing-mirror.json": "0d154bf85421e4037287b74ee7d8ede4de0fbc2e462c352296a74ec7189514f8",
+    "data/edition_b/cost_dcf_close.csv": "d5c715936311ea10333866619a38c6dba637e8a541cc48abf83ef406fcf0529e",
+    "data/edition_b/cost_dcf_close.json": "cbf6c0d10990490451beca831020325dd1fbc21e8e79df3443072aabd5b3244c",
+    "data/edition_b/cost_monthly_adjusted_close.csv": "08fc7fd28621a726839f3e427184f3aa51948a8577d4ff1e13ac8626a357e765",
+    "data/edition_b/cost_monthly_adjusted_close.json": "90e9d48d00e1ddd18c08434bb0a581ed75d33515c05dec3d266955a5e25b0018",
+    "data/edition_b/fy2026_actuals.json": "59e9628e28c0a0b08d2947a6d4787e38130b63f40362a229c1694dcfdc4b2561",
+    "data/edition_b/inputs.json": "b14bd6ca3f8c09667f5b2ca4339398b0a78e429dc913d0a3507a480dfcd0481c",
+    "data/handoff/valuation_output.json": "781a5783d4f4824357744ce06aa71a7eede40a5b6d593ad90cc828e922500890",
+    "data/portfolio/qqq_nport_2026-06-30.json": "65f3d239517353a2f1d09b5f98256a0a2ca65c42b87d4779b366a52a72e9780e",
+    "data/portfolio/qqq_nport_2026-06-30.metadata.json": "e3b319298015b45168444c4a1120d6f08813f039aea6cd5d6f2216e704a80281",
+    "data/prices.csv": "a549f0c2cc34115522ec3bef3c58962023884126305de7cbada1b84c09fa34f6",
+    "data/rates_source_vintages/DGS10_2024-08-01_2026-10-29_2026-10-28.csv": "9048b109c022054e632a266b65897032404d5dbe68745cb24c1a0e5489f585c4",
+    "data/rates_source_vintages/DGS10_2024-08-01_2026-10-29_2026-10-28.json": "b85668f60c860dce6f22655f1f52f3ebd644ced9ae026085c0a79d996d3025c1",
+    "investment/entry_check.py": "5c9fe0f7ae8ceb6643a702b02d70489fc713dad64df1a43a13ef502f410becc1",
+    "investment/portfolio.py": "cd6db9f90d29fe95fff90a93bbb54181d6b4537d1cea6bc17394f25931a639a0",
+    "investment/satellite.py": "8ad7881a9b08ff0d848ccb184d74378f925c0b93bc82ceb7d636e71d8bf61aa8"
+  },
+  "rows": [
+    {
+      "margin": 0.1,
+      "label": "10.0%",
+      "cells": [
+        {
+          "status": "valid",
+          "value_per_share": 138.23992504663855,
+          "compound_return": -0.26434895369455647,
+          "cost_weight": 0.0,
+          "entry_price": 132.78,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.037979052957652165
+        },
+        {
+          "status": "valid",
+          "value_per_share": 145.73097266752526,
+          "compound_return": -0.2565435531382029,
+          "cost_weight": 0.0,
+          "entry_price": 140.21,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.047473816197065206
+        },
+        {
+          "status": "valid",
+          "value_per_share": 154.5108952741928,
+          "compound_return": -0.24779367509431538,
+          "cost_weight": 0.0,
+          "entry_price": 148.92,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.05696857943647824
+        },
+        {
+          "status": "valid",
+          "value_per_share": 164.94363911841725,
+          "compound_return": -0.23789945275421165,
+          "cost_weight": 0.0,
+          "entry_price": 159.24,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.0664633426758913
+        }
+      ]
+    },
+    {
+      "margin": 0.11,
+      "label": "11.0%",
+      "cells": [
+        {
+          "status": "valid",
+          "value_per_share": 228.09516711116513,
+          "compound_return": -0.18685428872115495,
+          "cost_weight": 0.0,
+          "entry_price": 213.35,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.0514474169145629
+        },
+        {
+          "status": "valid",
+          "value_per_share": 241.19786491264222,
+          "compound_return": -0.17771976583429006,
+          "cost_weight": 0.0,
+          "entry_price": 225.7,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.06430927114320363
+        },
+        {
+          "status": "valid",
+          "value_per_share": 256.55495225977944,
+          "compound_return": -0.16750575579967586,
+          "cost_weight": 0.0,
+          "entry_price": 240.15,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.07717112537184434
+        },
+        {
+          "status": "valid",
+          "value_per_share": 274.8030127112911,
+          "compound_return": -0.1559863760611241,
+          "cost_weight": 0.0,
+          "entry_price": 257.28,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.09003297960048508
+        }
+      ]
+    },
+    {
+      "margin": 0.1109111277826185,
+      "label": "11.0911% reported FY2026",
+      "cells": [
+        {
+          "status": "valid",
+          "value_per_share": 236.2821278570551,
+          "compound_return": -0.18109912771248005,
+          "cost_weight": 0.0,
+          "entry_price": 220.66,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.052674556973318784
+        },
+        {
+          "status": "valid",
+          "value_per_share": 249.8961186971194,
+          "compound_return": -0.17187277735675022,
+          "cost_weight": 0.0,
+          "entry_price": 233.45,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.06584319621664848
+        },
+        {
+          "status": "valid",
+          "value_per_share": 265.85246979684666,
+          "compound_return": -0.16155747165918377,
+          "cost_weight": 0.0,
+          "entry_price": 248.42,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.07901183545997817
+        },
+        {
+          "status": "valid",
+          "value_per_share": 284.81260545744425,
+          "compound_return": -0.14992547703553072,
+          "cost_weight": 0.0,
+          "entry_price": 266.18,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.09218047470330788
+        }
+      ]
+    },
+    {
+      "margin": 0.12,
+      "label": "12.0%",
+      "cells": [
+        {
+          "status": "valid",
+          "value_per_share": 317.95040917569173,
+          "compound_return": -0.13100548205260343,
+          "cost_weight": 0.0,
+          "entry_price": 293.4,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.06491578087147361
+        },
+        {
+          "status": "valid",
+          "value_per_share": 336.6647571577592,
+          "compound_return": -0.12100846996660009,
+          "cost_weight": 0.0,
+          "entry_price": 310.65,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.08114472608934202
+        },
+        {
+          "status": "valid",
+          "value_per_share": 358.599009245366,
+          "compound_return": -0.10984225239197176,
+          "cost_weight": 0.0,
+          "entry_price": 330.82,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.0973736713072104
+        },
+        {
+          "status": "valid",
+          "value_per_share": 384.6623863041649,
+          "compound_return": -0.09726329029908654,
+          "cost_weight": 0.0,
+          "entry_price": 354.74,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.11360261652507883
+        }
+      ]
+    },
+    {
+      "margin": 0.13,
+      "label": "13.0%",
+      "cells": [
+        {
+          "status": "valid",
+          "value_per_share": 407.8056512402185,
+          "compound_return": -0.08665299914521452,
+          "cost_weight": 0.0,
+          "entry_price": 373.25,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.07838414482838438
+        },
+        {
+          "status": "valid",
+          "value_per_share": 432.1316494028763,
+          "compound_return": -0.07600765311096647,
+          "cost_weight": 0.0,
+          "entry_price": 395.39,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.09798018103548048
+        },
+        {
+          "status": "valid",
+          "value_per_share": 460.6430662309528,
+          "compound_return": -0.06412452460582829,
+          "cost_weight": 0.0,
+          "entry_price": 421.29,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.11757621724257655
+        },
+        {
+          "status": "valid",
+          "value_per_share": 494.521759897039,
+          "compound_return": -0.05074642745997582,
+          "cost_weight": 0.0,
+          "entry_price": 451.99,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.13717225344967268
+        }
+      ]
+    },
+    {
+      "margin": 0.14,
+      "label": "14.0%",
+      "cells": [
+        {
+          "status": "valid",
+          "value_per_share": 497.6608933047461,
+          "compound_return": -0.04954433834764538,
+          "cost_weight": 0.0,
+          "entry_price": 453.01,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.09185250878529529
+        },
+        {
+          "status": "valid",
+          "value_per_share": 527.5985416479944,
+          "compound_return": -0.038374710144823077,
+          "cost_weight": 0.0,
+          "entry_price": 480.04,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.1148156359816191
+        },
+        {
+          "status": "valid",
+          "value_per_share": 562.6871232165407,
+          "compound_return": -0.025911189878030427,
+          "cost_weight": 0.0,
+          "entry_price": 511.66,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.1377787631779429
+        },
+        {
+          "status": "valid",
+          "value_per_share": 604.3811334899141,
+          "compound_return": -0.011885348754272718,
+          "cost_weight": 0.0,
+          "entry_price": 549.13,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.16074189037426675
+        }
+      ]
+    },
+    {
+      "margin": 0.15,
+      "label": "15.0%",
+      "cells": [
+        {
+          "status": "valid",
+          "value_per_share": 587.5161353692728,
+          "compound_return": -0.017462536428321518,
+          "cost_weight": 0.0,
+          "entry_price": 532.72,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.10532087274220608
+        },
+        {
+          "status": "valid",
+          "value_per_share": 623.0654338931113,
+          "compound_return": -0.005850059774404337,
+          "cost_weight": 0.0,
+          "entry_price": 564.64,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.1316510909277576
+        },
+        {
+          "status": "valid",
+          "value_per_share": 664.7311802021273,
+          "compound_return": 0.0071041119276458176,
+          "cost_weight": 0.0,
+          "entry_price": 601.97,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.1579813091133091
+        },
+        {
+          "status": "valid",
+          "value_per_share": 714.2405070827878,
+          "compound_return": 0.02167802992198875,
+          "cost_weight": 0.0,
+          "entry_price": 646.21,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.18431152729886066
+        }
+      ]
+    },
+    {
+      "margin": 0.16,
+      "label": "16.0%",
+      "cells": [
+        {
+          "status": "valid",
+          "value_per_share": 677.3713774337991,
+          "compound_return": 0.010905425396701585,
+          "cost_weight": 0.0,
+          "entry_price": 612.39,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.11878923669911674
+        },
+        {
+          "status": "valid",
+          "value_per_share": 718.5323261382281,
+          "compound_return": 0.022902927059033962,
+          "cost_weight": 0.0,
+          "entry_price": 649.19,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.14848654587389593
+        },
+        {
+          "status": "valid",
+          "value_per_share": 766.7752371877137,
+          "compound_return": 0.03628395722329114,
+          "cost_weight": 0.0,
+          "entry_price": 692.24,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.1781838550486751
+        },
+        {
+          "status": "valid",
+          "value_per_share": 824.0998806756616,
+          "compound_return": 0.05133501588707312,
+          "cost_weight": 0.0,
+          "entry_price": 743.26,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.20788116422345432
+        }
+      ]
+    },
+    {
+      "margin": 0.17,
+      "label": "17.0%",
+      "cells": [
+        {
+          "status": "valid",
+          "value_per_share": 767.226619498326,
+          "compound_return": 0.03640593563874961,
+          "cost_weight": 0.0,
+          "entry_price": 692.04,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.13225760065602757
+        },
+        {
+          "status": "valid",
+          "value_per_share": 813.9992183833454,
+          "compound_return": 0.04874512881287241,
+          "cost_weight": 0.0,
+          "entry_price": 733.73,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.16532200082003445
+        },
+        {
+          "status": "valid",
+          "value_per_share": 868.8192941733007,
+          "compound_return": 0.0625051663282794,
+          "cost_weight": 0.0,
+          "entry_price": 782.49,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.1983864009840413
+        },
+        {
+          "status": "valid",
+          "value_per_share": 933.9592542685357,
+          "compound_return": 0.07798010337461014,
+          "cost_weight": 0.0,
+          "entry_price": 840.29,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.23145080114804825
+        }
+      ]
+    },
+    {
+      "margin": 0.18,
+      "label": "18.0%",
+      "cells": [
+        {
+          "status": "valid",
+          "value_per_share": 857.0818615628513,
+          "compound_return": 0.0596187142725948,
+          "cost_weight": 0.0,
+          "entry_price": 771.68,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.14572596461293785
+        },
+        {
+          "status": "valid",
+          "value_per_share": 909.4661106284609,
+          "compound_return": 0.07226582181516772,
+          "cost_weight": 0.0,
+          "entry_price": 818.25,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.18215745576617234
+        },
+        {
+          "status": "valid",
+          "value_per_share": 970.8633511588858,
+          "compound_return": 0.08636753964512467,
+          "cost_weight": 0.0,
+          "entry_price": 872.73,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.21858894691940678
+        },
+        {
+          "status": "valid",
+          "value_per_share": 1043.8186278614078,
+          "compound_return": 0.10222477272905306,
+          "cost_weight": 0.0,
+          "entry_price": 937.3,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.2550204380726413
+        }
+      ]
+    },
+    {
+      "margin": 0.1811628927301393,
+      "label": "18.1163% market-implied (reverse DCF)",
+      "cells": [
+        {
+          "status": "valid",
+          "value_per_share": 867.5310623390257,
+          "compound_return": 0.062189895819762864,
+          "cost_weight": 0.0,
+          "entry_price": 780.94,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.14729219086617393
+        },
+        {
+          "status": "valid",
+          "value_per_share": 920.5678861245444,
+          "compound_return": 0.0748709440259101,
+          "cost_weight": 0.0,
+          "entry_price": 828.08,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.18411523858271744
+        },
+        {
+          "status": "valid",
+          "value_per_share": 982.7299803611315,
+          "compound_return": 0.0890103319761375,
+          "cost_weight": 0.0,
+          "entry_price": 883.22,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.2209382862992609
+        },
+        {
+          "status": "valid",
+          "value_per_share": 1056.5940945502887,
+          "compound_return": 0.10490972190411485,
+          "cost_weight": 0.0,
+          "entry_price": 948.58,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.2577613340158044
+        }
+      ]
+    },
+    {
+      "margin": 0.19,
+      "label": "19.0%",
+      "cells": [
+        {
+          "status": "valid",
+          "value_per_share": 946.9371036273776,
+          "compound_return": 0.08095940826771852,
+          "cost_weight": 0.0,
+          "entry_price": 851.3,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.15919432856984853
+        },
+        {
+          "status": "valid",
+          "value_per_share": 1004.9330028735777,
+          "compound_return": 0.09388730167261694,
+          "cost_weight": 0.0,
+          "entry_price": 902.76,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.19899291071231065
+        },
+        {
+          "status": "valid",
+          "value_per_share": 1072.9074081444724,
+          "compound_return": 0.10830070084214571,
+          "cost_weight": 0.0,
+          "entry_price": 962.95,
+          "entry_status": "solved",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.23879149285477275
+        },
+        {
+          "status": "valid",
+          "value_per_share": 1153.6780014542815,
+          "compound_return": 0.12450678800280168,
+          "cost_weight": 0.05,
+          "entry_price": null,
+          "entry_status": "unbracketed",
+          "wacc": 0.08812082400178495,
+          "terminal_roic": 0.2785900749972349
+        }
+      ]
+    }
+  ],
+  "built_at_utc": "2026-12-08T01:03:40.026873+00:00"
+}

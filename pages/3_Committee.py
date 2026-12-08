@@ -2,11 +2,13 @@ import hashlib
 import json
 import re
 
+import pandas as pd
 import streamlit as st
 
 from ai.genai_client import api_key
 from ai.margin_evidence import LATEST, check_margin_evidence, frozen_question_inputs, load_replay
 from corporate.COST_project1_revised import MODEL_ASSUMPTIONS
+from corporate.decision_map import CACHE, input_hashes, map_reading
 from corporate.entry_price import build_entry_results
 from corporate.reverse_dcf import edition_b_reverse_dcf
 from corporate.valuation_output import ROOT
@@ -220,6 +222,46 @@ st.table([
      "Threshold": f"Proposed direct plus QQQ exposure above {CAP:.0%}"},
 ])
 st.caption("Sources are the Edition B entry solver, FY2026 10-K income statement, Edition B reverse DCF, ALFRED DGS10 vintage, and Portfolio issuer check.")
+
+st.header("Decision Map")
+try:
+    decision_map = json.loads(CACHE.read_text())
+    st.caption(f"Cache built {decision_map['built_at_utc']} · Edition B decision {decision_map['decision_date']}.")
+    if decision_map["input_hashes"] != input_hashes():
+        st.error("Decision Map is stale. Rebuild it with python tools/build_decision_map.py.")
+    else:
+        st.caption("Input and model hashes match the cache. AT CLOSE marks a cell selecting direct COST at the frozen quote.")
+        columns = [f"{growth:.1%}" for growth in decision_map["growths"]]
+        display, colors = [], []
+        ceiling = decision_map["frozen_price"]
+        for row in decision_map["rows"]:
+            texts, styles = [], []
+            for cell in row["cells"]:
+                entry_price = cell.get("entry_price")
+                if cell["status"] == "invalid":
+                    text, color = "invalid: " + cell["reason"], "#f3e5e5"
+                elif entry_price is None:
+                    text, color = f"none ≤ ${ceiling:.2f}", "#e9edf2"
+                else:
+                    text = f"${entry_price:.2f}"
+                    color = f"hsl(175, 53%, {96 - 44 * entry_price / ceiling:.0f}%)"
+                if cell.get("cost_weight") == CAP:
+                    text += " · AT CLOSE"
+                    color = "#73cbb0"
+                texts.append(text)
+                styles.append(f"background-color: {color}; color: #10251e")
+            display.append(texts)
+            colors.append(styles)
+        margins = [row["label"] for row in decision_map["rows"]]
+        grid = pd.DataFrame(display, index=margins, columns=columns)
+        grid.index.name = "Merchandise gross margin"
+        grid.columns.name = "Terminal growth"
+        styling = pd.DataFrame(colors, index=margins, columns=columns)
+        st.table(grid.style.apply(lambda _: styling, axis=None))
+        st.write(map_reading(decision_map))
+        st.caption("A cell marked AT CLOSE with no bracket stays eligible at the scan ceiling. The exact entry boundary is outside the tested interval.")
+except (ValueError, OSError, KeyError) as error:
+    st.error(f"Decision Map unavailable: {error}")
 
 st.header("Recommendation")
 st.info("Analyst decision pending — to be written by Kayla Holliger.")
