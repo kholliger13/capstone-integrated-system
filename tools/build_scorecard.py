@@ -37,6 +37,7 @@ def test_group(test):
         "EvidenceConsistencyTests": "AI guard",
         "ChatGuardTests": "Chat guard",
         "ChatInteractionTests": "Chat guard",
+        "ChatEvalOfflineTests": "Chat eval (offline)",
         "GenAIClientTests": "AI guard",
         "EditionATests": "known answer",
         "ImpliedReturnTests": "known answer",
