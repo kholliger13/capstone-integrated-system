@@ -1375,6 +1375,20 @@
       ],
       "source_file": "data/scorecard.json",
       "as_of": "2026-12-08"
+    },
+    {
+      "id": "kayla_recommendation",
+      "statement": "Written by Kayla Holliger: I recommend 0% direct COST at the frozen $982.73 close. I give more weight to the DCF-implied return because it explicitly starts from the price the committee would pay and ties the forward return to projected cash flows. The historical return is a useful comparison, but the gains earned in that sample do not tell me what return to expect from this starting price. I would review the case near the $290.08 return hurdle and reconsider adding COST at or below the $251.44 base optimizer entry price, subject to a fresh run. With QQQ at 20%, the modeled 0.36% indirect exposure leaves about 4.64% of headroom for direct COST. On the current 5-point grid, a full 5% direct position would require removing QQQ from the mix. The system cannot establish whether the carried-over beta, equity risk premium, or operating assumptions still hold. I would review the case quarterly and rerun it sooner if a new 10-K puts merchandise gross margin near 18.1%, DGS10 moves by more than one percentage point, or refreshed holdings show that proposed total COST exposure would exceed 5%. I ask the committee to vote to keep direct COST at 0% for this decision and adopt these conditions for reconsideration.",
+      "values": [],
+      "source_file": "docs/kayla-authored-decisions.md",
+      "as_of": "2026-12-07"
+    },
+    {
+      "id": "kayla_system_verdict",
+      "statement": "Written by Kayla Holliger: I would approve the system as decision support, with the committee retaining responsibility for any trade. The tests, numbers audit, and published cold run show that the calculations reproduce, but the chatbot guard missed 1 of 10 planted errors: a number can be traceable and still be used in the wrong context. Before any trade, the analyst should use the trigger monitor to refresh the price and QQQ exposure, review beta, the equity risk premium, terminal growth, and the margin, sales growth, and capex assumptions, and verify that any chatbot answer used in the decision applies its cited facts correctly.",
+      "values": [],
+      "source_file": "docs/kayla-authored-decisions.md",
+      "as_of": "2026-12-07"
     }
   ]
 }

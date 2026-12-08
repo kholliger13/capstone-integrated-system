@@ -5,7 +5,7 @@ import re
 from collections import Counter
 from decimal import Decimal, InvalidOperation
 
-HUMAN = {"locked-record-prediction.md", "locked-record-2-prediction.md", "ai-challenge-kayla.md"}
+HUMAN = {"locked-record-prediction.md", "locked-record-2-prediction.md", "ai-challenge-kayla.md", "kayla-authored-decisions.md"}
 CLASSES = ("TRACED", "SOURCE-QUOTED", "HUMAN-AUTHORED", "NON-FINANCIAL", "UNTRACED")
 FIGURE = re.compile(r"(?<![\w.])[+−-]?\$?[+−-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?!\d)")
 NON_FINANCIAL_SPAN = re.compile(

@@ -1,10 +1,16 @@
+AI use: I used OpenAI Codex to build, test and document this system, and Claude (Anthropic) to plan the design, write my Codex prompts and review my drafts for clarity. Inside the system, Purdue GenAI Studio (gpt-oss:120b) reads Costco's FY2026 10-K MD&A for gross-margin evidence, and an 'Ask the analyst' chatbot answers committee questions only from the system's outputs; deterministic guards verify every quote and number. The analysis and the decision are mine.
+
+Education, not investment advice.
+
 # Edition B locked changed-input result
 
 **Status: supporting changed-input test, not the submitted Locked Changed-Input Record. See [docs/locked-record-2.md](locked-record-2.md).**
 
 ## Disclosure (Kayla)
 
-To be written by Kayla Holliger.
+**Written by Kayla Holliger**
+
+My first DGS10 prediction was not independent because my draft included values from a prior model run. I kept the original record intact and treat it as a supporting sensitivity test. For Record 2, I chose a terminal-growth change I had never run, committed my prediction before running it, and checked the repository history for an earlier run of the same change. The history search found none.
 
 ## Supporting DGS10 stress result
 

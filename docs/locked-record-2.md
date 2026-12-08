@@ -1,3 +1,7 @@
+AI use: I used OpenAI Codex to build, test and document this system, and Claude (Anthropic) to plan the design, write my Codex prompts and review my drafts for clarity. Inside the system, Purdue GenAI Studio (gpt-oss:120b) reads Costco's FY2026 10-K MD&A for gross-margin evidence, and an 'Ask the analyst' chatbot answers committee questions only from the system's outputs; deterministic guards verify every quote and number. The analysis and the decision are mine.
+
+Education, not investment advice.
+
 # Locked Changed-Input Record 2
 
 ## Independence checks
@@ -39,4 +43,6 @@ mandate verdict remained Pass. No modeled mandate verdict changed.
 
 ## What I learned (Kayla)
 
-To be written by Kayla Holliger.
+**Written by Kayla Holliger**
+
+All my predictions matched the results: cutting terminal growth from 3.0% to 2.5% lowered base value by about $16 to $253.07, the return hurdle to $272.64, and the optimizer entry price to $236.28. The unchanged cost of equity and WACC at the frozen close confirmed that I had correctly separated the discount-rate inputs from the assumption driving terminal cash flow. A half-point cut to an assumption that matters this much moved the valuation, but direct COST stayed at 0%. The $982.73 frozen close was still far above both thresholds, so the change did not come close to reversing the allocation.

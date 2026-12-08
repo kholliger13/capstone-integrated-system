@@ -14,6 +14,7 @@ from corporate.reverse_dcf import edition_b_reverse_dcf
 from corporate.trigger_monitor import evaluate_triggers, monitor_defaults
 from corporate.valuation_output import ROOT
 from investment.satellite import CAP, run_comparison
+from tools.analyst_words import analyst_sections
 from tools.source_fingerprint import source_fingerprint
 
 DATA = ROOT / "data"
@@ -36,8 +37,8 @@ def price_label(boundary):
 
 
 st.title("Committee")
-with (ROOT / "README.md").open() as readme:
-    st.caption(readme.readline().strip())
+for statement in (ROOT / "README.md").read_text().split("\n\n", 2)[:2]:
+    st.caption(statement)
 st.header("Decision question")
 st.write("Should the committee add a 5% Costco satellite to the six-fund core, and should it approve, revise, defer or reject this system for decision use?")
 
@@ -297,5 +298,7 @@ if evaluate_monitor:
         st.write("Decision changes: " + ("yes" if outcome["decision_changes"] else "no") + " (direct COST weight).")
 
 st.header("Recommendation")
-st.info("Analyst decision pending — to be written by Kayla Holliger.")
-st.info("System verdict pending — to be written by Kayla Holliger.")
+words = analyst_sections(ROOT)
+st.info("**Written by Kayla Holliger**\n\n" + words[4])
+st.subheader("System verdict")
+st.info("**Written by Kayla Holliger**\n\n" + words[5])

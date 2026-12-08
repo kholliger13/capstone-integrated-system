@@ -10,6 +10,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(ROOT))
 
 from ai.margin_evidence import frozen_question_inputs, load_replay
+from tools.analyst_words import SOURCE, analyst_sections
 from corporate.entry_price import build_entry_results
 from corporate.reverse_dcf import edition_b_reverse_dcf
 from investment.satellite import CAP, OBJECTIVE, RESERVE_MIN, run_comparison
@@ -185,6 +186,9 @@ def build_facts():
          [value("recorded test results", len(score["tests"]), "count"),
           value("archived suite status", "passed" if score["suite_passed"] else "failed", "label")],
          "data/scorecard.json", score["completed_at_utc"][:10])
+    words = analyst_sections(ROOT)
+    fact("kayla_recommendation", "Written by Kayla Holliger: " + words[4], [], SOURCE, "2026-12-07")
+    fact("kayla_system_verdict", "Written by Kayla Holliger: " + words[5], [], SOURCE, "2026-12-07")
     return {"facts": facts}
 
 
