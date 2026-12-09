@@ -91,6 +91,7 @@ responses.
 - [Final failure budget](docs/failure-budget.md) — the risks and responses I selected.
 - [Launch-post draft](docs/launch-post.md) — public-facing account of the capstone and its validation.
 - [Submission manifest](docs/submission-manifest.md) — artifact locations and pending video and access checks.
+- [Key prompts](docs/validation-and-ai-use.md#key-prompts) — filing evidence and chatbot prompt files.
 - [Validation and AI use](docs/validation-and-ai-use.md) — sources, tests, locked records and AI disclosures.
 
 - [Visible executed output](docs/visible-output.md) — browser captures of the frozen results and guarded replay.

@@ -40,6 +40,7 @@ Run `./review.sh` from the repository root after installing dependencies. The co
 | AI guard | 13 | 0 |
 | Chat eval (offline) | 4 | 0 |
 | Chat guard | 13 | 0 |
+| Decision cushions | 1 | 0 |
 | Decision map | 3 | 0 |
 | Locked Changed-Input Record | 1 | 0 |
 | Supporting changed-input test | 1 | 0 |
@@ -109,6 +110,10 @@ The evidence guard initially rejected a genuine basis-point quote containing a s
 | Needs human review | 0 | 0 |
 
 The same **one of ten** offline planted errors passed both guards. A traceable return hurdle was used as the optimizer entry price. A reviewer must check that cited facts actually support the answer. [Planted-answer evidence](chat-eval.md)
+
+## Key prompts
+
+I use the [margin evidence prompt](../ai/prompts/margin_evidence_v1.txt) for the filing check. The chatbot archive includes [the original prompt](../ai/prompts/analyst_chat_v1.txt) and [the current prompt](../ai/prompts/analyst_chat_v2.txt).
 
 ## Limitations and follow-through
 

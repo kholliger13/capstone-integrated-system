@@ -47,6 +47,7 @@ def test_group(test):
         "SharedInputFailureTests": "handoff failure",
         "EntryPriceTests": "entry price",
         "DecisionMapTests": "Decision map",
+        "DecisionCushionsTests": "Decision cushions",
         "TriggerMonitorTests": "Trigger monitor",
         "LockedRecordTests": "Supporting changed-input test",
         "LockedRecord2Tests": "Locked Changed-Input Record",
