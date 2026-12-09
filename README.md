@@ -62,7 +62,7 @@ responses.
 
 - [Data sources and terms](docs/data-sources-and-licensing.md) — bundled inputs, provider terms, and the price refresh tool.
 
-- [AI challenge — Kayla](docs/ai-challenge-kayla.md) — analyst-authored challenge to the margin evidence.
+- [My AI challenge](docs/ai-challenge-kayla.md) — my challenge to the margin evidence.
 - [AI manual protocol](docs/ai-manual-protocol.md) — exact prompt and offline guard workflow.
 - [Chat evaluation](docs/chat-eval.md) — live evaluation, planted failures and preserved guard defects.
 - [Chat replay review](docs/chat-replay-review.md) — live replay outcomes and guard limitations.
@@ -77,9 +77,9 @@ responses.
 - [Numbers audit report](docs/numbers-audit-report.md) — financial coverage by file and remaining untraced citations.
 - [Number-word guard defect](docs/guard-defect-number-words.md) — original rejection and offline recheck.
 - [Interface audit](docs/interface-audit.md) — data, unit, timing and handoff contracts.
-- [Locked prediction — Kayla](docs/locked-record-2-prediction.md) — sealed AI-off terminal-growth prediction.
+- [My locked prediction](docs/locked-record-2-prediction.md) — sealed AI-off terminal-growth prediction.
 - [Locked Changed-Input Record](docs/locked-record-2.md) — submitted terminal-growth test and prediction comparison.
-- [Supporting DGS10 prediction — Kayla](docs/locked-record-prediction.md) — analyst-authored rate-stress prediction.
+- [My supporting DGS10 prediction](docs/locked-record-prediction.md) — my rate-stress prediction.
 - [Supporting changed-input test](docs/locked-record.md) — DGS10 stress and prediction comparison.
 - [Locked capex rerun](docs/repair1-locked-capex-rerun.md) — rerun at the final Project 1 WACC.
 - [Reuse and repairs](docs/reuse-and-repairs.md) — provenance of reused material and repairs.

@@ -6,7 +6,7 @@ Education, not investment advice.
 
 **Status: supporting changed-input test, not the submitted Locked Changed-Input Record. See [docs/locked-record-2.md](locked-record-2.md).**
 
-## Disclosure (Kayla)
+## My disclosure
 
 **In my own words**
 
@@ -15,7 +15,7 @@ My first DGS10 prediction was not independent because my draft included values f
 ## Supporting DGS10 stress result
 
 
-Kayla's [AI-off prediction](locked-record-prediction.md) was present in
+My [AI-off prediction](locked-record-prediction.md) was present in
 [commit 3deb079](https://github.com/kholliger13/capstone-integrated-system/blob/3deb079/docs/locked-record-prediction.md),
 timestamped December 7, 2026 at 12:32:25 EST. Before implementing the
 experiment, HEAD was `35a1262`. Running
@@ -46,6 +46,6 @@ mix retained 0% direct COST, 8.3063% annual portfolio return and 11.4256%
 annual volatility. No mandate verdict changed for the constrained mixes,
 six-fund core or either baseline.
 
-## What I learned (Kayla)
+## What I learned
 
 Not applicable: Record 1 is a supporting test; my reflection is in [locked-record-2.md](locked-record-2.md).

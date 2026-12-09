@@ -4,15 +4,17 @@ Coverage is traced ÷ (traced + untraced) for financial figures. Exact contextua
 
 | File | Traced | Source-quoted | Human-authored | Non-financial | Untraced | Coverage |
 |---|---:|---:|---:|---:|---:|---:|
-| **Total** | 819 | 22 | 130 | 569 | 40 | 95.3% |
-| README.md | 2 | 0 | 0 | 10 | 0 | 100.0% |
+| **Total** | 837 | 22 | 130 | 595 | 40 | 95.4% |
+| README.md | 2 | 0 | 0 | 12 | 0 | 100.0% |
 | ai-challenge-kayla.md | 0 | 0 | 18 | 0 | 0 | — |
 | ai-manual-protocol.md | 2 | 0 | 0 | 5 | 0 | 100.0% |
 | chat-eval.md | 30 | 0 | 0 | 12 | 12 | 71.4% |
 | chat-replay-review.md | 5 | 0 | 0 | 4 | 1 | 83.3% |
 | cold-run-codex.md | 0 | 0 | 0 | 56 | 0 | — |
 | contradiction-test.md | 105 | 0 | 0 | 0 | 0 | 100.0% |
-| decision-memo.md | 47 | 0 | 0 | 27 | 0 | 100.0% |
+| data-sources-and-licensing.md | 0 | 0 | 0 | 21 | 0 | — |
+| decision-cushions.md | 15 | 0 | 0 | 5 | 0 | 100.0% |
+| decision-memo.md | 48 | 0 | 0 | 29 | 0 | 100.0% |
 | driver-attribution-a-to-b.md | 208 | 0 | 0 | 1 | 0 | 100.0% |
 | edition-a-vs-fy2026-actuals.md | 35 | 0 | 0 | 6 | 1 | 97.2% |
 | edition-b-roll-forward.md | 12 | 0 | 0 | 14 | 0 | 100.0% |
@@ -27,12 +29,12 @@ Coverage is traced ÷ (traced + untraced) for financial figures. Exact contextua
 | locked-record-2-prediction.md | 0 | 0 | 35 | 0 | 0 | — |
 | locked-record-2.md | 46 | 11 | 0 | 18 | 0 | 100.0% |
 | locked-record-prediction.md | 0 | 0 | 37 | 0 | 0 | — |
-| locked-record.md | 27 | 11 | 0 | 15 | 0 | 100.0% |
+| locked-record.md | 27 | 11 | 0 | 17 | 0 | 100.0% |
 | repair1-locked-capex-rerun.md | 8 | 0 | 0 | 4 | 6 | 57.1% |
 | reuse-and-repairs.md | 40 | 0 | 0 | 129 | 15 | 72.7% |
 | reverse-dcf-edition-b.md | 22 | 0 | 0 | 5 | 2 | 91.7% |
-| submission-manifest.md | 0 | 0 | 0 | 21 | 0 | — |
-| validation-and-ai-use.md | 62 | 0 | 0 | 163 | 0 | 100.0% |
+| submission-manifest.md | 0 | 0 | 0 | 15 | 0 | — |
+| validation-and-ai-use.md | 64 | 0 | 0 | 163 | 0 | 100.0% |
 | visible-output.md | 1 | 0 | 0 | 8 | 0 | 100.0% |
 
 ## Remaining untraced figures

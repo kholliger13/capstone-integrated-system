@@ -12,7 +12,7 @@ NON_FINANCIAL_SPAN = re.compile(
     r"\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}:\d{2}(?::\d{2})?\b|"
     r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}(?:[–-]\d{1,2})?(?:,? \d{4})?\b|"
     r"\b(?:FY|Item |Form |[Pp][Pp]?\. )\d+(?:[-–]\d+)?\b|"
-    r"\b(?:GPT-[0-9]+|Claude Opus [0-9.]+|Video \d+)\b|"
+    r"\b(?:GPT-[0-9]+|Claude Opus [0-9.]+|Video \d+|Lab \d+|locked-record-\d+\.md)\b|"
     r"\b(?:Python|macOS) \d+(?:\.\d+)*\b|\b\d+\s*(?:tests?|seconds?|s\b|bytes?|words?|characters?|commits?|file versions)\b|"
     r"\b[0-9a-f]{7,64}\b(?<!\b\d{7})|\b(?:10-[KQ]|DGS10|FIN 43900|120b)\b",
     re.I,

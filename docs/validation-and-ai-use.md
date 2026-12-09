@@ -80,7 +80,7 @@ Edition B terminal growth decreased from **3.0%** to **2.5%**, with the decision
 
 No miss required diagnosis. Growth changed terminal cash flow and its present value. With price and financing inputs fixed, cost of equity and WACC stayed constant. The return fell, as did both price thresholds. DCF-implied direct COST stayed at **0%**, and the mandate verdict stayed Pass. [Reconciliation](locked-record-2.md)
 
-The DGS10 experiment remains a supporting sensitivity test. [My disclosure](locked-record.md#disclosure-kayla)
+The DGS10 experiment remains a supporting sensitivity test. [My disclosure](locked-record.md#my-disclosure)
 
 ## AI uses
 

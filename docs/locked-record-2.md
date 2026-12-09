@@ -40,7 +40,7 @@ WACC-minus-growth spread widened from 5.812082 pp to 6.312082 pp. The present va
 8.3063% annual portfolio return, and 11.4256% annual volatility. Its
 mandate verdict remained Pass. No modeled mandate verdict changed.
 
-## What I learned (Kayla)
+## What I learned
 
 **In my own words**
 

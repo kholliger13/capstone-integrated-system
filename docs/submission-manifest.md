@@ -4,13 +4,13 @@ Education, not investment advice.
 
 # Capstone submission manifest — draft
 
-Evidence snapshot: `94cdb3b1bb9c730b0bc98aa404cc7a63675cf971`. GitHub links will resolve after the snapshot is pushed. Access confirmation remains **PENDING**.
+Evidence snapshot: `94cdb3b1bb9c730b0bc98aa404cc7a63675cf971`. GitHub links will resolve after the snapshot is pushed. Instructional-team access remains unverified.
 
 [Course checklist](https://github.com/CinderZhang/FIN43900-Fall2026/blob/main/projects/major-project-student-checklist.md) · [Capstone brief](https://github.com/CinderZhang/FIN43900-Fall2026/blob/main/projects/capstone-integrated-financial-analysis-system.md) · [Submission architecture](https://github.com/CinderZhang/FIN43900-Fall2026/blob/main/PROJECT-SUBMISSION-ARCHITECTURE.md)
 
 | Artifact | Location | Status or evidence |
 |---|---|---|
-| GitHub repository | [Frozen source tree](https://github.com/kholliger13/capstone-integrated-system/tree/94cdb3b1bb9c730b0bc98aa404cc7a63675cf971) · [README](https://github.com/kholliger13/capstone-integrated-system/blob/94cdb3b1bb9c730b0bc98aa404cc7a63675cf971/README.md) | Instructional-team access: PENDING |
+| GitHub repository | [Frozen source tree](https://github.com/kholliger13/capstone-integrated-system/tree/94cdb3b1bb9c730b0bc98aa404cc7a63675cf971) · [README](https://github.com/kholliger13/capstone-integrated-system/blob/94cdb3b1bb9c730b0bc98aa404cc7a63675cf971/README.md) | Instructional-team access unverified |
 | Visible executed output | [App screenshots](https://github.com/kholliger13/capstone-integrated-system/blob/94cdb3b1bb9c730b0bc98aa404cc7a63675cf971/docs/visible-output.md) · [Committee evidence and decision](https://github.com/kholliger13/capstone-integrated-system/blob/94cdb3b1bb9c730b0bc98aa404cc7a63675cf971/docs/decision-memo.md#evidence) · [Frozen valuation output](https://github.com/kholliger13/capstone-integrated-system/blob/94cdb3b1bb9c730b0bc98aa404cc7a63675cf971/data/handoff/valuation_output.json) · [Portfolio results](https://github.com/kholliger13/capstone-integrated-system/blob/94cdb3b1bb9c730b0bc98aa404cc7a63675cf971/docs/contradiction-test.md) | Material inputs, as-of and decision visible without execution |
 | Research evolution | Not required for capstone | Editions retained for internal comparison |
 | Decision memo or deck | [Decision memo](https://github.com/kholliger13/capstone-integrated-system/blob/94cdb3b1bb9c730b0bc98aa404cc7a63675cf971/docs/decision-memo.md) | Attach matching Markdown |
@@ -33,7 +33,7 @@ Evidence snapshot: `94cdb3b1bb9c730b0bc98aa404cc7a63675cf971`. GitHub links will
 | Video 2 | Opening statements, repository navigation, integration and finance logic, reproduction, highest-risk test and limitation | PENDING | PENDING |
 | Video 3 | Opening statements and live app demo, committee ask, recommendation and system verdict, supporting evidence and reversal triggers | PENDING | PENDING |
 
-I used the course video format: on-camera recordings, captions, and public or unlisted YouTube links.
+The course video format calls for on-camera recordings, captions, and public or unlisted YouTube links.
 
 ## Frozen-file checklist
 
