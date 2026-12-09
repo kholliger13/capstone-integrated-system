@@ -26,7 +26,7 @@ The chatbot also surfaced a problem in my own checks. It could give a grounded a
 
 ## The test I had to do again
 
-**Written by Kayla Holliger**
+**In my own words**
 
 My first DGS10 prediction was not independent because my draft included values from a prior model run. I kept the original record intact and treat it as a supporting sensitivity test. For Record 2, I chose a terminal-growth change I had never run, committed my prediction before running it, and checked the repository history for an earlier run of the same change. The history search found none.
 

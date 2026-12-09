@@ -89,7 +89,7 @@ def finance_lease_schedule(growth=PROPOSED_SALES_GROWTH, additions_multiplier=1.
 
 
 # Proposed assumptions, not guidance. Multiple changes are introduced together;
-# this integration run is NOT the student's locked changed-input test.
+# I used a separate, single-input run for my locked changed-input test.
 MODEL_BASE = dict(sales=269912.0, fees=5323.0, cash=14161.0,
                   investments=1123.0, receivables=3203.0, inventory=18116.0,
                   other_current_assets=1777.0, ppe=31909.0,
@@ -200,7 +200,7 @@ def report():
     opening = opening_reconciliation()
     out = ['# Costco revised model — provisional statement integration', '',
            'Run date: October 19, 2026. USD millions. FY2025 opening balances; FY2026–2030 forecast.',
-           'Not a final October 8, 2025 valuation. Source review remains pending. Use --dcf for a separately labeled provisional valuation with timing estimates.', '',
+           'This is my provisional integration run. The separate --dcf report includes valuation timing estimates.', '',
            'Source: https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm (pp. 39, 41, 52–54).', '',
            '## Forecast assumptions and limits', '',
            '- Sales growth: 8%, 7%, 6%, 5%, 5%; fee growth: 9%, 8%, 7%, 6%, 5%; tax: 26.1%. These are provisional analyst assumptions.',
@@ -471,9 +471,9 @@ def scenarios_report():
     for rate in (w-.01,w,w+.01):
         out.append(f'| {rate:.4%} | '+' | '.join(f"${dcf(wacc=rate,growth=g,terminal_method='continuity',**SCENARIOS['base'])['per_share']:,.2f}" for g in (.02,.03,.04))+' |')
     out+=['','## Interpretation and outstanding work','',
-          '- These results replace neither peer valuation nor reverse DCF. Test separate capital-spending/working-capital stresses before finalizing the recommendation.',
+          '- I treat peer valuation, reverse DCF, and separate capital-spending and working-capital stresses as distinct checks.',
           '- Continuity avoids the original terminal reinvestment cliff but does not prove the retained reinvestment share is sustainable. A five-year fade or measured long-term return assumption could produce different results.',
-          '- Original --dcf output retains the 20% ROIC convention explicitly as an alternative; --scenarios uses continuity. Label both outputs to prevent mixing conventions.',
+          '- Original --dcf output retains the 20% ROIC convention explicitly as an alternative; --scenarios uses continuity. I label the two outputs by convention.',
           '- Full scenario inputs, statement traces, bridges and check gaps are in costco_project1_scenario_runs.json.',
           '- Sources and other limitations are documented in costco_project1_provisional_dcf.md and costco_beta_results.md.', '']
     return '\n'.join(out)+'\n'

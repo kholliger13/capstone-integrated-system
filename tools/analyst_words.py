@@ -1,4 +1,4 @@
-"""Read Kayla Holliger's attributed text from its authoritative source."""
+"""Read my verbatim decision text from its source file."""
 
 from pathlib import Path
 import re

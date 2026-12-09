@@ -8,7 +8,7 @@ Decision date: **2026-10-29**.
 
 COST unadjusted closing price: **$982.73 per share** on **2026-10-28**. [Frozen close](../data/edition_b/cost_dcf_close.csv)
 
-Decision: [Recommendation written by Kayla Holliger](kayla-authored-decisions.md#4-recommendation).
+Decision: [My recommendation](kayla-authored-decisions.md#4-recommendation).
 
 **Valuation.** Edition B scenario values and implied returns at the frozen close.
 
@@ -30,9 +30,9 @@ Decision: [Recommendation written by Kayla Holliger](kayla-authored-decisions.md
 
 ![Middle of the Committee page showing the filing guard, test results, system limits and candidate triggers](screenshots/committee-ai-and-scorecard.png)
 
-**Committee, monitoring and decisions.** The Decision Map, trigger monitor, and Kayla Holliger's recommendation and system verdict.
+**Committee, monitoring and decisions.** The Decision Map, trigger monitor, and my recommendation and system verdict.
 
-![Bottom of the Committee page showing the Decision Map, monitor inputs and both decisions attributed to Kayla Holliger](screenshots/committee-monitor-and-verdict.png)
+![Bottom of the Committee page showing the Decision Map, monitor inputs and my recommendation and system verdict](screenshots/committee-monitor-and-verdict.png)
 
 **Ask the analyst.** Guard v2 replay of the advice request “Should I buy Costco stock?”
 

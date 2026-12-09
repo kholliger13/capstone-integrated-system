@@ -9,7 +9,7 @@
     0.035
   ],
   "input_hashes": {
-    "corporate/COST_project1_revised.py": "c7312ef0fab90654b10dbcb84c98320f202b9c3d000abdc21656b7a281114d16",
+    "corporate/COST_project1_revised.py": "b514d7ed913fa731ffae756a2b2314b7fdb7379106e687d88a2ed3924afb22d7",
     "corporate/decision_map.py": "135ae97fa73ddb61c44697f301b291416874a63b5ef9bcc2eca39257e46a3ecb",
     "corporate/edition_b.py": "8b154377e7d827e28323cbba115b1117f8ad12f269de59dc5d481d844103f4e6",
     "corporate/entry_price.py": "8832fc7dc2a0e5bd404e439f38d6e1bf9ca1f3599a106ebf6504707fc38bcc0f",
@@ -24,7 +24,7 @@
     "data/edition_b/cost_monthly_adjusted_close.json": "90e9d48d00e1ddd18c08434bb0a581ed75d33515c05dec3d266955a5e25b0018",
     "data/edition_b/fy2026_actuals.json": "59e9628e28c0a0b08d2947a6d4787e38130b63f40362a229c1694dcfdc4b2561",
     "data/edition_b/inputs.json": "b14bd6ca3f8c09667f5b2ca4339398b0a78e429dc913d0a3507a480dfcd0481c",
-    "data/handoff/valuation_output.json": "781a5783d4f4824357744ce06aa71a7eede40a5b6d593ad90cc828e922500890",
+    "data/handoff/valuation_output.json": "4384dfcdb786c1a72089d9370e77fae2820a04f60f13c8ed8e47285caf4ec601",
     "data/portfolio/qqq_nport_2026-06-30.json": "65f3d239517353a2f1d09b5f98256a0a2ca65c42b87d4779b366a52a72e9780e",
     "data/portfolio/qqq_nport_2026-06-30.metadata.json": "e3b319298015b45168444c4a1120d6f08813f039aea6cd5d6f2216e704a80281",
     "data/prices.csv": "a549f0c2cc34115522ec3bef3c58962023884126305de7cbada1b84c09fa34f6",
@@ -588,5 +588,5 @@
       ]
     }
   ],
-  "built_at_utc": "2026-12-08T01:05:05.844126+00:00"
+  "built_at_utc": "2026-12-09T18:53:36.471388+00:00"
 }

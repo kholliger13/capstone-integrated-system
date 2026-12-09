@@ -4,7 +4,7 @@ Education, not investment advice.
 
 # Failure budget
 
-**Written by Kayla Holliger**
+**In my own words**
 
 | Risk | Evidence | Decision impact | Decisive test | My response |
 |---|---|---|---|---|
@@ -12,4 +12,4 @@ Education, not investment advice.
 | Operating assumptions carried forward from Edition A | Edition B updates the financial starting point and carries forward the operating assumptions. Reported merchandise gross margin was about 11.1%, well below the 19% in the tested reversal case. | Better margins could bring the entry price closer to the frozen close. The tested reversal required a much higher margin together with faster terminal growth. | Missing. The Decision Map shows what would have to change. I still need independently supported forward operating assumptions to judge whether that combination is credible. | Revisit sales, margins, and capex with each new 10-K, and rerun the optimizer when the evidence supports changing those inputs. |
 | Historical versus DCF return choice | With the same portfolio constraints, the historical return selects 5% direct COST and the DCF-implied return selects 0%. | This is the risk that actually flipped the allocation at the frozen price. | Exists. The cross-component test reproduces the flip. It leaves open which return estimate is more credible going forward. | Show both results, explain which return I rely on for this decision, and revisit that choice if new evidence supports a different forward return. |
 
-See the [candidate list](failure-budget-candidates.md) for the risks considered, including those outside the final selection.
+See the [candidate list](failure-budget-candidates.md) for the risks I considered, including those I did not select.

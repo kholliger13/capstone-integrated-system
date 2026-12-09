@@ -187,8 +187,8 @@ def build_facts():
           value("archived suite status", "passed" if score["suite_passed"] else "failed", "label")],
          "data/scorecard.json", score["completed_at_utc"][:10])
     words = analyst_sections(ROOT)
-    fact("kayla_recommendation", "Written by Kayla Holliger: " + words[4], [], SOURCE, "2026-12-07")
-    fact("kayla_system_verdict", "Written by Kayla Holliger: " + words[5], [], SOURCE, "2026-12-07")
+    fact("kayla_recommendation", "Analyst recommendation, verbatim: " + words[4], [], SOURCE, "2026-12-07")
+    fact("kayla_system_verdict", "Analyst system verdict, verbatim: " + words[5], [], SOURCE, "2026-12-07")
     return {"facts": facts}
 
 

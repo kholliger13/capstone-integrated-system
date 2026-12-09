@@ -212,23 +212,25 @@ st.markdown(
     "- The 10-K evidence check verifies that quotes and numbers are real, not how much weight they deserve. Example: a verified 15 bp core-margin gain is small relative to the ~703 bp gap to the market-implied margin (see docs/ai-challenge-kayla.md)."
 )
 
-st.header("CANDIDATES — analyst to select")
+st.header("Reversal triggers")
 income = actuals["income_statement"]
 reported_margin = 100 * (income["sales"] - income["merchandise_costs"]) / income["sales"]
-base_hurdle = entries["scenarios"]["base"]["full"]["hurdle"]
+base_price_thresholds = entries["scenarios"]["base"]["full"]
+base_hurdle = base_price_thresholds["hurdle"]
 st.table([
     {"Signal": "COST price", "Current": f"${price:,.2f} USD/share on {values['price_date']}",
-     "Threshold": f"At or below {price_label(base_hurdle)} USD/share (Edition B 8% compound hurdle)"},
+     "In my recommendation": (f"Review near {price_label(base_hurdle)}. Reconsider at or below "
+                             f"{price_label(base_price_thresholds['optimizer'])} per share after a fresh run.")},
     {"Signal": "Reported merchandise gross margin",
      "Current": f"{reported_margin:.4f}% for FY2026 ended {actuals['fiscal_year_end']}",
-     "Threshold": (f"New 10-K at or above {b_reverse_margin:.4%} (Edition B reverse DCF, zero allocation)"
+     "In my recommendation": (f"New 10-K shows merchandise gross margin near {b_reverse_margin:.1%}"
                    if b_reverse_margin is not None else "Unavailable: Edition B reverse DCF was unbracketed")},
     {"Signal": f"{risk_free['series']} yield",
      "Current": f"{risk_free['value_percent']:.2f}% on {risk_free['observation_date']}, vintage {risk_free['vintage_date']}",
-     "Threshold": f"Move greater than 1 pp from baseline, below {risk_free['value_percent'] - 1:.2f}% or above {risk_free['value_percent'] + 1:.2f}%"},
+     "In my recommendation": f"Move greater than 1 pp from baseline, below {risk_free['value_percent'] - 1:.2f}% or above {risk_free['value_percent'] + 1:.2f}%"},
     {"Signal": "Total COST issuer exposure",
      "Current": f"{historical['total']:.4%} Historical and {dcf['total']:.4%} DCF-implied as of {decision}",
-     "Threshold": f"Proposed direct plus QQQ exposure above {CAP:.0%}"},
+     "In my recommendation": f"Proposed direct plus QQQ exposure above {CAP:.0%}"},
 ])
 st.caption("Sources are the Edition B entry solver, FY2026 10-K income statement, Edition B reverse DCF, ALFRED DGS10 vintage, and Portfolio issuer check.")
 
@@ -306,6 +308,6 @@ if evaluate_monitor:
 
 st.header("My recommendation")
 words = analyst_sections(ROOT)
-st.info("**Written by Kayla Holliger**\n\n" + words[4].replace("$", r"\$"))
+st.info("**My recommendation**\n\n" + words[4].replace("$", r"\$"))
 st.subheader("System verdict")
-st.info("**Written by Kayla Holliger**\n\n" + words[5].replace("$", r"\$"))
+st.info("**My system verdict**\n\n" + words[5].replace("$", r"\$"))

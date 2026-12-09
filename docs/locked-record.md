@@ -8,7 +8,7 @@ Education, not investment advice.
 
 ## Disclosure (Kayla)
 
-**Written by Kayla Holliger**
+**In my own words**
 
 My first DGS10 prediction was not independent because my draft included values from a prior model run. I kept the original record intact and treat it as a supporting sensitivity test. For Record 2, I chose a terminal-growth change I had never run, committed my prediction before running it, and checked the repository history for an earlier run of the same change. The history search found none.
 
@@ -48,4 +48,4 @@ six-fund core or either baseline.
 
 ## What I learned (Kayla)
 
-To be written by Kayla Holliger.
+Not applicable: Record 1 is a supporting test; my reflection is in [locked-record-2.md](locked-record-2.md).

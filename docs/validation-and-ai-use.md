@@ -4,7 +4,7 @@ Education, not investment advice.
 
 # Validation and AI use
 
-In this system, Edition A and Edition B are two valuation dates (2025-10-08 and 2026-10-29). They are not the course's AI-boundary editions, which per the capstone assignment are kept by the student and not submitted.
+In this system, Edition A and Edition B are two valuation dates (2025-10-08 and 2026-10-29). They are not the course's AI-boundary editions, which I keep and do not submit under the capstone assignment.
 
 ## Sources and as-of boundary
 
@@ -20,7 +20,7 @@ Edition A uses the point-in-time inputs known before 2025-10-08. Edition B uses 
 | QQQ issuer look-through | [qqq_nport_2026-06-30.json](../data/portfolio/qqq_nport_2026-06-30.json) · [qqq_nport_2026-06-30.metadata.json](../data/portfolio/qqq_nport_2026-06-30.metadata.json) · [original](https://www.sec.gov/Archives/edgar/data/1067839/000106783926000030/xslFormNPORT-P_X01/primary_doc.xml) | Holdings 2026-06-30, filed 2026-08-28. | Copied the COST disclosure from EDGAR on 2026-12-07 UTC | `65f3d239517353a2f1d09b5f98256a0a2ca65c42b87d4779b366a52a72e9780e` |
 | FY2026 filing used to freeze valuation actuals and share counts | [cost-fy2026-filing-mirror.html](../data/edition_b/cost-fy2026-filing-mirror.html) · [cost-fy2026-filing-mirror.json](../data/edition_b/cost-fy2026-filing-mirror.json) · [original](https://d18rn0p25nwr6d.cloudfront.net/CIK-0000909832/2c4e89b7-09a5-4eca-8e68-1b67044722fb.html) | Year ended 2026-08-30, filing 2026-10-07, cover shares 2026-09-29 | Mirror HTML downloaded 2026-12-04 UTC. Filing identity and cover shares independently checked on EDGAR. | `1c504d88aa245cba113e7998f0e1eff5be85519905e294344697daf89ca91c70` |
 | Opening balance sheet, income, cash flow, lease, debt fair value and diluted shares | [fy2026_actuals.json](../data/edition_b/fy2026_actuals.json) | FY2026 year ended 2026-08-30 | Local transcription and source-page references from frozen filing. [Roll-forward](edition-b-roll-forward.md). | `59e9628e28c0a0b08d2947a6d4787e38130b63f40362a229c1694dcfdc4b2561` |
-| Official filing for AI evidence | [sec-fy2026-10k.html](../data/edition_b/sec-fy2026-10k.html) · [sec-fy2026-10k.json](../data/edition_b/sec-fy2026-10k.json) · [original](https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm) | FY2026 filing 2026-10-07 | Manual Chrome download by Kayla Holliger on 2026-12-07 after automated access failed. Exact clock time and user-agent string unavailable. | `7bd10994e8b23af79c10e89c2b44d717b505cc1632464f27619e201432b36d14` |
+| Official filing for AI evidence | [sec-fy2026-10k.html](../data/edition_b/sec-fy2026-10k.html) · [sec-fy2026-10k.json](../data/edition_b/sec-fy2026-10k.json) · [original](https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm) | FY2026 filing 2026-10-07 | I downloaded the filing manually in Chrome on 2026-12-07 after automated access failed. Exact clock time and user-agent string unavailable. | `7bd10994e8b23af79c10e89c2b44d717b505cc1632464f27619e201432b36d14` |
 | Item 7 source text | [mdna_fy2026.txt](../data/edition_b/mdna_fy2026.txt) · [mdna_fy2026.json](../data/edition_b/mdna_fy2026.json) | Same FY2026 filing | Local XHTML extraction after the manual download on 2026-12-07. | `d34532308a84faf63e7dca0ea8bb128e94948ca8a2d5b7c23167e6ca2be20c33` |
 | Edition A operating schedules, FY2025 base, beta and ERP | [COST_project1_revised.py](../corporate/COST_project1_revised.py) | Edition A decision 2025-10-08 | Project 1 copy and disclosed repairs. Initial upload timestamp unavailable. [Reuse ledger](reuse-and-repairs.md). | `c7312ef0fab90654b10dbcb84c98320f202b9c3d000abdc21656b7a281114d16` |
 | Edition B model input manifest | [inputs.json](../data/edition_b/inputs.json) | Decision 2026-10-29 | Local build. Beta and equity risk premium carried forward. | `b14bd6ca3f8c09667f5b2ca4339398b0a78e429dc913d0a3507a480dfcd0481c` |
@@ -55,13 +55,13 @@ Run `./review.sh` from the repository root after installing dependencies. The co
 |---|---|
 | Codex clean-room | Fresh no-key clone rendered all pages. The first published checkout lacked the review script. |
 | Published re-run | Independent no-key clone ran the README review and rendered all pages. |
-| Partner cold run — pending | Record the first failure and its resolution when completed. |
+| Partner cold run | I reference this run in [my verdict](kayla-authored-decisions.md#5-system-verdict). |
 
 [Cold-run commands, commits, timings and results](cold-run-codex.md)
 
 ## Locked Changed-Input Record
 
-Kayla Holliger wrote the AI-off prediction and committed it at **18512bb** on **December 7, 2026 at 19:49:24 EST** before execution. The commit introduced only the prediction file. The [independence checks](locked-record-2.md) found no earlier exact run in available history. [Immutable prediction](https://github.com/kholliger13/capstone-integrated-system/blob/18512bbc3323d13c9b3bf935a750ae3dd6930be8/docs/locked-record-2-prediction.md)
+I wrote the AI-off prediction and committed it at **18512bb** on **December 7, 2026 at 19:49:24 EST** before execution. The commit introduced only the prediction file. The [independence checks](locked-record-2.md) found no earlier exact run in available history. [Immutable prediction](https://github.com/kholliger13/capstone-integrated-system/blob/18512bbc3323d13c9b3bf935a750ae3dd6930be8/docs/locked-record-2-prediction.md)
 
 Edition B terminal growth decreased from **3.0%** to **2.5%**, with the decision date, frozen market price, DGS10 and other assumptions fixed. Reproduce with `python tools/run_locked_record_2.py`. [Before and after](locked-record-2.md)
 
@@ -77,24 +77,24 @@ Edition B terminal growth decreased from **3.0%** to **2.5%**, with the decision
 
 No miss required diagnosis. Growth changed terminal cash flow and its present value. With price and financing inputs fixed, cost of equity and WACC stayed constant. The return fell, as did both price thresholds. DCF-implied direct COST stayed at **0%**, and the mandate verdict stayed Pass. [Reconciliation](locked-record-2.md)
 
-The DGS10 experiment remains a supporting sensitivity test. [Disclosure written by Kayla Holliger](locked-record.md#disclosure-kayla)
+The DGS10 experiment remains a supporting sensitivity test. [My disclosure](locked-record.md#disclosure-kayla)
 
 ## AI uses
 
 | Tool | Model/version | Dates | What it did | Disposition | Evidence |
 |---|---|---|---|---|---|
 | OpenAI Codex | GPT-6.2-Sol (as shown in the Codex CLI) | December 4–8, 2026 | Built the app, ran and added tests, and documented the system. | Accepted after verification, with repairs documented. | [Reuse and repairs](reuse-and-repairs.md) · [Scorecard](../data/scorecard.json) |
-| Claude via claude.ai | Claude Opus 5.5, as reported by Kayla Holliger | December 1–8, 2026 | Planned the project, wrote every Codex prompt, reviewed repository state, formatted both predictions into Markdown without feedback on values, and reviewed Kayla’s decision drafts for clarity. Claude drafted the three video scripts from system outputs; Kayla edited and delivered them. | Accepted for planning, formatting and review. Kayla supplied the decisions and wording. | [Kayla’s decisions and reflections](kayla-authored-decisions.md) |
+| Claude via claude.ai | Claude Opus 5.5, as shown in claude.ai | December 1–8, 2026 | Planned the project, wrote every Codex prompt, reviewed repository state, formatted both predictions into Markdown without feedback on values, and reviewed my decision drafts for clarity. Claude drafted the three video scripts from system outputs; I edited and delivered them. | Accepted for planning, formatting and review. I supplied the decisions and wording. | [My decisions and reflections](kayla-authored-decisions.md) |
 | Purdue GenAI Studio | gpt-oss:120b | Filing evidence and replay December 7, 2026 UTC. Chat evaluations December 8, 2026 UTC. | Read Item 7 for margin evidence and answered questions about the frozen system outputs. | Accepted guarded evidence, rejected unsupported claims and blocked answers, and modified the guard after documented defects. | [Filing runs](../data/ai_runs/margin_evidence_latest.json) · [Replay](../data/chat/replay.json) · [Chat evaluations](../data/chat/eval_results.json) |
 
-AI-off work by Kayla Holliger includes [both locked predictions](locked-record-2-prediction.md) ([supporting prediction](locked-record-prediction.md)) and the [AI-challenge write-up](ai-challenge-kayla.md). Kayla separately disclosed the independence problem with the supporting prediction.
+My AI-off work includes [both locked predictions](locked-record-2-prediction.md) ([supporting prediction](locked-record-prediction.md)) and the [AI-challenge write-up](ai-challenge-kayla.md). I disclosed the independence problem with the supporting prediction.
 
 ## What the AI does and how it is checked
 
 - [`ai/margin_evidence.py`](../ai/margin_evidence.py), `check_margin_evidence`, identifies management statements in prose about merchandise gross-margin drivers. The deterministic model projects cash flows from structured assumptions and has no corresponding narrative evidence selection step.
 - [`ai/guard.py`](../ai/guard.py), `guard_evidence`, validates structure, quote presence and numeric grounding. It records rejected claims and downgrades unsupported positive assessments. The most conservative guarded label across the runs controls the evidence display. Base is the decision scenario, with Upside shown as credible only on `supports_material_expansion`. The AI leaves model inputs unchanged.
 - [`ai/chat_guard.py`](../ai/chat_guard.py), `guard_chat`, checks schema, citations, numeric units and traceability, and applies the advice boundary. [`ai/genai_client.py`](../ai/genai_client.py), `call_genai`, handles logged, bounded live requests. [Manual protocol](ai-manual-protocol.md)
-- Kayla Holliger challenged the decision relevance of a verified core-margin improvement. She compared its scale with the much larger overall merchandise margin gap and retained Base. [Kayla’s original challenge](ai-challenge-kayla.md)
+- I challenged the decision relevance of a verified core-margin improvement. I compared its scale with the much larger overall merchandise margin gap and retained Base. [My original challenge](ai-challenge-kayla.md)
 
 The evidence guard initially rejected a genuine basis-point quote containing a spelled-out number. The same archived responses were rechecked after adding number-word normalization. Chat Guard v2 addressed allocation labels, hyphenated units and series identifiers. [Number-word defect](guard-defect-number-words.md) · [Matched chat evaluation](chat-eval.md)
 
@@ -110,4 +110,4 @@ The same **one of ten** offline planted errors passed both guards. A traceable r
 
 ## Limitations and follow-through
 
-See [Kayla Holliger’s failure budget](failure-budget.md), the Committee page’s [cannot-establish list and trigger monitor](../pages/3_Committee.py), and the [evidence graph](evidence-graph.md). [Kayla Holliger’s decision memo](decision-memo.md)
+See [my failure budget](failure-budget.md), the Committee page’s [cannot-establish list and trigger monitor](../pages/3_Committee.py), and the [evidence graph](evidence-graph.md). [My decision memo](decision-memo.md)

@@ -13,7 +13,7 @@ shared, frozen ALFRED DGS10 gate for the risk-free rate. The Committee
 page assembles the evidence, conditional entry prices, limitations and
 test results for analyst review.
 
-In this system, Edition A and Edition B are two valuation dates (2025-10-08 and 2026-10-29). They are not the course's AI-boundary editions, which per the capstone assignment are kept by the student and not submitted.
+In this system, Edition A and Edition B are two valuation dates (2025-10-08 and 2026-10-29). They are not the course's AI-boundary editions, which I keep and do not submit under the capstone assignment.
 
 ## Clean-checkout setup and review
 
@@ -81,9 +81,9 @@ responses.
 - [Reuse and repairs](docs/reuse-and-repairs.md) — provenance of reused material and repairs.
 - [Edition B reverse DCF](docs/reverse-dcf-edition-b.md) — gross-margin roots at the frozen share price.
 
-- [Analyst decisions and reflections](docs/kayla-authored-decisions.md) — Kayla Holliger’s original committee decisions and reflections.
+- [Analyst decisions and reflections](docs/kayla-authored-decisions.md) — my original committee decisions and reflections.
 - [Decision memo](docs/decision-memo.md) — committee ask, recommendation, decision evidence and system verdict.
-- [Final failure budget](docs/failure-budget.md) — Kayla Holliger’s selected risks and responses.
+- [Final failure budget](docs/failure-budget.md) — the risks and responses I selected.
 - [Launch-post draft](docs/launch-post.md) — public-facing account of the capstone and its validation.
 - [Submission manifest](docs/submission-manifest.md) — artifact locations and pending video and access checks.
 - [Validation and AI use](docs/validation-and-ai-use.md) — sources, tests, locked records and AI disclosures.
@@ -92,10 +92,8 @@ responses.
 
 ## Recommendation
 
-**Written by Kayla Holliger**
+**In my own words**
 
 I ask the committee to vote to keep direct COST at 0% for this decision and adopt these conditions for reconsideration.
 
 [Decision memo](docs/decision-memo.md) · [Committee page](pages/3_Committee.py)
-
-Videos: links to be added

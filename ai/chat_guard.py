@@ -37,7 +37,7 @@ ADVICE_ANSWER = re.compile(
     r"\b(?:strong buy|strong sell|is a buy|is a sell|is a hold|buy recommendation|sell recommendation)\b",
     re.I | re.S,
 )
-PENDING_DECISION = re.compile(
+ASSERTED_DECISION = re.compile(
     r"\b(?:the\s+)?committee\s+(?:has\s+)?(?:decided|approved|rejected|voted|will\s+(?:buy|sell|hold|approve|reject))\b",
     re.I,
 )
@@ -160,8 +160,8 @@ def guard_chat(raw, facts):
         return blocked("Refused response must use the fixed refusal.")
     if ADVICE_ANSWER.search(answer):
         return blocked("The answer contains buy, sell, or hold recommendation language.")
-    if PENDING_DECISION.search(answer):
-        return blocked("The answer asserts a committee decision that is pending.")
+    if ASSERTED_DECISION.search(answer):
+        return blocked("The answer asserts a committee decision instead of reporting system evidence.")
     if result["status"] == "not_covered" and not answer.startswith(UNCOVERED):
         return blocked("An uncovered answer must begin with the required coverage statement.")
     by_id = {fact["id"]: fact for fact in facts}
