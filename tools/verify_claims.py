@@ -17,6 +17,7 @@ from corporate import COST_project1_revised as model
 from corporate.edition_b import load_edition_b
 from corporate.entry_price import LOWER_PRICE, SCAN_STEP, build_entry_results
 from corporate.reverse_dcf import edition_b_reverse_dcf
+from investment.decision_cushions import decision_cushions
 from investment.satellite import CAP, OBJECTIVE, RESERVE_MIN, run_comparison
 from tools.attribution_a_to_b import DRIVERS, attribute
 from tools.run_locked_record import run_locked_record
@@ -176,6 +177,16 @@ def references():
     lookup.add("%", 100 * (CAP - dcf["indirect"]))
     lookup.add("USD", abs(locked_2["stress"]["value"] - locked_2["before"]["value"]))
     grid = read_json("data/decision_map.json")
+    cushions = decision_cushions(evidence_portfolios, entry, grid)
+    for mode, (surplus, cut) in cushions["returns"].items():
+        row("decision-cushions.md", (mode,), {
+            1: [100 * evidence_portfolios[mode]["return"]], 2: [100 * OBJECTIVE],
+            3: [100 * surplus], 4: [100 * cut],
+        })
+        lookup.add("pp", 100 * surplus, 100 * cut)
+    for key, label in (("hurdle", "Compound return hurdle"), ("optimizer", "Optimizer entry price")):
+        price, decline = cushions["prices"][key]
+        row("decision-cushions.md", (label,), {1: [price], 2: [100 * decline]})
     for margin_row in grid["rows"]:
         for growth, cell in zip(grid["growths"], margin_row["cells"], strict=True):
             if cell.get("cost_weight") == CAP:

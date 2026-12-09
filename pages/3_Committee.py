@@ -13,7 +13,8 @@ from corporate.entry_price import build_entry_results
 from corporate.reverse_dcf import edition_b_reverse_dcf
 from corporate.trigger_monitor import evaluate_triggers, monitor_defaults
 from corporate.valuation_output import ROOT
-from investment.satellite import CAP, TICKERS, run_comparison
+from investment.decision_cushions import return_cushion
+from investment.satellite import CAP, OBJECTIVE, TICKERS, run_comparison
 from tools.analyst_words import analyst_sections
 from tools.source_fingerprint import source_fingerprint
 
@@ -96,6 +97,12 @@ st.table([{
     "Annual volatility": f"{dcf['volatility']:.4%}",
     "Mandate": "Pass" if dcf["mandate_pass"] else "Fail",
 }])
+surplus, cut = return_cushion(dcf)
+st.caption(
+    f"Return cushion above the {OBJECTIVE:.0%} objective: {100 * surplus:.4f} percentage points. "
+    f"A uniform cut greater than the {100 * cut:.4f}-percentage-point boundary puts "
+    "the fixed mix below the objective. The displayed boundary is rounded."
+)
 st.write(f"Annual volatility difference, Historical minus DCF-implied: {100 * (historical['volatility'] - dcf['volatility']):+.4f} percentage points.")
 st.caption(
     f"Entry-price solver as of {decision}. USD/share, allocation 0, five-year horizon. "

@@ -13,6 +13,7 @@ from ai.margin_evidence import frozen_question_inputs, load_replay
 from tools.analyst_words import SOURCE, analyst_sections
 from corporate.entry_price import build_entry_results
 from corporate.reverse_dcf import edition_b_reverse_dcf
+from investment.decision_cushions import decision_cushions
 from investment.satellite import CAP, OBJECTIVE, RESERVE_MIN, run_comparison
 from tools.run_locked_record import run_locked_record
 from tools.run_locked_record_2 import run_locked_record_2
@@ -186,6 +187,21 @@ def build_facts():
          [value("recorded test results", len(score["tests"]), "count"),
           value("archived suite status", "passed" if score["suite_passed"] else "failed", "label")],
          "data/scorecard.json", score["completed_at_utc"][:10])
+    cushions = decision_cushions(portfolio["portfolios"], entry, read("data/decision_map.json"))
+    for mode, (surplus, cut) in cushions["returns"].items():
+        fact("decision_cushion_" + mode.lower().replace("-", "_"),
+             f"For the fixed {mode} mix, the uniform cut shown brings the estimated return to the objective. A larger cut fails the return objective.",
+             [value("annual return cushion", f"{surplus * 100:.4f}", "pp"),
+              value("uniform annual return cut at equality", f"{cut * 100:.4f}", "pp")],
+             "docs/decision-cushions.md", decision)
+    fact("decision_cushion_cost_price", "The price declines are measured from the frozen close to the distinct compound hurdle and optimizer entry price.",
+         [percent(f"decline to {label}", decline, 2)
+          for label, (_, decline) in cushions["prices"].items()],
+         "docs/decision-cushions.md", decision)
+    fact("decision_cushion_map", "The listed margin and growth combination is the only tested cell where the frozen-price optimizer selects direct COST.",
+         [item for margin, growth in cushions["entry_cells"]
+          for item in (percent("merchandise gross margin", margin, 1), percent("terminal growth", growth, 1))],
+         "docs/decision-cushions.md", decision)
     words = analyst_sections(ROOT)
     fact("kayla_recommendation", "Analyst recommendation, verbatim: " + words[4], [], SOURCE, "2026-12-07")
     fact("kayla_system_verdict", "Analyst system verdict, verbatim: " + words[5], [], SOURCE, "2026-12-07")

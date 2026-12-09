@@ -44,6 +44,7 @@ Edition B decision date **2026-10-29**, base financing convention with zero leas
 - **Portfolio contradiction.** Historical selects **5%** direct COST at **11.4197%** annual volatility. DCF-implied selects **0%** at **11.4256%**, about **0.006 pp** higher. Both pass. [Cross-component test](contradiction-test.md)
 - **Base thresholds.** Compound return hurdle **$290.08**. Optimizer entry price **$251.44**. [Entry-price diagnostics](entry-price.md)
 - **Decision Map.** Only **19%** margin with **3.5%** terminal growth selects COST at the frozen close. [Frozen map](../data/decision_map.json)
+- **Return cushion.** A uniform cut beyond **0.3063 pp** (rounded) takes my fixed DCF-implied mix below the objective. [Decision cushions](decision-cushions.md)
 - **Filing evidence.** All three guarded runs returned `does_not_support`. The rule retained Base. [Guarded runs](../data/ai_runs/margin_evidence_latest.json) · [My challenge](ai-challenge-kayla.md)
 
 ## Reversal triggers and review cadence
@@ -63,7 +64,7 @@ Beta, the equity risk premium, and operating assumptions were carried forward. T
 
 **In my own words**
 
-I would approve the system as decision support, with the committee retaining responsibility for any trade. The tests, numbers audit, and published cold run show that the calculations reproduce, but the chatbot guard missed 1 of 10 planted errors: a number can be traceable and still be used in the wrong context. Before any trade, the analyst should use the trigger monitor to refresh the price and QQQ exposure, review beta, the equity risk premium, terminal growth, and the margin, sales growth, and capex assumptions, and verify that any chatbot answer used in the decision applies its cited facts correctly.
+I would approve the system as decision support, with the committee retaining responsibility for any trade. The tests, numbers audit, and published and partner cold runs show that the calculations reproduce, but the chatbot guard missed 1 of 10 planted errors: a number can be traceable and still be used in the wrong context. Before any trade, the analyst should use the trigger monitor to refresh the price and QQQ exposure, review beta, the equity risk premium, terminal growth, and the margin, sales growth, and capex assumptions, and verify that any chatbot answer used in the decision applies its cited facts correctly.
 
 ## Locked Changed-Input Record
 

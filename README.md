@@ -86,6 +86,7 @@ responses.
 - [Edition B reverse DCF](docs/reverse-dcf-edition-b.md) — gross-margin roots at the frozen share price.
 
 - [Analyst decisions and reflections](docs/kayla-authored-decisions.md) — my original committee decisions and reflections.
+- [Decision cushions](docs/decision-cushions.md) — fixed-mix return stress and COST price distances.
 - [Decision memo](docs/decision-memo.md) — committee ask, recommendation, decision evidence and system verdict.
 - [Final failure budget](docs/failure-budget.md) — the risks and responses I selected.
 - [Launch-post draft](docs/launch-post.md) — public-facing account of the capstone and its validation.
