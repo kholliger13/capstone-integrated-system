@@ -113,6 +113,8 @@ The same **one of ten** offline planted errors passed both guards. A traceable r
 
 ## Key prompts
 
+[My key prompts record](key-prompts.md) documents the prompts I used during the project.
+
 I use the [margin evidence prompt](../ai/prompts/margin_evidence_v1.txt) for the filing check. The chatbot archive includes [the original prompt](../ai/prompts/analyst_chat_v1.txt) and [the current prompt](../ai/prompts/analyst_chat_v2.txt).
 
 ## Limitations and follow-through

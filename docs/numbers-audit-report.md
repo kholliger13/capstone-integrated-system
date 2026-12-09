@@ -4,7 +4,7 @@ Coverage is traced ÷ (traced + untraced) for financial figures. Exact contextua
 
 | File | Traced | Source-quoted | Human-authored | Non-financial | Untraced | Coverage |
 |---|---:|---:|---:|---:|---:|---:|
-| **Total** | 837 | 22 | 130 | 595 | 40 | 95.4% |
+| **Total** | 863 | 22 | 130 | 776 | 58 | 93.7% |
 | README.md | 2 | 0 | 0 | 12 | 0 | 100.0% |
 | ai-challenge-kayla.md | 0 | 0 | 18 | 0 | 0 | — |
 | ai-manual-protocol.md | 2 | 0 | 0 | 5 | 0 | 100.0% |
@@ -25,6 +25,7 @@ Coverage is traced ÷ (traced + untraced) for financial figures. Exact contextua
 | guard-defect-number-words.md | 3 | 0 | 0 | 9 | 0 | 100.0% |
 | interface-audit.md | 21 | 0 | 0 | 28 | 3 | 87.5% |
 | kayla-authored-decisions.md | 0 | 0 | 40 | 0 | 0 | — |
+| key-prompts.md | 26 | 0 | 0 | 182 | 18 | 59.1% |
 | launch-post.md | 0 | 0 | 0 | 3 | 0 | — |
 | locked-record-2-prediction.md | 0 | 0 | 35 | 0 | 0 | — |
 | locked-record-2.md | 46 | 11 | 0 | 18 | 0 | 100.0% |
@@ -33,7 +34,7 @@ Coverage is traced ÷ (traced + untraced) for financial figures. Exact contextua
 | repair1-locked-capex-rerun.md | 8 | 0 | 0 | 4 | 6 | 57.1% |
 | reuse-and-repairs.md | 40 | 0 | 0 | 129 | 15 | 72.7% |
 | reverse-dcf-edition-b.md | 22 | 0 | 0 | 5 | 2 | 91.7% |
-| submission-manifest.md | 0 | 0 | 0 | 15 | 0 | — |
+| submission-manifest.md | 0 | 0 | 0 | 14 | 0 | — |
 | validation-and-ai-use.md | 64 | 0 | 0 | 163 | 0 | 100.0% |
 | visible-output.md | 1 | 0 | 0 | 8 | 0 | 100.0% |
 
@@ -60,6 +61,24 @@ These figures have no compatible frozen or recomputed value under the audit's un
 | interface-audit.md:5 | 100 | No matching plain output or exact source quotation | &#124; DGS10 → WACC &#124; Observation and vintage precede the decision date. Convert yield percent to decimal before WACC. &#124; A uses 4.18% (2025-10-06 observation, 2025-10-07 vintage). B uses 4.99% (2026-10-27 observation, 2026-10-28 vintage). &#124; A late observation creates look-ahead. Treating percent as decimal overstates the rate by 100×. &#124; The corporate gate checks the frozen vintage and checksum and divides by 100. &#124; |
 | interface-audit.md:5 | 100 | No matching plain output or exact source quotation | &#124; DGS10 → WACC &#124; Observation and vintage precede the decision date. Convert yield percent to decimal before WACC. &#124; A uses 4.18% (2025-10-06 observation, 2025-10-07 vintage). B uses 4.99% (2026-10-27 observation, 2026-10-28 vintage). &#124; A late observation creates look-ahead. Treating percent as decimal overstates the rate by 100×. &#124; The corporate gate checks the frozen vintage and checksum and divides by 100. &#124; |
 | interface-audit.md:12 | 100 | No matching plain output or exact source quotation | &#124; Currency and scale &#124; USD throughout. Convert issuer figures and shares consistently. Portfolio returns and weights use decimals. &#124; Filing valuation figures and share counts are in millions in the model. The valuation handoff price and intrinsic values are USD per share. QQQ percent of net assets is divided by 100. &#124; Unit errors can distort convergence returns or exposure by orders of magnitude. &#124; Preserve explicit price units and display percentage labels. For the conversion and cap, use unrounded decimal inputs. &#124; |
+| key-prompts.md:7 | 9 | No matching plain output or exact source quotation | The course syllabus asks for an AI-use record with the key prompts, what the AI produced, and how I verified it. This file holds the prompts. Claude wrote each Codex prompt at my request in one claude.ai conversation (Dec 1–9, 2026); I pasted each one into the Codex CLI (GPT-6.2-Sol) in VS Code, read Codex's final report, and pushed the result with GitHub Desktop. Claude drafted this file from that conversation, and I reviewed it before committing. |
+| key-prompts.md:15 | 2 | No matching plain output or exact source quotation | &#124; 1 &#124; Scaffold the repo, reuse Project 1 and 2 with disclosure, wire DGS10 into WACC, Edition A known answer &#124; Repo, reuse log, point-in-time rate gate; it stopped at a mismatch (4.13% vs 4.18%) &#124; Codex stopped instead of tuning; I approved treating it as Repair #3; Claude re-ran the tests on a fresh clone &#124; |
+| key-prompts.md:16 | 2 | No matching plain output or exact source quotation | &#124; 2 &#124; Edition B inputs, Project 1 repairs, implied return, handoff JSON &#124; Frozen Edition B inputs; it stopped to ask before rolling the base year to FY2026 &#124; I approved the roll-forward with assumptions held fixed; Claude independently recomputed the implied returns &#124; |
+| key-prompts.md:18 | 4 | No matching plain output or exact source quotation | &#124; 4 &#124; Entry-price solver, committee page, trust scorecard &#124; Hurdle and entry prices with full WACC loop &#124; Bracket and monotonicity checks; Claude caught a stale-scorecard design flaw, fixed in Prompt 5 &#124; |
+| key-prompts.md:20 | 6 | No matching plain output or exact source quotation | &#124; 6, 6b &#124; Guard fixes, 3-run consistency, chatbot with number guard &#124; Chat replay; one misleading answer passed, one false block &#124; Before/after records kept; fixes tested &#124; |
+| key-prompts.md:20 | 6 | No matching plain output or exact source quotation | &#124; 6, 6b &#124; Guard fixes, 3-run consistency, chatbot with number guard &#124; Chat replay; one misleading answer passed, one false block &#124; Before/after records kept; fixes tested &#124; |
+| key-prompts.md:22 | 8 | No matching plain output or exact source quotation | &#124; 8 &#124; Run Locked Record 2 with independence checks &#124; No earlier 2.5% run in history; all predictions in range &#124; Commit 18512bb precedes the run &#124; |
+| key-prompts.md:23 | 9 | No matching plain output or exact source quotation | &#124; 9, 9b &#124; Audit coverage, Decision Map, trigger monitor, chatbot evaluation, guard v2 &#124; 95% coverage; 15/20 chatbot answers correct &#124; Offline planted answers 9/10 caught; monitor default reproduces frozen prices &#124; |
+| key-prompts.md:23 | 9 | No matching plain output or exact source quotation | &#124; 9, 9b &#124; Audit coverage, Decision Map, trigger monitor, chatbot evaluation, guard v2 &#124; 95% coverage; 15/20 chatbot answers correct &#124; Offline planted answers 9/10 caught; monitor default reproduces frozen prices &#124; |
+| key-prompts.md:23 | 95 | No matching % output or exact source quotation | &#124; 9, 9b &#124; Audit coverage, Decision Map, trigger monitor, chatbot evaluation, guard v2 &#124; 95% coverage; 15/20 chatbot answers correct &#124; Offline planted answers 9/10 caught; monitor default reproduces frozen prices &#124; |
+| key-prompts.md:23 | 15 | No matching plain output or exact source quotation | &#124; 9, 9b &#124; Audit coverage, Decision Map, trigger monitor, chatbot evaluation, guard v2 &#124; 95% coverage; 15/20 chatbot answers correct &#124; Offline planted answers 9/10 caught; monitor default reproduces frozen prices &#124; |
+| key-prompts.md:23 | 20 | No matching plain output or exact source quotation | &#124; 9, 9b &#124; Audit coverage, Decision Map, trigger monitor, chatbot evaluation, guard v2 &#124; 95% coverage; 15/20 chatbot answers correct &#124; Offline planted answers 9/10 caught; monitor default reproduces frozen prices &#124; |
+| key-prompts.md:23 | 9 | No matching plain output or exact source quotation | &#124; 9, 9b &#124; Audit coverage, Decision Map, trigger monitor, chatbot evaluation, guard v2 &#124; 95% coverage; 15/20 chatbot answers correct &#124; Offline planted answers 9/10 caught; monitor default reproduces frozen prices &#124; |
+| key-prompts.md:25 | 11 | No matching plain output or exact source quotation | &#124; 11 &#124; Visible output screenshots, decision frame, Edition note &#124; Seven screenshots, decision frame &#124; review.sh passed; partner cold run passed &#124; |
+| key-prompts.md:129 | 6 | No matching plain output or exact source quotation | ## Prompt 6 and 6b — guard fixes and the chatbot |
+| key-prompts.md:157 | 9 | No matching plain output or exact source quotation | ## Prompt 9 and 9b — coverage, Decision Map, trigger monitor, chatbot evaluation |
+| key-prompts.md:196 | 0.3063 | No matching plain output or exact source quotation | Result: voice changes recorded file by file; mandate cited to Lab 13 and Lab 14; recommended portfolio cushion 0.3063 points (historical-mode portfolio 0.1170 points); COST would need to fall 70.48% to the hurdle price and 74.41% to the entry price; review.sh passed. |
+| key-prompts.md:196 | 0.1170 | No matching plain output or exact source quotation | Result: voice changes recorded file by file; mandate cited to Lab 13 and Lab 14; recommended portfolio cushion 0.3063 points (historical-mode portfolio 0.1170 points); COST would need to fall 70.48% to the hurdle price and 74.41% to the entry price; review.sh passed. |
 | repair1-locked-capex-rerun.md:7 | 7.732851 | No matching % output or exact source quotation | &#124; WACC &#124; 7.732851% &#124; 7.963039% &#124; |
 | repair1-locked-capex-rerun.md:8 | $280.29 | No matching USD output or exact source quotation | &#124; Base (USD/share) &#124; $280.29 &#124; $267.53 &#124; |
 | repair1-locked-capex-rerun.md:9 | $203.50 | No matching USD output or exact source quotation | &#124; Stressed (USD/share) &#124; $203.50 &#124; $194.31 &#124; |
