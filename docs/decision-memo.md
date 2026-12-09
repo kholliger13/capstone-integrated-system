@@ -11,6 +11,7 @@ Education, not investment advice.
 | Intended user | Investment committee for the six-fund core |
 | Action | Whether to add a direct COST satellite, with total COST exposure capped at 5% including QQQ look-through |
 | Horizon | 5-year implied return, decision date 2026-10-29 |
+| Mandate source | Course-supplied [Lab 13](https://github.com/kholliger13/project2-portfolio-app/blob/fe92024c87947d3808c0edee568fac16a8b33f54/evidence/Lab13_meridian_baselines.md) exercise, adapted to six funds in [Lab 14](https://github.com/kholliger13/project2-portfolio-app/blob/fe92024c87947d3808c0edee568fac16a8b33f54/evidence/Lab14_portfolio_app_2026_10_22.md#extension--diversified-growth-with-a-bond-floor) |
 | Constraints | 8% return objective, ≥20% in LQD + TLT, 5% issuer cap, 5-point weight grid |
 | Valuation editions | Edition A is 2025-10-08 point-in-time. Edition B is 2026-10-29 after the FY2026 10-K (see note below). |
 | Committee ask | [See my committee ask below](#committee-ask) |

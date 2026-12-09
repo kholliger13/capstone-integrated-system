@@ -15,6 +15,8 @@ test results for analyst review.
 
 In this system, Edition A and Edition B are two valuation dates (2025-10-08 and 2026-10-29). They are not the course's AI-boundary editions, which I keep and do not submit under the capstone assignment.
 
+I act as the analyst for the investment committee that owns the six-fund core, applying the course-supplied exercise from my [Lab 13](https://github.com/kholliger13/project2-portfolio-app/blob/fe92024c87947d3808c0edee568fac16a8b33f54/evidence/Lab13_meridian_baselines.md) work with the six-fund rules documented in [Lab 14](https://github.com/kholliger13/project2-portfolio-app/blob/fe92024c87947d3808c0edee568fac16a8b33f54/evidence/Lab14_portfolio_app_2026_10_22.md#extension--diversified-growth-with-a-bond-floor).
+
 ## Clean-checkout setup and review
 
 From the repository root with Python 3.13 and Git installed:
