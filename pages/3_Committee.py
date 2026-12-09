@@ -13,7 +13,7 @@ from corporate.entry_price import build_entry_results
 from corporate.reverse_dcf import edition_b_reverse_dcf
 from corporate.trigger_monitor import evaluate_triggers, monitor_defaults
 from corporate.valuation_output import ROOT
-from investment.satellite import CAP, run_comparison
+from investment.satellite import CAP, TICKERS, run_comparison
 from tools.analyst_words import analyst_sections
 from tools.source_fingerprint import source_fingerprint
 
@@ -89,6 +89,13 @@ st.table([
      "Annual portfolio volatility": f"{row['volatility']:.4%}"}
     for mode, row in portfolio["portfolios"].items()
 ])
+st.table([{
+    "Portfolio": "Recommended portfolio (DCF-implied, 0% direct COST)",
+    **{ticker: f"{dcf['weights'][ticker]:.2%}" for ticker in TICKERS},
+    "Annual return": f"{dcf['return']:.4%}",
+    "Annual volatility": f"{dcf['volatility']:.4%}",
+    "Mandate": "Pass" if dcf["mandate_pass"] else "Fail",
+}])
 st.write(f"Annual volatility difference, Historical minus DCF-implied: {100 * (historical['volatility'] - dcf['volatility']):+.4f} percentage points.")
 st.caption(
     f"Entry-price solver as of {decision}. USD/share, allocation 0, five-year horizon. "
@@ -297,7 +304,7 @@ if evaluate_monitor:
                  else f"Optimizer entry boundary: none ≤ ${outcome['ceiling']:,.2f} in the scan.")
         st.write("Decision changes: " + ("yes" if outcome["decision_changes"] else "no") + " (direct COST weight).")
 
-st.header("Recommendation")
+st.header("My recommendation")
 words = analyst_sections(ROOT)
 st.info("**Written by Kayla Holliger**\n\n" + words[4].replace("$", r"\$"))
 st.subheader("System verdict")

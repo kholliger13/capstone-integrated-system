@@ -8,6 +8,7 @@ edition = st.radio("Valuation edition", ("B", "A"), horizontal=True)
 decision = DECISION_DATES[edition]
 st.caption(f"Decision date {decision} · Valuation Edition {edition}")
 mode = st.radio("COST return source", MODES, horizontal=True)
+st.markdown("**My recommendation uses the DCF-implied mode: 0% direct COST (see Committee → My recommendation).**")
 left, middle, right = st.columns(3)
 scenario = left.selectbox("Valuation scenario", SCENARIOS, index=1, format_func=str.title)
 allocation = middle.selectbox("Lease-interest allocation (USD millions)", ALLOCATIONS)
