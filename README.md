@@ -60,6 +60,8 @@ responses.
 
 ## Evidence and review files
 
+- [Data sources and terms](docs/data-sources-and-licensing.md) — bundled inputs, provider terms, and the price refresh tool.
+
 - [AI challenge — Kayla](docs/ai-challenge-kayla.md) — analyst-authored challenge to the margin evidence.
 - [AI manual protocol](docs/ai-manual-protocol.md) — exact prompt and offline guard workflow.
 - [Chat evaluation](docs/chat-eval.md) — live evaluation, planted failures and preserved guard defects.

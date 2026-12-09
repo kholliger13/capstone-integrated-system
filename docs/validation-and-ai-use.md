@@ -8,6 +8,8 @@ In this system, Edition A and Edition B are two valuation dates (2025-10-08 and 
 
 ## Sources and as-of boundary
 
+[Data sources and terms](data-sources-and-licensing.md) describes the bundled inputs and provider policies.
+
 Edition A uses the point-in-time inputs known before 2025-10-08. Edition B uses 2026-10-29 as its decision date. The DGS10 gate excludes same-day observations and vintages. The close used in Edition B is the last preceding trading close. The historical portfolio uses adjusted monthly bars. QQQ look-through uses a dated filing proxy. The December retrieval dates below are capture dates. [Interface audit](interface-audit.md)
 
 | Material input | Frozen file and source | As-of or vintage | Retrieval date and method | SHA256 |
