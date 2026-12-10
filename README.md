@@ -93,7 +93,7 @@ responses.
 - [Decision memo](docs/decision-memo.md) — committee ask, recommendation, decision evidence and system verdict.
 - [Final failure budget](docs/failure-budget.md) — the risks and responses I selected.
 - [Launch-post draft](docs/launch-post.md) — public-facing account of the capstone and its validation.
-- [Submission manifest](docs/submission-manifest.md) — artifact locations and pending video and access checks.
+- [Submission manifest](docs/submission-manifest.md) — artifact locations, video evidence, and access checks.
 - [Key prompts](docs/key-prompts.md) — my prompt record, with [versioned system prompts](docs/validation-and-ai-use.md#key-prompts).
 - [Validation and AI use](docs/validation-and-ai-use.md) — sources, tests, locked records and AI disclosures.
 
@@ -106,6 +106,12 @@ responses.
 I ask the committee to vote to keep direct COST at 0% for this decision and adopt these conditions for reconsideration.
 
 [Decision memo](docs/decision-memo.md) · [Committee page](pages/3_Committee.py)
+
+## Videos
+
+- [FIN 43900 Capstone — Video 1: How I built it with AI](https://youtu.be/pvuti7ScGWo) · [Corrected transcript](docs/transcript-video-1.txt)
+- [FIN 43900 Capstone — Video 2: Technical Overview](https://youtu.be/1i_i_fRuS_Y) · [Corrected transcript](docs/transcript-video-2.txt)
+- [FIN 43900 Capstone — Video 3: Committee presentation](https://youtu.be/5YcVSLMZ4Hw) · [Corrected transcript](docs/transcript-video-3.txt)
 
 ## My system verdict
 

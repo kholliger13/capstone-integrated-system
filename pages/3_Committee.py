@@ -38,8 +38,6 @@ def price_label(boundary):
 
 
 st.title("Committee")
-for statement in (ROOT / "README.md").read_text().split("\n\n", 2)[:2]:
-    st.caption(statement)
 st.header("Decision question")
 st.write("Should the committee add a 5% Costco satellite to the six-fund core, and should it approve, revise, defer or reject this system for decision use?")
 
