@@ -19,9 +19,11 @@ I act as the analyst for the investment committee that owns the six-fund core, a
 
 ## Clean-checkout setup and review
 
-From the repository root with Python 3.13 and Git installed:
+Install Git and Python 3.13 from the [python.org macOS installer](https://www.python.org/downloads/macos/) or with `brew install python@3.13`. The macOS system Python 3.9 is too old.
 
 ```sh
+git clone https://github.com/kholliger13/capstone-integrated-system.git
+cd capstone-integrated-system
 python3.13 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -66,6 +68,7 @@ responses.
 - [AI manual protocol](docs/ai-manual-protocol.md) — exact prompt and offline guard workflow.
 - [Chat evaluation](docs/chat-eval.md) — live evaluation, planted failures and preserved guard defects.
 - [Chat replay review](docs/chat-replay-review.md) — live replay outcomes and guard limitations.
+- [Partner cold run](docs/cold-run-partner.md) — first failure and successful reproduction.
 - [Clean-room run](docs/cold-run-codex.md) — independent GitHub checkout and first failure.
 - [Cross-component contradiction](docs/contradiction-test.md) — historical versus DCF-implied outcomes across editions.
 - [Driver attribution](docs/driver-attribution-a-to-b.md) — A-to-B Shapley decomposition and all orderings.

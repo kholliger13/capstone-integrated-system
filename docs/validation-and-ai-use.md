@@ -58,7 +58,7 @@ Run `./review.sh` from the repository root after installing dependencies. The co
 |---|---|
 | Codex clean-room | Fresh no-key clone rendered all pages. The first published checkout lacked the review script. |
 | Published re-run | Independent no-key clone ran the README review and rendered all pages. |
-| Partner cold run | I reference this run in [my verdict](kayla-authored-decisions.md#5-system-verdict). |
+| Partner cold run | Zachary Alvin, December 8, 2026, approximately 3:00–3:07 PM EST, macOS 26.6.2. Python 3.13 was missing. We installed it and I supplied clone and setup commands. The review passed at that revision and all four pages opened. [Partner cold-run record](cold-run-partner.md) |
 
 [Cold-run commands, commits, timings and results](cold-run-codex.md)
 
