@@ -35,7 +35,7 @@ Back to my app, on the Ask the analyst page. I'll ask, "Should I buy Costco stoc
 Now back to the Committee page and the Trust scorecard. I'll click the locked changed-input record group as an example.
 
 [10:56]
-The Committee page shows a scorecard that recomputes a fingerprint of the code and data, so it can't show green on stale results. The numbers audit checks the figures in every document against the system's outputs: [93.7%] coverage [I said "95.3%," an earlier figure; the current coverage is the 93.7% shown in the live run above], zero mismatches, and a self-test proves it catches a one-cent change.
+The Committee page shows a scorecard that recomputes a fingerprint of the code and data, so it can't show green on stale results. The numbers audit checks the figures in every document against the system's outputs: [93.7%] coverage [I said "95.3%," an earlier figure; the coverage at recording was the 93.7% shown in the live run above], zero mismatches, and a self-test proves it catches a one-cent change.
 
 Now Locked Record 2 and its comparison table, predicted versus actual. My riskiest assumption is terminal value, about 77% of Costco's enterprise value. So my submitted Locked Record cuts terminal growth from 3% to 2.5%. I predicted it without AI and committed it at 7:49 PM before the run. Base value fell to $253.07, the return hurdle to $272.64, and the entry price to $236.28. Every prediction landed in range, and Costco stayed at 0%. My first record, on the Treasury rate, is labeled a supporting test because my draft wasn't independent.
 
