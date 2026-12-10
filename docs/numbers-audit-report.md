@@ -4,7 +4,7 @@ Coverage is traced ÷ (traced + untraced) for financial figures. Exact contextua
 
 | File | Traced | Source-quoted | Human-authored | Non-financial | Untraced | Coverage |
 |---|---:|---:|---:|---:|---:|---:|
-| **Total** | 966 | 25 | 130 | 946 | 88 | 91.7% |
+| **Total** | 970 | 25 | 130 | 949 | 88 | 91.7% |
 | README.md | 4 | 0 | 0 | 19 | 1 | 80.0% |
 | ai-challenge-kayla.md | 0 | 0 | 18 | 0 | 0 | — |
 | ai-manual-protocol.md | 2 | 0 | 0 | 5 | 0 | 100.0% |
@@ -35,6 +35,7 @@ Coverage is traced ÷ (traced + untraced) for financial figures. Exact contextua
 | repair1-locked-capex-rerun.md | 8 | 0 | 0 | 4 | 6 | 57.1% |
 | reuse-and-repairs.md | 40 | 0 | 0 | 129 | 15 | 72.7% |
 | reverse-dcf-edition-b.md | 22 | 0 | 0 | 5 | 2 | 91.7% |
+| rubric-map.md | 4 | 0 | 0 | 3 | 0 | 100.0% |
 | submission-manifest.md | 2 | 0 | 0 | 95 | 1 | 66.7% |
 | validation-and-ai-use.md | 67 | 0 | 0 | 181 | 2 | 97.1% |
 | visible-output.md | 1 | 0 | 0 | 8 | 0 | 100.0% |
@@ -48,7 +49,7 @@ These figures have no compatible frozen or recomputed value under the audit's un
 
 | Location | Figure | Reason | Document context |
 |---|---|---|---|
-| README.md:22 | 3.13 | No matching plain output or exact source quotation | Use Git and install Python 3.13 with the [python.org macOS installer](https://www.python.org/downloads/macos/) or `brew install python@3.13`. The macOS system Python 3.9 is too old. |
+| README.md:24 | 3.13 | No matching plain output or exact source quotation | Use Git and install Python 3.13 with the [python.org macOS installer](https://www.python.org/downloads/macos/) or `brew install python@3.13`. The macOS system Python 3.9 is too old. |
 | chat-eval.md:5 | 4.1 | No matching plain output or exact source quotation | The live set used the existing analyst_chat_v2 prompt, frozen facts and unchanged production guard. Requests, including retries, were paced at least 4.1 seconds apart. Local advice refusals did not call the API. |
 | chat-eval.md:21 | 2 | No matching plain output or exact source quotation | &#124; invented number &#124; 2 &#124; 0 &#124; |
 | chat-eval.md:22 | 2 | No matching plain output or exact source quotation | &#124; over-rounded number &#124; 2 &#124; 0 &#124; |
@@ -107,7 +108,7 @@ These figures have no compatible frozen or recomputed value under the audit's un
 | reuse-and-repairs.md:23 | 19 | No matching plain output or exact source quotation | &#124; `data/rates_source_vintages/DGS10_2024-08-01_2026-10-29_2026-10-29.json` &#124; `/Users/kaylaholliger/Documents/Courses/AIFinance2026/KaylaHolliger/lab13-19-review/rates_source_vintages/DGS10_2024-08-01_2026-10-29_2026-10-29.json` &#124; `4a9a2d5801432e1049f090169112eaf54caca171` &#124; `5f020c1a8512477e3e9f642ca9a97a514ef3e984f6d242fa1349810fd472b7fa` &#124; copied unchanged &#124; |
 | reverse-dcf-edition-b.md:11 | 21 | No matching plain output or exact source quotation | strictly increasing value across 21 equally spaced points from the |
 | reverse-dcf-edition-b.md:13 | $0.000001 | No matching USD output or exact source quotation | and bisects to a price tolerance of $0.000001 per share. Both endpoints |
-| submission-manifest.md:21 | 2 | No matching plain output or exact source quotation | &#124; Corrected transcript for Video 2 &#124; [transcript-video-2.txt](https://github.com/kholliger13/capstone-integrated-system/blob/a706b400904696a943bbfd90a216778a8818fc57/docs/transcript-video-2.txt) &#124; FIN 43900 Capstone — Video 2: Technical Overview &#124; |
+| submission-manifest.md:22 | 2 | No matching plain output or exact source quotation | &#124; Corrected transcript for Video 2 &#124; [transcript-video-2.txt](https://github.com/kholliger13/capstone-integrated-system/blob/a706b400904696a943bbfd90a216778a8818fc57/docs/transcript-video-2.txt) &#124; FIN 43900 Capstone — Video 2: Technical Overview &#124; |
 | validation-and-ai-use.md:117 | 2 | No matching plain output or exact source quotation | I scripted Videos 2 and 3 with the earlier figures of 73 tests and 95.3% coverage. Prompt 12 added a test, and the key-prompts record added quoted historical figures. The live review shown in Video 2 reported 74 tests and 93.7% coverage. The current suite has 74 tests. The [numbers audit report](numbers-audit-report.md) gives current coverage with the transcripts included. |
 | validation-and-ai-use.md:117 | 95.3 | No matching % output or exact source quotation | I scripted Videos 2 and 3 with the earlier figures of 73 tests and 95.3% coverage. Prompt 12 added a test, and the key-prompts record added quoted historical figures. The live review shown in Video 2 reported 74 tests and 93.7% coverage. The current suite has 74 tests. The [numbers audit report](numbers-audit-report.md) gives current coverage with the transcripts included. |
 | transcript-video-1.txt:18 | $2.58 | No matching USD output or exact source quotation | Next is my repairs log. The first thing I connected was the Treasury rate. My Project 2 app only uses data that was published before the decision date, and when Codex fed that rule into my Project 1 WACC, it stopped. Project 1 had used a 4.13% rate observed on the valuation day itself, a number that wasn't published yet. The correct rate was 4.18%. The value only moved about $2.58 a share, but it showed me the integration does real work: one project caught a mistake the other couldn't see. Specifically, right here is the change I was talking about. |

@@ -177,6 +177,11 @@ def references():
     lookup.add("%", 100 * (CAP - dcf["indirect"]))
     lookup.add("USD", abs(locked_2["stress"]["value"] - locked_2["before"]["value"]))
     grid = read_json("data/decision_map.json")
+    chat_eval = read_json("data/chat/eval_results.json")
+    row("rubric-map.md", ("Chatbot evaluation",), {
+        1: [len(chat_eval["live"]), len(chat_eval["v2"]["offline"])],
+    })
+    row("rubric-map.md", ("Decision Map",), {1: [sum(len(item["cells"]) for item in grid["rows"])]})
     cushions = decision_cushions(evidence_portfolios, entry, grid)
     for mode, (surplus, cut) in cushions["returns"].items():
         row("decision-cushions.md", (mode,), {

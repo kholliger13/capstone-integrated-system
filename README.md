@@ -4,6 +4,8 @@ Education, not investment advice.
 
 # Integrated Financial Analysis System
 
+[Reviewer’s map: how each requirement is met](docs/rubric-map.md)
+
 This FIN 43900 capstone evaluates a Costco satellite in a six-fund core.
 The corporate component values Costco and writes scenario values and
 implied returns to `data/handoff/valuation_output.json`. The investment
