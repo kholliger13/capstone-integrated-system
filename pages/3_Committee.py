@@ -192,10 +192,15 @@ else:
     if not current:
         st.warning(stale_message)
     elif scorecard["suite_passed"]:
-        st.success("All recorded tests passed for the current code and inputs.")
+        st.success(f"All {len(scorecard['tests'])} tests passed for the current code and inputs.")
     else:
         st.error("The current test suite has failures.")
     st.caption(f"Recorded run {scorecard['completed_at_utc']} · Tested commit {scorecard['git_commit'][:12]}")
+    audit_report = ROOT / "docs" / "numbers-audit-report.md"
+    if audit_report.is_file():
+        audit_total = re.search(r"^\| \*\*Total\*\* \|.*\| ([\d.]+%) \|$", audit_report.read_text(), flags=re.M)
+        if audit_total:
+            st.caption(f"Latest numbers audit on record: {audit_total[1]} financial coverage.")
     for group in sorted({row["group"] for row in scorecard["tests"]}):
         group_rows = [row for row in scorecard["tests"] if row["group"] == group]
         with st.expander(f"{group.title()} · {len(group_rows)} tests"):

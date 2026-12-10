@@ -87,8 +87,9 @@ The DGS10 experiment remains a supporting sensitivity test. [My disclosure](lock
 | Tool | Model/version | Dates | What it did | Disposition | Evidence |
 |---|---|---|---|---|---|
 | OpenAI Codex | GPT-6.2-Sol (as shown in the Codex CLI) | December 4–8, 2026 | Built the app, ran and added tests, and documented the system. | Accepted after verification, with repairs documented. | [Reuse and repairs](reuse-and-repairs.md) · [Scorecard](../data/scorecard.json) |
-| Claude via claude.ai | Claude Opus 5.5, as shown in claude.ai | December 1–8, 2026 | Planned the project, wrote every Codex prompt, reviewed repository state, formatted both predictions into Markdown without feedback on values, and reviewed my decision drafts for clarity. Claude drafted the three video scripts from system outputs; I edited and delivered them. | Accepted for planning, formatting and review. I supplied the decisions and wording. | [My decisions and reflections](kayla-authored-decisions.md) |
+| Claude via claude.ai | Claude Opus 5.5, as shown in claude.ai | December 1–10, 2026 | Planned the project, wrote every Codex prompt, reviewed repository state, formatted both predictions into Markdown without feedback on values, and reviewed my decision drafts for clarity. Claude drafted the three video scripts from system outputs; I edited and delivered them. Claude corrected the three video transcripts. | Accepted for planning, formatting and review. I supplied the decisions and wording. | [My decisions and reflections](kayla-authored-decisions.md) |
 | Purdue GenAI Studio | gpt-oss:120b | Filing evidence and replay December 7, 2026 UTC. Chat evaluations December 8, 2026 UTC. | Read Item 7 for margin evidence and answered questions about the frozen system outputs. | Accepted guarded evidence, rejected unsupported claims and blocked answers, and modified the guard after documented defects. | [Filing runs](../data/ai_runs/margin_evidence_latest.json) · [Replay](../data/chat/replay.json) · [Chat evaluations](../data/chat/eval_results.json) |
+| Otter.ai | Backup transcription | December 10, 2026 | Recorded backup transcripts for all three videos. | Modified. Claude corrected transcription errors and I reviewed them. Bracketed notes mark spoken corrections. | [Video 1](transcript-video-1.txt) · [Video 2](transcript-video-2.txt) · [Video 3](transcript-video-3.txt) |
 
 My AI-off work includes [both locked predictions](locked-record-2-prediction.md) ([supporting prediction](locked-record-prediction.md)) and the [AI-challenge write-up](ai-challenge-kayla.md). I disclosed the independence problem with the supporting prediction.
 
@@ -110,6 +111,12 @@ The evidence guard initially rejected a genuine basis-point quote containing a s
 | Needs human review | 0 | 0 |
 
 The same **one of ten** offline planted errors passed both guards. A traceable return hurdle was used as the optimizer entry price. A reviewer must check that cited facts actually support the answer. [Planted-answer evidence](chat-eval.md)
+
+## Video and documentation consistency
+
+I scripted Videos 2 and 3 with the earlier figures of 73 tests and 95.3% coverage. Prompt 12 added a test, and the key-prompts record added quoted historical figures. The live review shown in Video 2 reported 74 tests and 93.7% coverage. The current suite has 74 tests. The [numbers audit report](numbers-audit-report.md) gives current coverage with the transcripts included.
+
+In Video 1 I said “was independent.” My [corrected transcript](transcript-video-1.txt) explains that my first draft contained prior model values. [My disclosure](locked-record.md#my-disclosure)
 
 ## Key prompts
 
