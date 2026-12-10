@@ -1,0 +1,33 @@
+FIN 43900 Capstone — Video 1: How I built it with AI
+YouTube (Unlisted): https://youtu.be/pvuti7ScGWo
+Speaker: Kayla Holliger
+
+Transcript note: I recorded a backup transcript with Otter.ai. Claude corrected transcription errors in finance terms, tickers, names and numbers, and I reviewed the result. Text in [square brackets] marks a correction to what I said on camera. Timestamps are from the Otter.ai recording.
+
+[00:03]
+Hi, I'm Kayla Holliger, and this is Video 1 of my capstone: how I built it with AI. Before I start: I used OpenAI Codex to build, test and document the system, and Claude from Anthropic to plan the design, write my Codex prompts and review my drafts for clarity. Inside the system, Purdue GenAI Studio reads Costco's 10-K for margin evidence and powers a committee chatbot, and deterministic guards check every quote and number. The analysis and the decision are mine. This is education, not investment advice.
+
+My capstone joins my Project 1 Costco valuation with my Project 2 portfolio app. The question is simple: Costco is a great business, but does it earn a seat in our portfolio at today's price? I didn't build a third system. I reused both projects, repaired them, and connected them.
+
+I used AI in three roles. Claude helped me plan the design and wrote each Codex prompt. Codex wrote the code and ran the tests. And inside the app, Purdue's model reads the 10-K. I kept the parts that had to be mine: both locked predictions, the AI challenge I wrote up, and the final recommendation.
+
+Every prompt ended with the same rule: never invent a number, and stop and report instead of forcing a result. That rule mattered more than I expected. Every prompt I gave Codex is saved in my repo in docs/key-prompts.md.
+
+I also want to note that I am using Otter.ai to take my backup transcript notes. First, I'll walk you through my README quickly. I'll just scroll through it, since I'll go through it in more detail going forward.
+
+Next is my repairs log. The first thing I connected was the Treasury rate. My Project 2 app only uses data that was published before the decision date, and when Codex fed that rule into my Project 1 WACC, it stopped. Project 1 had used a 4.13% rate observed on the valuation day itself, a number that wasn't published yet. The correct rate was 4.18%. The value only moved about $2.58 a share, but it showed me the integration does real work: one project caught a mistake the other couldn't see. Specifically, right here is the change I was talking about.
+
+Now on to my app. Before I started this video, I launched the app with this command, and it opened this link. So here is my app. I'm going to the Committee page and scrolling down to the AI evidence check.
+
+My AI component asks: does anything in Costco's 10-K support margins rising from 11.1% toward the 18.1% the stock price requires? The guard checks every quote word for word against the filing. On the first live run, the guard rejected a claim about tariff refunds adding "three basis points." The quote was real. The guard only recognized digits, not the word "three." So the AI was right and my guard was wrong. We fixed the guard for number words, tested it, and kept the original rejection on record.
+
+Then I challenged a claim that passed. The AI cited a 15-basis-point gain in core merchandise margin as evidence of an increase. That's true, but the gap to 18.1% is about 703 basis points. At 15 a year, that's roughly 47 years. A real number can still be weak evidence, so I kept the base case and added that as a limitation.
+
+Now I'm going to the chatbot evaluation and the table listed here, stopping at the Guard v2 rerun and the Guard v2 planted answers. The chatbot answers committee questions only from the system's own outputs. In my first test of 20 questions, it got 10 right, but the guard wrongly blocked five good answers.
+
+[04:08]
+It tripped on things like "DGS10" and "15-bp." After fixing those defect types, it went to 15 correct and zero wrongly blocked. One weakness remains: when I planted 10 bad answers, the guard caught nine. It missed a real price used in the wrong context. Here is the evidence of that, which you can also find through my GitHub links.
+
+Next is Locked Record 2 and its comparison table, right here. I want to be honest about this one. My first locked prediction was [not] independent: my draft contained values from a model run. [Correction: I said "was independent"; the record was not independent — see docs/locked-record.md.] I kept it as a supporting test and made a second record on an input never run before, cutting terminal growth from 3% to 2.5%, committed before the run. Every prediction landed within its range.
+
+The conclusion held: Costco stays at zero direct weight at today's price. What changed was how I think about AI. It's fast and useful, but the value came from the checks I put around it and the judgment calls I made myself. Thank you for watching Video 1.

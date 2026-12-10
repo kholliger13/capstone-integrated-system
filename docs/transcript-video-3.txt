@@ -1,0 +1,39 @@
+FIN 43900 Capstone — Video 3: Committee presentation
+YouTube (Unlisted): https://youtu.be/5YcVSLMZ4Hw
+Speaker: Kayla Holliger
+
+Transcript note: I recorded a backup transcript with Otter.ai. Claude corrected transcription errors in finance terms, tickers, names and numbers, and I reviewed the result. Text in [square brackets] marks a correction to a figure as spoken or transcribed. Timestamps are from the Otter.ai recording.
+
+[00:02]
+Good afternoon, committee. This is Video 3 of my capstone, the committee presentation. Before I begin: I used OpenAI Codex to build, test and document the system, and Claude from Anthropic to plan the design, write my Codex prompts and review my drafts for clarity. Inside the system, Purdue GenAI Studio reads Costco's 10-K and powers a committee chatbot, with guards on every quote and number. The analysis and the decision are mine. This is education, not investment advice.
+
+As you can see, I am using Otter.ai to take backup transcript notes. What you're looking at now is my system running live.
+
+I'm asking you to vote on two things today. First: keep direct Costco at 0% for this decision and adopt conditions for reconsidering it. Second: approve this system as decision support.
+
+First, I'm scrolling to the Quality vs price section of the Committee page. Costco passes all three Buffett quality checks. It's a great business. My question is narrower: does it earn a seat in our six-fund portfolio, under the mandate from my Lab 13 and 14 work, at $982.73 a share, the October 28 close?
+
+Back up to the Evidence summary, looking at the downside, base and upside values. My DCF, rolled forward to Costco's FY2026 10-K, values the company at $213 in the downside case, $269 in the base case and $308 in the upside case. At today's price, the base case implies about a negative 16% annual return over five years. To justify $982.73, Costco's merchandise gross margin would need to be about 18.1%. Last year it reported 11.1%.
+
+Now the AI evidence check. I had the AI read management's discussion to look for anything supporting margins near 18%. In three of three guarded runs, the answer was that the filing does not support it. One verified claim was a 15-basis-point gain in core margin. That's real, but closing a 703-basis-point gap at that pace would take about 47 years.
+
+Now the Portfolio page. The "Components disagree" warning is highlighted right here, and I'll point your attention to my bold line right here: "My recommendation uses the DCF-implied mode: 0% direct COST." I'll also scroll to the Portfolio weights and mandate section.
+
+Here's where the two halves of the system disagree. If I use Costco's historical return, the optimizer adds a 5% position. If I use the DCF return, it adds nothing. And portfolio risk barely changes either way: 11.42% versus 11.43% volatility [transcribed as "11.3%"; the correct figure is 11.43%]. So this decision isn't about diversification. It's about which return estimate you believe. I give more weight to the DCF-implied return, because it starts from the price we would actually pay. The historical gains don't tell me what to expect from this starting price.
+
+Back to the Committee page and the Evidence summary. The system turns that into prices. At $290.08, the implied return reaches our 8% objective, so I would review the case there. At $251.44 or below, the optimizer actually adds Costco, so I would reconsider a position then, after a fresh run.
+
+The Decision Map tests 48 combinations of margin and long-run growth. Costco earns a seat at today's price in only one: a 19% margin with 3.5% growth. That's how far the assumptions would have to move.
+
+To show this live, I'm scrolling to the Trigger monitor. I'm clicking the COST price box and changing it from $982.73 to $230, then clicking Evaluate. As you can see, a table was just produced. If the price falls to $230, the price trigger fires: under Status, the COST price row with the value $230 shows FIRED, and the optimizer adds a 5% position. At today's price, nothing fires.
+
+[04:36]
+That is what the output looked like when I ran it live. One practical point: we already own about 0.36% Costco through QQQ. That leaves about 4.64% of room under our 5% issuer cap, so a full 5% direct position would mean removing QQQ.
+
+I'm resetting the page and scrolling down to "What this system cannot establish." The system can't establish whether the carried-over beta, equity risk premium and operating assumptions still hold. Terminal value is about 77% of Costco's value, so I tested it: cutting long-run growth from 3% to 2.5% lowered the base value about $16, and the decision didn't change. The biggest risk to this recommendation is the choice between historical and DCF returns, because that's the one that flips the allocation. One more limit: the portfolio I recommend clears our 8% objective by only 0.31 percentage points, so even a small error in the fund estimates matters.
+
+In the Reversal triggers section, which I just scrolled to: I'd review this quarterly, and rerun it sooner if a new 10-K puts merchandise gross margin near 18.1%, if the 10-year Treasury moves more than one percentage point, or if refreshed holdings would push total Costco exposure above 5%.
+
+Now the Trust scorecard section; I'm scrolling through it quickly. On the system: I recommend approving it as decision support, with the committee keeping responsibility for any trade. It passes [74] tests [I said "73"; the current suite is 74], the numbers audit matches every traced figure, and it reproduces from a clean checkout. But it has a known weakness. The chatbot's guard caught 9 of 10 planted errors. It missed a real number used in the wrong context. So before any trade, the analyst should refresh the price and QQQ exposure, review the key assumptions, and check that any chatbot answer applies its facts correctly.
+
+I'm now at my recommendation section. My recommendation: keep direct Costco at 0% at $982.73, and adopt these conditions for reconsideration — review at $290, reconsider at or below $251, plus the margin, rate and exposure triggers. Committee, I'd ask for your vote on both items. Thank you.

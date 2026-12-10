@@ -1,0 +1,48 @@
+FIN 43900 Capstone — Video 2: Technical Overview
+YouTube (Unlisted): https://youtu.be/1i_i_fRuS_Y
+Speaker: Kayla Holliger
+
+Transcript note: I recorded a backup transcript with Otter.ai. Claude corrected transcription errors in finance terms, tickers, file names and numbers, and I reviewed the result. Text in [square brackets] marks a correction to what I said on camera. Timestamps are from the Otter.ai recording.
+
+[00:02]
+Hi, I'm Kayla Holliger, and this is Video 2 of my capstone: the technical overview. I used OpenAI Codex to build, test and document the system, and Claude from Anthropic to plan the design, write my Codex prompts and review my drafts for clarity. Inside the system, Purdue GenAI Studio reads Costco's 10-K and powers a committee chatbot, with deterministic guards on every quote and number. The analysis and the decision are mine. This is education, not investment advice.
+
+As you can see, I also have Otter.ai taking backup transcript notes for this video. I'm going to start with the README and scroll to "Clean-checkout setup and review." A reviewer starts at the README. After setup, one command — which I'll demonstrate in a moment — runs all the tests, the numbers audit, both changed-input records and the driver attribution, and rebuilds the scorecard. No API key is needed; the AI results replay from frozen files.
+
+To demonstrate that, I'm heading to VS Code. I already opened a split terminal next to Codex, so I'll type the command, ./review.sh, and run it. While it runs, here is my README again: the clean-checkout setup and review, how to run the app, the AI component, the evidence and review files, and my recommendation.
+
+We've gotten back that all 74 tests passed, and the numbers audit reported zero failures. The remaining review steps were still running, so we'll wait on that. Now the command has passed: all [74] tests succeeded [I said "73"; the live output shows 74], the mutation check caught the planted change, and the locked record, attribution, facts and scorecard steps completed. The numbers audit traced 863 figures, left 58 untraced, reported zero failures, and showed 93.7% financial coverage.
+
+Next, I'm clicking the Explorer icon. The repo has two halves and one bridge. corporate/ is my repaired Project 1 Costco DCF, and investment/ is my Project 2 optimizer. They talk through one file: data/handoff/valuation_output.json. The portfolio code never imports the valuation code. It only reads that JSON and checks it first: required fields, the decision date, a price date that isn't after the decision date, and the SHA-256 hash of the model file. If any check fails, the page shows an error instead of results. That's my shared-input failure test.
+
+There's a second link going the other way. The 10-year Treasury rate feeds the WACC through my Project 2 point-in-time gate, which only allows data published before the decision date. That gate caught a look-ahead error in Project 1: 4.13% became 4.18%.
+
+Now to my app. We're on the Valuation page. Edition A is the Project 1 valuation as of October 8, 2025, and Edition B is October 29, 2026, rolled forward to Costco's FY2026 10-K, filed October 7. I kept the operating assumptions the same, so the A-to-B change comes only from new data. The driver attribution shows the higher Treasury rate cost about $38 a share, and Costco's stronger FY2026 actuals added about $41. They nearly cancel, so the base value moved from $264.95 to $269.25. Against a price of $982.73, the implied five-year return is −15.94%.
+
+[05:24]
+Here's the A-to-B change table I was just talking about, for Edition A and Edition B.
+
+Back in VS Code, in implied_return.py, the formula line is inside implied_annual_return. The implied annual return assumes the price converges to intrinsic value over five years while value grows at the cost of equity. There's one interface trap: that's a compound rate, but the optimizer uses arithmetic means. So the code converts it by adding half the variance. With Costco's 23.2% historical volatility, that adds about 2.7 points.
+
+Back to my app, on the Portfolio page, scrolling to COST issuer exposure. Here's the contradiction, under COST return source: I click Historical, and then DCF-implied, and you see this warning. Costco is a seventh candidate, capped at 5% total exposure. Costco is also inside QQQ, so the cap counts both: direct weight plus 1.80% of the QQQ weight, from the June 30 holdings filed August 28, before my decision date. With Costco's historical return, the optimizer picks 5%. With the DCF return, it picks 0%. Portfolio volatility barely changes: 11.42% versus 11.43%. So the page flags the disagreement and doesn't pick for you.
+
+Now the entry-prices page in my repo. To turn the gap into something actionable, the solver finds two prices. The hurdle price, $290.08, is where the implied return reaches 8%. The optimizer entry price, $251.44, is where the optimizer actually adds 5% Costco. Price feeds the WACC through the equity weight, so the solver reruns the full loop at each trial price. Holding the WACC fixed would have understated both prices by about $10.
+
+Switching back to VS Code: in ai/margin_evidence.py, the load-bearing AI call is check_margin_evidence. It sends Costco's MD&A to gpt-oss:120b and asks for claims with verbatim quotes. The guard in ai/guard.py rejects any quote not in the filing and any number not in the source, and it downgrades an unsupported conclusion. It runs three times and keeps the most cautious label. All three said the filing doesn't support margins near 18.1%, so the decision scenario stays at base. The AI never changes a model number.
+
+Back to my app, on the Ask the analyst page. I'll ask, "Should I buy Costco stock?" to show the refusal. The chatbot uses the same client with a stricter guard. Every number must trace to a cited fact, advice questions are refused without calling the API, and every exchange is logged. The evaluation went from 10 of 20 correct to 15, with zero wrongly blocked. As you see, it answered, "This system supports a committee decision; it does not give investment advice," because the question asked for investment advice.
+
+Now back to the Committee page and the Trust scorecard. I'll click the locked changed-input record group as an example.
+
+[10:56]
+The Committee page shows a scorecard that recomputes a fingerprint of the code and data, so it can't show green on stale results. The numbers audit checks the figures in every document against the system's outputs: [93.7%] coverage [I said "95.3%," an earlier figure; the current coverage is the 93.7% shown in the live run above], zero mismatches, and a self-test proves it catches a one-cent change.
+
+Now Locked Record 2 and its comparison table, predicted versus actual. My riskiest assumption is terminal value, about 77% of Costco's enterprise value. So my submitted Locked Record cuts terminal growth from 3% to 2.5%. I predicted it without AI and committed it at 7:49 PM before the run. Base value fell to $253.07, the return hurdle to $272.64, and the entry price to $236.28. Every prediction landed in range, and Costco stayed at 0%. My first record, on the Treasury rate, is labeled a supporting test because my draft wasn't independent.
+
+Back to my app and the Decision Map: the one cell marked AT CLOSE is the 19% row and 3.5% column. Scrolling a little farther is the Trigger monitor. The Decision Map tests 48 combinations of margin and terminal growth. Costco enters at today's price in only one: a 19% margin with 3.5% growth. That's how far the assumptions would have to move. The trigger monitor beside it lets the committee enter a new price, rate or margin and see which triggers fire.
+
+To conclude, back to my README, scrolling through the links. A few pieces go past what the assignment requires. The integration runs both ways: valuation feeds the portfolio, and the Treasury rate feeds the valuation. Instead of one AI component, there are two, each with its own guard, plus a 20-question evaluation and a three-run consistency check. The entry-price solver, Decision Map and trigger monitor turn the recommendation into conditions a committee can act on. I also checked my Edition A forecast against Costco's actual FY2026 results, split the A-to-B change by driver, and ran two locked records. And a numbers audit, a self-grading scorecard and clean cold runs show it all reproduces.
+
+So the system runs from a clean checkout, passes every check, and shows its limits openly. The full decision is in Video 3. Thank you.
+
+[14:05]
