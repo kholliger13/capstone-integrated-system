@@ -124,6 +124,14 @@ def classify(name, raw, cell, match, lookup, source_text, block):
     token = match.group()
     if name in HUMAN:
         return "HUMAN-AUTHORED", "Analyst-authored file, shown for reference"
+    if name.startswith("transcript-video-"):
+        if any(span.start() <= match.start() < span.end() for span in re.finditer(
+            r'I said "(?:73|95\.3%)"|transcribed as "11\.3%"', cell
+        )):
+            return "SOURCE-QUOTED", "Original spoken or transcribed figure preserved alongside its correction"
+        if any(span.start() <= match.start() < span.end() for span in re.finditer(r"\[\d+\] tests?", cell)):
+            if lookup.matches("plain", number(token)):
+                return "TRACED", "Bracketed test count checked against the frozen scorecard"
     if name == "numbers-audit-report.md":
         return "NON-FINANCIAL", "Generated audit inventory"
     if (" · " in cell and "Yes | Yes" in raw and name in {"locked-record.md", "locked-record-2.md"}
@@ -133,7 +141,7 @@ def classify(name, raw, cell, match, lookup, source_text, block):
         return "SOURCE-QUOTED", "Verbatim quotation in frozen source"
     if name == "chat-replay-review.md" and any(word in raw for word in ("tokenizer", "untraceable", "invented", "basis‑point")):
         return "NON-FINANCIAL", "Guard diagnostic token or planted test input"
-    if (block or name == "cold-run-codex.md" or any(
+    if (block or name in {"cold-run-codex.md", "cold-run-partner.md"} or any(
         span.start() <= match.start() < span.end()
         for span in re.finditer(r"\b(?:CIK|CUSIP) [A-Z0-9]+|\b\d+ unique tracked file versions|"
                                 r"\b(?:pp\. [\d, –-]+(?: and \d+)?|docs/[\w.-]+|Record \d+)\b|"

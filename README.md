@@ -19,7 +19,7 @@ I act as the analyst for the investment committee that owns the six-fund core, a
 
 ## Clean-checkout setup and review
 
-Install Git and Python 3.13 from the [python.org macOS installer](https://www.python.org/downloads/macos/) or with `brew install python@3.13`. The macOS system Python 3.9 is too old.
+Use Git and install Python 3.13 with the [python.org macOS installer](https://www.python.org/downloads/macos/) or `brew install python@3.13`. The macOS system Python 3.9 is too old.
 
 ```sh
 git clone https://github.com/kholliger13/capstone-integrated-system.git

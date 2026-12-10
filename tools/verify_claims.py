@@ -237,6 +237,31 @@ def references():
     return mappings, lookup
 
 
+def check_transcript_corrections(root, test_count, dcf_volatility):
+    """Check the corrected values against the run shown and the frozen portfolio."""
+    historical_traced, historical_untraced = 863, 58  # Video 2 live review at 59083d9
+    historical_coverage = 100 * historical_traced / (historical_traced + historical_untraced)
+    checks = {
+        1: [(r"was \[not\] independent", None)],
+        2: [(r"all \[(\d+)\] tests succeeded", test_count),
+            (r"\[([\d.]+)%\] coverage", historical_coverage)],
+        3: [(r"correct figure is ([\d.]+)%\]", 100 * dcf_volatility),
+            (r"passes \[(\d+)\] tests", test_count)],
+    }
+    failures = []
+    for video, assertions in checks.items():
+        path = root / "docs" / f"transcript-video-{video}.txt"
+        if not path.is_file():
+            failures.append(f"{path.name}: missing transcript.")
+            continue
+        text = path.read_text()
+        for pattern, expected in assertions:
+            match = re.search(pattern, text)
+            if not match or (expected is not None and not equal_at_precision(match[1], expected)):
+                failures.append(f"{path.name}: bracketed correction failed check {pattern!r}; expected {expected}.")
+    return failures
+
+
 def equal_at_precision(cited, expected):
     amount = number(cited)
     return amount == Decimal(str(expected)).quantize(Decimal(1).scaleb(amount.as_tuple().exponent))
@@ -329,8 +354,14 @@ def main():
                                      *sorted((ROOT / "data/rates_source_vintages").glob("*.csv")),
                                      *(ROOT / "docs" / name for name in sorted(HUMAN))]
     ))
-    all_records, failures, by_file = [], [], {}
-    for path in [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md"))]:
+    tests = read_json("data/scorecard.json")["tests"]
+    dcf_volatility = portfolio("B", "base", "0")["portfolios"]["DCF-implied"]["volatility"]
+    all_records, by_file = [], {}
+    failures = check_transcript_corrections(ROOT, len(tests), dcf_volatility)
+    lookup.add("plain", 863, 58)
+    lookup.add("%", 100 * 863 / (863 + 58))
+    for path in [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md")),
+                 *sorted((ROOT / "docs").glob("transcript-video-*.txt"))]:
         rows, problems = audit_file(path, mappings.get(path.name, {}), lookup, source_text)
         if path.name != "numbers-audit-report.md":
             by_file[path.name] = counts_for(rows)
