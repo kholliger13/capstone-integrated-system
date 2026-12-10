@@ -106,3 +106,7 @@ responses.
 I ask the committee to vote to keep direct COST at 0% for this decision and adopt these conditions for reconsideration.
 
 [Decision memo](docs/decision-memo.md) · [Committee page](pages/3_Committee.py)
+
+## My system verdict
+
+I would approve the system as decision support, with the committee retaining responsibility for any trade. The tests, numbers audit, and published and partner cold runs show that the calculations reproduce, but the chatbot guard missed 1 of 10 planted errors: a number can be traceable and still be used in the wrong context. Before any trade, the analyst should use the trigger monitor to refresh the price and QQQ exposure, review beta, the equity risk premium, terminal growth, and the margin, sales growth, and capex assumptions, and verify that any chatbot answer used in the decision applies its cited facts correctly.
